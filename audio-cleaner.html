@@ -1,0 +1,2572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Audio Noise Remover - Free Online Voice Cleaner | Zynex Hub Pro</title>
+
+<meta name="description" content="Remove background noise from voice recordings online for free. Clean wind, fan noise and background hiss with our private browser-based audio cleaner.">
+<meta name="keywords" content="AI audio cleaner, background noise remover, voice cleaner, audio noise reduction, podcast audio enhancer, free WAV cleaner">
+<meta name="author" content="Zynex Hub Pro">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#090d16">
+
+<link rel="canonical" href="https://zynexhubpro.github.io/audio-cleaner.html">
+
+<meta property="og:title" content="AI Voice & Audio Noise Remover | Zynex Hub Pro">
+<meta property="og:description" content="Clean your voice recordings directly in your browser. No upload, no account, completely private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zynexhubpro.github.io/audio-cleaner.html">
+
+<!-- ==================================================
+ MONETAG AD INTEGRATION
+ Add your approved Monetag Vignette / In-Page Push
+ scripts below if required.
+
+ Example:
+ <script src="YOUR_MONETAG_SCRIPT_URL"></script>
+
+ Do not add unverified script URLs.
+================================================== -->
+
+<style>
+:root {
+  --bg:#090d16;
+  --card:#111827;
+  --card2:#172033;
+  --violet:#8b5cf6;
+  --cyan:#06b6d4;
+  --text:#f3f4f6;
+  --muted:#9ca3af;
+  --border:rgba(255,255,255,.09);
+  --green:#34d399;
+  --danger:#fb7185;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(139,92,246,.12),transparent 35%),
+    radial-gradient(ellipse at 90% 20%,rgba(6,182,212,.09),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  line-height:1.6;
+}
+
+button,select,input {
+  font:inherit;
+}
+
+header {
+  background:rgba(9,13,22,.95);
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(15px);
+}
+
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  font-size:19px;
+}
+
+.logo {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  color:white;
+  font-size:23px;
+  font-weight:900;
+  box-shadow:0 0 20px rgba(139,92,246,.3);
+}
+
+.brand span {
+  color:var(--cyan);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.back-link {
+  color:#c4b5fd;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+}
+
+.language-select {
+  background:var(--card2);
+  color:white;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:9px;
+  outline:none;
+}
+
+.container {
+  max-width:920px;
+  width:92%;
+  margin:35px auto 60px;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:27px;
+}
+
+.hero h1 {
+  font-size:clamp(27px,5vw,42px);
+  line-height:1.2;
+  font-weight:850;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+}
+
+.gradient-text {
+  background:linear-gradient(90deg,#a78bfa,#22d3ee);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  max-width:620px;
+  margin:auto;
+}
+
+.trust-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  padding:9px 15px;
+  background:rgba(52,211,153,.08);
+  border:1px solid rgba(52,211,153,.25);
+  border-radius:30px;
+  color:#6ee7b7;
+  font-size:12px;
+  font-weight:700;
+}
+
+.card {
+  background:linear-gradient(145deg,rgba(23,32,51,.96),rgba(17,24,39,.96));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 12px 35px rgba(0,0,0,.16);
+}
+
+.section-title {
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.upload-zone {
+  border:2px dashed rgba(139,92,246,.55);
+  border-radius:15px;
+  padding:35px 15px;
+  text-align:center;
+  background:rgba(139,92,246,.045);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  background:rgba(139,92,246,.12);
+  border-color:var(--cyan);
+}
+
+.upload-icon {
+  font-size:42px;
+  margin-bottom:9px;
+}
+
+.upload-zone h3 {
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.upload-zone p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.file-input {
+  display:none;
+}
+
+.file-info {
+  display:none;
+  margin-top:15px;
+  background:rgba(6,182,212,.08);
+  border:1px solid rgba(6,182,212,.2);
+  border-radius:10px;
+  padding:13px;
+  font-size:13px;
+  word-break:break-word;
+}
+
+.file-info strong {
+  color:#67e8f9;
+}
+
+.control-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.preset {
+  background:#0d1525;
+  border:1px solid var(--border);
+  color:white;
+  padding:15px 10px;
+  border-radius:12px;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+  min-height:116px;
+}
+
+.preset:hover {
+  border-color:var(--violet);
+}
+
+.preset.active {
+  border-color:var(--violet);
+  background:rgba(139,92,246,.13);
+  box-shadow:0 0 15px rgba(139,92,246,.1);
+}
+
+.preset strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.preset small {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.4;
+  display:block;
+}
+
+.slider-row {
+  margin-top:22px;
+}
+
+.slider-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.slider-heading span:last-child {
+  color:#c4b5fd;
+}
+
+input[type=range] {
+  width:100%;
+  accent-color:var(--violet);
+  cursor:pointer;
+}
+
+.range-labels {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.toggle-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:20px;
+  padding:13px;
+  border-radius:10px;
+  background:rgba(255,255,255,.035);
+  font-size:13px;
+}
+
+.switch {
+  position:relative;
+  width:44px;
+  height:24px;
+  flex-shrink:0;
+}
+
+.switch input {
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.switch span {
+  position:absolute;
+  inset:0;
+  background:#374151;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.switch span:before {
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  left:3px;
+  top:3px;
+  background:white;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.switch input:checked + span {
+  background:var(--violet);
+}
+
+.switch input:checked + span:before {
+  transform:translateX(20px);
+}
+
+.primary-btn,
+.secondary-btn,
+.download-btn {
+  width:100%;
+  border:none;
+  border-radius:11px;
+  padding:14px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.primary-btn {
+  background:linear-gradient(100deg,var(--violet),#6366f1);
+  color:white;
+  margin-top:22px;
+  box-shadow:0 5px 18px rgba(139,92,246,.22);
+}
+
+.primary-btn:hover,
+.download-btn:hover {
+  filter:brightness(1.12);
+  transform:translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.player-card {
+  display:none;
+}
+
+.wave-wrap {
+  position:relative;
+  background:#080e1a;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+
+canvas {
+  width:100%;
+  height:125px;
+  display:block;
+}
+
+.wave-label {
+  position:absolute;
+  top:8px;
+  left:12px;
+  font-size:10px;
+  color:#a5b4fc;
+  background:rgba(9,13,22,.7);
+  padding:3px 7px;
+  border-radius:5px;
+}
+
+.audio-controls {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.secondary-btn {
+  flex:1;
+  min-width:130px;
+  background:#202c43;
+  color:white;
+  border:1px solid var(--border);
+  padding:11px;
+  font-size:12px;
+}
+
+.secondary-btn.active {
+  background:rgba(139,92,246,.2);
+  border-color:var(--violet);
+}
+
+.play-btn {
+  background:linear-gradient(90deg,#0891b2,#06b6d4);
+  color:white;
+}
+
+.player-status {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:13px;
+  min-height:20px;
+}
+
+.progress-track {
+  height:5px;
+  border-radius:5px;
+  background:#263249;
+  margin-top:12px;
+  overflow:hidden;
+}
+
+.progress-bar {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--violet),var(--cyan));
+  transition:width .2s;
+}
+
+.download-btn {
+  background:linear-gradient(100deg,#059669,#10b981);
+  color:white;
+  margin-top:17px;
+  font-size:14px;
+  box-shadow:0 5px 18px rgba(16,185,129,.17);
+}
+
+.download-btn:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.note {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:10px;
+  text-align:center;
+}
+
+.ad-container {
+  margin:25px auto;
+  width:100%;
+  min-height:110px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:rgba(255,255,255,.025);
+  border:1px dashed rgba(255,255,255,.12);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.ad-inner {
+  width:100%;
+  max-width:728px;
+  min-height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#64748b;
+  font-size:10px;
+}
+
+/* Insert your approved Monetag ad placement here.
+   Desktop: 728x90
+   Mobile: 320x100
+
+   Replace this placeholder with your actual ad code.
+*/
+
+.ad-placeholder {
+  width:100%;
+  max-width:728px;
+  min-height:90px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.ad-placeholder iframe {
+  max-width:100%;
+}
+
+.content-section h2 {
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.content-section p,
+.content-section li {
+  color:#aab4c5;
+  font-size:13px;
+}
+
+.content-section ol {
+  padding-left:21px;
+}
+
+.content-section li {
+  margin:11px 0;
+  padding-left:4px;
+}
+
+.faq-item {
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+
+.faq-item:last-child {
+  border:0;
+}
+
+.faq-item summary {
+  cursor:pointer;
+  font-size:13px;
+  font-weight:700;
+}
+
+.faq-item p {
+  color:var(--muted);
+  font-size:12px;
+  padding-top:9px;
+}
+
+footer {
+  background:#090d16;
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+footer strong {
+  color:#c4b5fd;
+}
+
+footer a {
+  color:#67e8f9;
+  text-decoration:none;
+}
+
+@media(max-width:650px) {
+  .container {
+    width:94%;
+    margin-top:25px;
+  }
+
+  .card {
+    padding:17px;
+  }
+
+  .control-grid {
+    grid-template-columns:1fr;
+  }
+
+  .preset {
+    min-height:auto;
+    padding:13px;
+  }
+
+  .header-inner {
+    justify-content:center;
+  }
+
+  .brand {
+    width:100%;
+    justify-content:center;
+  }
+
+  .header-actions {
+    justify-content:center;
+  }
+
+  .hero h1 {
+    font-size:29px;
+  }
+
+  .upload-zone {
+    padding:27px 10px;
+  }
+
+  .audio-controls {
+    flex-direction:column;
+  }
+
+  .secondary-btn {
+    width:100%;
+  }
+
+  .ad-placeholder {
+    min-height:100px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>Zynex <span>Hub Pro</span></div>
+    </div>
+
+    <div class="header-actions">
+      <a href="index.html" class="back-link" data-i18n="back">← Back to Hub</a>
+
+      <select class="language-select" id="languageSelect" aria-label="Select language">
+        <option value="en">English (EN)</option>
+        <option value="de">Deutsch (DE)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="es">Español (ES)</option>
+        <option value="it">Italiano (IT)</option>
+        <option value="nl">Nederlands (NL)</option>
+      </select>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+
+    <h1>
+      <span data-i18n="hero1">AI Voice & Audio</span><br>
+      <span class="gradient-text" data-i18n="hero2">Background Noise Remover</span>
+    </h1>
+
+    <p data-i18n="heroDesc">
+      Transform noisy recordings into cleaner studio-style audio.
+      Upload, enhance and download directly in your browser.
+    </p>
+
+    <div class="trust-badge">
+      🔒 <span data-i18n="privacy">100% Private Browser Processing & GDPR Safe — Audio never leaves your device</span>
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <div class="section-title">
+      <span>🎙️</span>
+      <span data-i18n="uploadTitle">Upload Your Audio or Video</span>
+    </div>
+
+    <label class="upload-zone" id="uploadZone" for="fileInput">
+
+      <div class="upload-icon">🎧</div>
+
+      <h3 data-i18n="uploadHeading">Drop your audio file here</h3>
+
+      <p data-i18n="uploadDesc">
+        Or click to browse MP3, WAV, M4A, OGG, MP4 and WEBM
+      </p>
+
+      <input
+        type="file"
+        id="fileInput"
+        class="file-input"
+        accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg,.mp4,.webm"
+      >
+
+    </label>
+
+    <div class="file-info" id="fileInfo"></div>
+
+  </section>
+
+  <section class="card">
+
+    <div class="section-title">
+      <span>🎚️</span>
+      <span data-i18n="presetTitle">Choose Studio Enhancement Preset</span>
+    </div>
+
+    <div class="control-grid">
+
+      <button class="preset active" data-preset="podcast">
+
+        <strong>🎤 <span data-i18n="podcast">Podcast & YouTube Studio</span></strong>
+
+        <small data-i18n="podcastDesc">
+          Vocal presence, rumble removal and broadcast compression.
+        </small>
+
+      </button>
+
+      <button class="preset" data-preset="wind">
+
+        <strong>🌬️ <span data-i18n="wind">Heavy Wind & Street Noise</span></strong>
+
+        <small data-i18n="windDesc">
+          Stronger noise reduction and focused voice clarity.
+        </small>
+
+      </button>
+
+      <button class="preset" data-preset="meeting">
+
+        <strong>🎧 <span data-i18n="meeting">Meeting & Lecture Clarity</span></strong>
+
+        <small data-i18n="meetingDesc">
+          Balanced voice leveling and hum removal.
+        </small>
+
+      </button>
+
+    </div>
+
+    <div class="slider-row">
+
+      <div class="slider-heading">
+        <label for="strength" data-i18n="strength">Noise Reduction Strength</label>
+        <span id="strengthValue">65%</span>
+      </div>
+
+      <input
+        type="range"
+        id="strength"
+        min="0"
+        max="100"
+        value="65"
+      >
+
+      <div class="range-labels">
+        <span>0%</span>
+        <span data-i18n="maximum">Maximum</span>
+        <span>100%</span>
+      </div>
+
+    </div>
+
+    <div class="toggle-row">
+
+      <label for="clarity" data-i18n="clarity">
+        ✨ Voice Clarity Boost
+      </label>
+
+      <label class="switch">
+        <input type="checkbox" id="clarity" checked>
+        <span></span>
+      </label>
+
+    </div>
+
+    <button class="primary-btn" id="processBtn" disabled data-i18n="process">
+      ✨ Clean My Audio
+    </button>
+
+    <div class="player-status" id="processStatus" aria-live="polite">
+      Upload an audio file to get started.
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+  </section>
+
+  <section class="card player-card" id="playerCard">
+
+    <div class="section-title">
+      <span>📊</span>
+      <span data-i18n="comparison">Original vs Cleaned Audio</span>
+    </div>
+
+    <div class="wave-wrap">
+
+      <span class="wave-label" id="waveLabel">Original Audio</span>
+
+      <canvas id="waveCanvas" width="850" height="125"></canvas>
+
+    </div>
+
+    <div class="audio-controls">
+
+      <button class="secondary-btn active" id="originalBtn" data-i18n="original">
+        Original Audio
+      </button>
+
+      <button class="secondary-btn" id="cleanedBtn" data-i18n="cleaned">
+        Cleaned Audio
+      </button>
+
+      <button class="secondary-btn play-btn" id="playBtn" data-i18n="play">
+        ▶ Play Audio
+      </button>
+
+    </div>
+
+    <div class="player-status" id="playStatus">
+      Ready to preview.
+    </div>
+
+    <button class="download-btn" id="downloadBtn" disabled data-i18n="download">
+      ↓ Download Cleaned Studio Audio (.WAV)
+    </button>
+
+    <p class="note" data-i18n="downloadNote">
+      High-quality uncompressed 16-bit PCM WAV export.
+    </p>
+
+  </section>
+
+  <!-- MONETAG RESPONSIVE AD PLACEMENT -->
+
+  <div class="ad-container">
+
+    <div class="ad-inner">
+
+      <div class="ad-placeholder" id="monetagAdSlot">
+        <span>Advertisement</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <section class="card content-section">
+
+    <h2 data-i18n="guideTitle">
+      How to Remove Background Noise from Voice Recordings in 3 Steps
+    </h2>
+
+    <ol>
+
+      <li data-i18n="step1">
+        Upload your audio or video recording using the upload area.
+      </li>
+
+      <li data-i18n="step2">
+        Select your preferred studio preset and adjust noise reduction strength.
+      </li>
+
+      <li data-i18n="step3">
+        Process your audio, compare the result and download your cleaned WAV file.
+      </li>
+
+    </ol>
+
+    <p style="margin-top:15px" data-i18n="guideNote">
+      All supported processing takes place locally in your browser. Results depend on recording quality and the type of background noise.
+    </p>
+
+  </section>
+
+  <section class="card content-section">
+
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <details class="faq-item">
+      <summary data-i18n="faq1q">
+        1. Is this audio cleaner completely free?
+      </summary>
+      <p data-i18n="faq1a">
+        Yes. You can use the browser-based audio processing features without an account or API key.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faq2q">
+        2. Does my audio get uploaded to a server?
+      </summary>
+      <p data-i18n="faq2a">
+        No. Audio decoding and processing happen locally in your browser. Your recordings are not uploaded by this tool.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faq3q">
+        3. Can I remove heavy wind and fan noise?
+      </summary>
+      <p data-i18n="faq3a">
+        The noise reduction filter can reduce steady background noise and some wind rumble. Severe or rapidly changing noise may remain.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary data-i18n="faq4q">
+        4. What format can I download?
+      </summary>
+      <p data-i18n="faq4a">
+        Processed audio can be exported as an uncompressed 16-bit PCM WAV file.
+      </p>
+    </details>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <p>
+    © 2027 <strong>Zynex Hub Pro</strong>.
+    <span data-i18n="footer">Free Browser Audio Studio. All rights reserved.</span>
+  </p>
+
+  <p style="margin-top:7px">
+    <a href="index.html">Zynex Hub Pro Home</a>
+    ·
+    <span data-i18n="footerPrivacy">Private audio processing</span>
+  </p>
+
+</footer>
+
+<script>
+
+/* =====================================================
+   ZYNEX HUB PRO - AUDIO CLEANER
+
+   Monetag direct link configuration
+===================================================== */
+
+const MONETAG_DIRECT_LINK = "https://uplcm.com/4/12251489";
+
+/* =====================================================
+   APPLICATION STATE
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+let originalBuffer = null;
+let cleanedBuffer = null;
+let currentFile = null;
+
+let currentPreset = "podcast";
+let currentMode = "original";
+
+let audioContext = null;
+let sourceNode = null;
+let isPlaying = false;
+let processing = false;
+
+let activeObjectURL = null;
+let playStartedAt = 0;
+let playOffset = 0;
+let playAnimation = null;
+
+const uploadZone = $("uploadZone");
+const fileInput = $("fileInput");
+const fileInfo = $("fileInfo");
+const processBtn = $("processBtn");
+const processStatus = $("processStatus");
+const strength = $("strength");
+const clarity = $("clarity");
+const playerCard = $("playerCard");
+const canvas = $("waveCanvas");
+const ctx = canvas.getContext("2d");
+
+/* =====================================================
+   MULTI-LANGUAGE TRANSLATIONS
+===================================================== */
+
+const translations = {
+
+en: {
+back:"← Back to Hub",
+hero1:"AI Voice & Audio",
+hero2:"Background Noise Remover",
+heroDesc:"Transform noisy recordings into cleaner studio-style audio. Upload, enhance and download directly in your browser.",
+privacy:"100% Private Browser Processing & GDPR Safe — Audio never leaves your device",
+uploadTitle:"Upload Your Audio or Video",
+uploadHeading:"Drop your audio file here",
+uploadDesc:"Or click to browse MP3, WAV, M4A, OGG, MP4 and WEBM",
+presetTitle:"Choose Studio Enhancement Preset",
+podcast:"Podcast & YouTube Studio",
+podcastDesc:"Vocal presence, rumble removal and broadcast compression.",
+wind:"Heavy Wind & Street Noise",
+windDesc:"Stronger noise reduction and focused voice clarity.",
+meeting:"Meeting & Lecture Clarity",
+meetingDesc:"Balanced voice leveling and hum removal.",
+strength:"Noise Reduction Strength",
+maximum:"Maximum",
+clarity:"✨ Voice Clarity Boost",
+process:"✨ Clean My Audio",
+comparison:"Original vs Cleaned Audio",
+original:"Original Audio",
+cleaned:"Cleaned Audio",
+play:"▶ Play Audio",
+pause:"⏸ Pause Audio",
+download:"↓ Download Cleaned Studio Audio (.WAV)",
+downloadNote:"High-quality uncompressed 16-bit PCM WAV export.",
+guideTitle:"How to Remove Background Noise from Voice Recordings in 3 Steps",
+step1:"Upload your audio or video recording using the upload area.",
+step2:"Select your preferred studio preset and adjust noise reduction strength.",
+step3:"Process your audio, compare the result and download your cleaned WAV file.",
+guideNote:"All supported processing takes place locally in your browser. Results depend on recording quality and the type of background noise.",
+faqTitle:"Frequently Asked Questions",
+faq1q:"1. Is this audio cleaner completely free?",
+faq1a:"Yes. You can use the browser-based audio processing features without an account or API key.",
+faq2q:"2. Does my audio get uploaded to a server?",
+faq2a:"No. Audio decoding and processing happen locally in your browser. Your recordings are not uploaded by this tool.",
+faq3q:"3. Can I remove heavy wind and fan noise?",
+faq3a:"The noise reduction filter can reduce steady background noise and some wind rumble. Severe or rapidly changing noise may remain.",
+faq4q:"4. What format can I download?",
+faq4a:"Processed audio can be exported as an uncompressed 16-bit PCM WAV file.",
+footer:"Free Browser Audio Studio. All rights reserved.",
+footerPrivacy:"Private audio processing"
+},
+
+de: {
+back:"← Zurück zum Hub",
+hero1:"KI Stimme & Audio",
+hero2:"Hintergrundgeräusche entfernen",
+heroDesc:"Verwandle verrauschte Aufnahmen in klareren Studio-Sound. Direkt im Browser.",
+privacy:"100 % private Verarbeitung – Audio bleibt auf deinem Gerät",
+uploadTitle:"Audio oder Video hochladen",
+uploadHeading:"Audiodatei hier ablegen",
+uploadDesc:"Oder klicken: MP3, WAV, M4A, OGG, MP4 und WEBM",
+presetTitle:"Studio-Voreinstellung wählen",
+podcast:"Podcast & YouTube Studio",
+podcastDesc:"Stimmpräsenz, Rauschfilter und Kompression.",
+wind:"Starker Wind & Straßenlärm",
+windDesc:"Stärkere Rauschreduzierung und Sprachklarheit.",
+meeting:"Meeting- & Vortragsklarheit",
+meetingDesc:"Ausgewogene Sprachregelung und Brummfilter.",
+strength:"Rauschreduzierung",
+maximum:"Maximum",
+clarity:"✨ Sprachklarheit verbessern",
+process:"✨ Audio bereinigen",
+comparison:"Original vs. bereinigt",
+original:"Originalaudio",
+cleaned:"Bereinigtes Audio",
+play:"▶ Audio abspielen",
+pause:"⏸ Audio pausieren",
+download:"↓ Bereinigtes Studio-Audio herunterladen (.WAV)",
+downloadNote:"Unkomprimierter 16-Bit-PCM-WAV-Export.",
+guideTitle:"Hintergrundgeräusche in 3 Schritten entfernen",
+step1:"Lade deine Audio- oder Videoaufnahme hoch.",
+step2:"Wähle eine Studio-Voreinstellung und die Rauschreduzierung.",
+step3:"Verarbeite, vergleiche und lade deine WAV-Datei herunter.",
+guideNote:"Die Verarbeitung erfolgt lokal im Browser.",
+faqTitle:"Häufig gestellte Fragen",
+faq1q:"1. Ist der Audio Cleaner kostenlos?",
+faq1a:"Ja, die Audiofunktionen können ohne Konto und API-Schlüssel verwendet werden.",
+faq2q:"2. Werden meine Aufnahmen hochgeladen?",
+faq2a:"Nein. Die Verarbeitung erfolgt lokal im Browser.",
+faq3q:"3. Kann ich Wind- und Lüftergeräusche reduzieren?",
+faq3a:"Gleichmäßige Geräusche und Windrauschen können reduziert werden. Starke Geräusche können bleiben.",
+faq4q:"4. Welches Format kann ich herunterladen?",
+faq4a:"Die Ausgabe erfolgt als unkomprimierte 16-Bit-PCM-WAV-Datei.",
+footer:"Kostenloses Browser-Audio-Studio.",
+footerPrivacy:"Private Audioverarbeitung"
+},
+
+fr: {
+back:"← Retour au Hub",
+hero1:"Voix IA & Audio",
+hero2:"Suppresseur de bruit de fond",
+heroDesc:"Transformez vos enregistrements bruyants en audio plus propre directement dans votre navigateur.",
+privacy:"Traitement privé à 100 % — votre audio reste sur votre appareil",
+uploadTitle:"Importer un fichier audio ou vidéo",
+uploadHeading:"Déposez votre fichier audio ici",
+uploadDesc:"Ou cliquez : MP3, WAV, M4A, OGG, MP4 et WEBM",
+presetTitle:"Choisir un préréglage studio",
+podcast:"Podcast & YouTube Studio",
+podcastDesc:"Présence vocale, réduction du grondement et compression.",
+wind:"Vent fort & Bruit de rue",
+windDesc:"Réduction du bruit renforcée et clarté vocale.",
+meeting:"Clarté des réunions et cours",
+meetingDesc:"Équilibrage vocal et suppression du bourdonnement.",
+strength:"Intensité de réduction du bruit",
+maximum:"Maximum",
+clarity:"✨ Amélioration de la voix",
+process:"✨ Nettoyer mon audio",
+comparison:"Audio original vs nettoyé",
+original:"Audio original",
+cleaned:"Audio nettoyé",
+play:"▶ Lire l'audio",
+pause:"⏸ Mettre en pause",
+download:"↓ Télécharger l'audio nettoyé (.WAV)",
+downloadNote:"Export WAV PCM 16 bits non compressé.",
+guideTitle:"Supprimer le bruit de fond en 3 étapes",
+step1:"Importez votre enregistrement audio ou vidéo.",
+step2:"Choisissez un préréglage et réglez la réduction du bruit.",
+step3:"Traitez, comparez et téléchargez votre fichier WAV.",
+guideNote:"Le traitement s'effectue localement dans votre navigateur.",
+faqTitle:"Questions fréquentes",
+faq1q:"1. Cet outil est-il gratuit ?",
+faq1a:"Oui, les fonctionnalités sont disponibles sans compte ni clé API.",
+faq2q:"2. Mon audio est-il envoyé sur un serveur ?",
+faq2a:"Non. Le traitement est effectué localement dans votre navigateur.",
+faq3q:"3. Puis-je réduire le vent et le bruit des ventilateurs ?",
+faq3a:"Les bruits réguliers et certains grondements peuvent être réduits.",
+faq4q:"4. Quel format puis-je télécharger ?",
+faq4a:"L'audio est exporté en WAV PCM 16 bits non compressé.",
+footer:"Studio audio gratuit dans le navigateur.",
+footerPrivacy:"Traitement audio privé"
+},
+
+es: {
+back:"← Volver al inicio",
+hero1:"Voz IA y Audio",
+hero2:"Eliminador de ruido de fondo",
+heroDesc:"Convierte grabaciones ruidosas en audio más limpio directamente en tu navegador.",
+privacy:"Procesamiento privado — el audio nunca sale de tu dispositivo",
+uploadTitle:"Subir audio o vídeo",
+uploadHeading:"Suelta tu archivo de audio aquí",
+uploadDesc:"O haz clic: MP3, WAV, M4A, OGG, MP4 y WEBM",
+presetTitle:"Elegir configuración de estudio",
+podcast:"Podcast y YouTube Studio",
+podcastDesc:"Presencia vocal, reducción de graves y compresión.",
+wind:"Viento fuerte y ruido de calle",
+windDesc:"Reducción de ruido y mayor claridad vocal.",
+meeting:"Claridad para reuniones y clases",
+meetingDesc:"Nivelación de voz y eliminación de zumbidos.",
+strength:"Intensidad de reducción de ruido",
+maximum:"Máximo",
+clarity:"✨ Mejorar claridad de voz",
+process:"✨ Limpiar mi audio",
+comparison:"Audio original vs. limpio",
+original:"Audio original",
+cleaned:"Audio limpio",
+play:"▶ Reproducir audio",
+pause:"⏸ Pausar audio",
+download:"↓ Descargar audio limpio (.WAV)",
+downloadNote:"Exportación WAV PCM de 16 bits sin comprimir.",
+guideTitle:"Eliminar el ruido de fondo en 3 pasos",
+step1:"Sube tu grabación de audio o vídeo.",
+step2:"Selecciona un ajuste y la intensidad de reducción.",
+step3:"Procesa, compara y descarga tu archivo WAV.",
+guideNote:"Todo el procesamiento se realiza localmente en tu navegador.",
+faqTitle:"Preguntas frecuentes",
+faq1q:"1. ¿Es gratuito este limpiador de audio?",
+faq1a:"Sí, puedes usar las funciones sin cuenta ni clave API.",
+faq2q:"2. ¿Se sube mi audio a un servidor?",
+faq2a:"No. El procesamiento ocurre localmente en el navegador.",
+faq3q:"3. ¿Puede reducir el viento y los ventiladores?",
+faq3a:"Puede reducir ruidos constantes y algunos sonidos del viento.",
+faq4q:"4. ¿Qué formato puedo descargar?",
+faq4a:"Puedes exportar audio WAV PCM de 16 bits sin comprimir.",
+footer:"Estudio de audio gratuito para navegador.",
+footerPrivacy:"Procesamiento de audio privado"
+},
+
+it: {
+back:"← Torna all'Hub",
+hero1:"Voce IA e Audio",
+hero2:"Rimozione rumore di fondo",
+heroDesc:"Trasforma registrazioni rumorose in audio più pulito direttamente nel browser.",
+privacy:"Elaborazione privata — l'audio non lascia mai il dispositivo",
+uploadTitle:"Carica audio o video",
+uploadHeading:"Trascina qui il file audio",
+uploadDesc:"Oppure clicca: MP3, WAV, M4A, OGG, MP4 e WEBM",
+presetTitle:"Scegli il preset studio",
+podcast:"Podcast e YouTube Studio",
+podcastDesc:"Presenza vocale, riduzione dei bassi e compressione.",
+wind:"Vento forte e rumore stradale",
+windDesc:"Riduzione del rumore e maggiore chiarezza vocale.",
+meeting:"Chiarezza riunioni e lezioni",
+meetingDesc:"Livellamento della voce e rimozione del ronzio.",
+strength:"Intensità riduzione rumore",
+maximum:"Massimo",
+clarity:"✨ Migliora chiarezza vocale",
+process:"✨ Pulisci il mio audio",
+comparison:"Audio originale vs pulito",
+original:"Audio originale",
+cleaned:"Audio pulito",
+play:"▶ Riproduci audio",
+pause:"⏸ Pausa audio",
+download:"↓ Scarica audio pulito (.WAV)",
+downloadNote:"Esportazione WAV PCM non compresso a 16 bit.",
+guideTitle:"Rimuovere il rumore in 3 passaggi",
+step1:"Carica la registrazione audio o video.",
+step2:"Scegli un preset e regola la riduzione del rumore.",
+step3:"Elabora, confronta e scarica il file WAV.",
+guideNote:"L'elaborazione avviene localmente nel browser.",
+faqTitle:"Domande frequenti",
+faq1q:"1. Questo strumento è gratuito?",
+faq1a:"Sì, puoi usare le funzioni senza account o chiavi API.",
+faq2q:"2. L'audio viene caricato su un server?",
+faq2a:"No. L'elaborazione avviene localmente nel browser.",
+faq3q:"3. Posso ridurre vento e rumore delle ventole?",
+faq3a:"Può ridurre rumori costanti e alcuni rumori del vento.",
+faq4q:"4. Quale formato posso scaricare?",
+faq4a:"Puoi esportare file WAV PCM non compressi a 16 bit.",
+footer:"Studio audio gratuito nel browser.",
+footerPrivacy:"Elaborazione audio privata"
+},
+
+nl: {
+back:"← Terug naar Hub",
+hero1:"AI Stem & Audio",
+hero2:"Achtergrondruis verwijderen",
+heroDesc:"Maak je opnames schoner, rechtstreeks in je browser.",
+privacy:"100% privé — audio verlaat je apparaat nooit",
+uploadTitle:"Audio of video uploaden",
+uploadHeading:"Sleep je audiobestand hierheen",
+uploadDesc:"Of klik: MP3, WAV, M4A, OGG, MP4 en WEBM",
+presetTitle:"Kies studioverbetering",
+podcast:"Podcast & YouTube Studio",
+podcastDesc:"Stemhelderheid, bromfilter en compressie.",
+wind:"Harde wind & straatgeluid",
+windDesc:"Sterkere ruisonderdrukking en stemhelderheid.",
+meeting:"Vergadering- en leshelderheid",
+meetingDesc:"Gebalanceerde stemregeling en bromfilter.",
+strength:"Ruisonderdrukking",
+maximum:"Maximum",
+clarity:"✨ Stemhelderheid verbeteren",
+process:"✨ Audio opschonen",
+comparison:"Origineel versus opgeschoond",
+original:"Originele audio",
+cleaned:"Opgeschoonde audio",
+play:"▶ Audio afspelen",
+pause:"⏸ Audio pauzeren",
+download:"↓ Opgeschoonde studio-audio downloaden (.WAV)",
+downloadNote:"Ongecomprimeerde 16-bit PCM WAV-export.",
+guideTitle:"Achtergrondruis verwijderen in 3 stappen",
+step1:"Upload je audio- of video-opname.",
+step2:"Kies een preset en stel de ruisonderdrukking in.",
+step3:"Verwerk, vergelijk en download je WAV-bestand.",
+guideNote:"Alle verwerking gebeurt lokaal in je browser.",
+faqTitle:"Veelgestelde vragen",
+faq1q:"1. Is deze audioreiniger gratis?",
+faq1a:"Ja. Je kunt de functies zonder account of API-sleutel gebruiken.",
+faq2q:"2. Wordt mijn audio naar een server geüpload?",
+faq2a:"Nee. De verwerking gebeurt lokaal in je browser.",
+faq3q:"3. Kan ik wind en ventilatorgeluid verminderen?",
+faq3a:"Constante achtergrondgeluiden en sommige windgeluiden kunnen worden verminderd.",
+faq4q:"4. Welk formaat kan ik downloaden?",
+faq4a:"Je kunt ongecomprimeerde 16-bit PCM WAV-bestanden exporteren.",
+footer:"Gratis audio-studio in je browser.",
+footerPrivacy:"Privé audioverwerking"
+}
+
+};
+
+let language = "en";
+
+function setLanguage(lang) {
+
+  language = translations[lang] ? lang : "en";
+
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+
+    const key = el.dataset.i18n;
+
+    if (translations[language][key]) {
+      el.textContent = translations[language][key];
+    }
+
+  });
+
+  $("languageSelect").value = language;
+
+}
+
+$("languageSelect").addEventListener("change", e => {
+  setLanguage(e.target.value);
+});
+
+/* =====================================================
+   FILE UPLOAD
+===================================================== */
+
+function formatBytes(bytes) {
+
+  if (bytes < 1024) return bytes + " B";
+
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+
+  return (bytes / 1048576).toFixed(2) + " MB";
+
+}
+
+function formatTime(seconds) {
+
+  const m = Math.floor(seconds / 60);
+
+  const s = Math.floor(seconds % 60);
+
+  return m + ":" + String(s).padStart(2,"0");
+
+}
+
+function setStatus(message) {
+  processStatus.textContent = message;
+}
+
+fileInput.addEventListener("change", e => {
+
+  if (e.target.files[0]) {
+    loadFile(e.target.files[0]);
+  }
+
+});
+
+uploadZone.addEventListener("dragover", e => {
+
+  e.preventDefault();
+
+  uploadZone.classList.add("dragover");
+
+});
+
+uploadZone.addEventListener("dragleave", () => {
+
+  uploadZone.classList.remove("dragover");
+
+});
+
+uploadZone.addEventListener("drop", e => {
+
+  e.preventDefault();
+
+  uploadZone.classList.remove("dragover");
+
+  const file = e.dataTransfer.files[0];
+
+  if (file) loadFile(file);
+
+});
+
+async function loadFile(file) {
+
+  const validExtensions = /\.(mp3|wav|m4a|ogg|mp4|webm)$/i;
+
+  if (!file.type.startsWith("audio/") &&
+      !file.type.startsWith("video/") &&
+      !validExtensions.test(file.name)) {
+
+    alert("Please choose a supported audio or video file.");
+
+    return;
+
+  }
+
+  if (file.size > 250 * 1024 * 1024) {
+
+    alert("Please choose a file smaller than 250 MB.");
+
+    return;
+
+  }
+
+  stopPlayback();
+
+  currentFile = file;
+
+  originalBuffer = null;
+
+  cleanedBuffer = null;
+
+  playerCard.style.display = "none";
+
+  $("downloadBtn").disabled = true;
+
+  processBtn.disabled = true;
+
+  setStatus("Loading and decoding audio...");
+
+  fileInfo.style.display = "block";
+
+  fileInfo.innerHTML =
+    "<strong>" + escapeHTML(file.name) + "</strong><br>" +
+    formatBytes(file.size) + " · Decoding...";
+
+  try {
+
+    const arrayBuffer = await file.arrayBuffer();
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+
+    if (!AC) throw new Error("Web Audio API is not supported.");
+
+    if (!audioContext || audioContext.state === "closed") {
+
+      audioContext = new AC();
+
+    }
+
+    const decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
+
+    originalBuffer = decoded;
+
+    cleanedBuffer = null;
+
+    fileInfo.innerHTML =
+      "<strong>" + escapeHTML(file.name) + "</strong><br>" +
+      formatBytes(file.size) + " · " +
+      formatTime(decoded.duration) + " · " +
+      decoded.sampleRate + " Hz · " +
+      decoded.numberOfChannels + " channel(s)";
+
+    processBtn.disabled = false;
+
+    setStatus("Audio ready. Choose your preset and clean it.");
+
+  } catch (error) {
+
+    console.error(error);
+
+    fileInfo.innerHTML = "Unable to decode this file.";
+
+    setStatus(
+      "Could not decode this format. Browser codec support may vary."
+    );
+
+    alert(
+      "Unable to decode this file. Try a standard MP3 or WAV file, or convert the video audio to WAV first."
+    );
+
+  }
+
+}
+
+function escapeHTML(str) {
+
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+
+}
+
+/* =====================================================
+   PRESET SELECTION
+===================================================== */
+
+document.querySelectorAll(".preset").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".preset").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    currentPreset = button.dataset.preset;
+
+  });
+
+});
+
+strength.addEventListener("input", () => {
+
+  $("strengthValue").textContent = strength.value + "%";
+
+});
+
+/* =====================================================
+   FFT ENGINE - RADIX 2
+===================================================== */
+
+function fft(real, imag, inverse = false) {
+
+  const n = real.length;
+
+  let j = 0;
+
+  for (let i = 1; i < n; i++) {
+
+    let bit = n >> 1;
+
+    while (j & bit) {
+
+      j ^= bit;
+
+      bit >>= 1;
+
+    }
+
+    j ^= bit;
+
+    if (i < j) {
+
+      [real[i],real[j]] = [real[j],real[i]];
+
+      [imag[i],imag[j]] = [imag[j],imag[i]];
+
+    }
+
+  }
+
+  for (let len = 2; len <= n; len <<= 1) {
+
+    const angle =
+      (inverse ? 2 : -2) * Math.PI / len;
+
+    const wr0 = Math.cos(angle);
+
+    const wi0 = Math.sin(angle);
+
+    for (let i = 0; i < n; i += len) {
+
+      let wr = 1;
+
+      let wi = 0;
+
+      for (let k = 0; k < len / 2; k++) {
+
+        const u = i + k;
+
+        const v = u + len / 2;
+
+        const tr = wr * real[v] - wi * imag[v];
+
+        const ti = wr * imag[v] + wi * real[v];
+
+        real[v] = real[u] - tr;
+
+        imag[v] = imag[u] - ti;
+
+        real[u] += tr;
+
+        imag[u] += ti;
+
+        const nextWr = wr * wr0 - wi * wi0;
+
+        wi = wr * wi0 + wi * wr0;
+
+        wr = nextWr;
+
+      }
+
+    }
+
+  }
+
+  if (inverse) {
+
+    for (let i = 0; i < n; i++) {
+
+      real[i] /= n;
+
+      imag[i] /= n;
+
+    }
+
+  }
+
+}
+
+/* =====================================================
+   CUSTOM SPECTRAL NOISE REDUCTION
+
+   STFT analysis
+   Noise profile from lower-energy frames
+   Frequency-dependent attenuation
+   Overlap-add synthesis
+===================================================== */
+
+function spectralGate(input, sampleRate, amount, preset) {
+
+  const N = 2048;
+
+  const HOP = 512;
+
+  const bins = N / 2 + 1;
+
+  const length = input.length;
+
+  const paddedLength = Math.ceil(length / HOP) * HOP + N;
+
+  const output = new Float32Array(paddedLength);
+
+  const normalization = new Float32Array(paddedLength);
+
+  const window = new Float32Array(N);
+
+  for (let i = 0; i < N; i++) {
+
+    window[i] = 0.5 - 0.5 * Math.cos(
+      2 * Math.PI * i / (N - 1)
+    );
+
+  }
+
+  const frameCount = Math.ceil(length / HOP) + 1;
+
+  const frames = [];
+
+  const frameEnergy = [];
+
+  const reduction = amount / 100;
+
+  const presetFloor = preset === "wind" ? 0.055 :
+                      preset === "podcast" ? 0.13 : 0.19;
+
+  for (let f = 0; f < frameCount; f++) {
+
+    const real = new Float64Array(N);
+
+    const imag = new Float64Array(N);
+
+    const start = f * HOP;
+
+    let energy = 0;
+
+    for (let i = 0; i < N; i++) {
+
+      const sample = input[start + i] || 0;
+
+      real[i] = sample * window[i];
+
+      energy += sample * sample;
+
+    }
+
+    fft(real,imag);
+
+    const magnitudes = new Float32Array(bins);
+
+    for (let k = 0; k < bins; k++) {
+
+      magnitudes[k] = Math.sqrt(
+        real[k] * real[k] + imag[k] * imag[k]
+      );
+
+    }
+
+    frames.push({real,imag,magnitudes});
+
+    frameEnergy.push(energy / N);
+
+  }
+
+  /*
+   Estimate the noise floor from low-energy frames.
+   This is an automatic estimate, not a separate
+   recorded noise calibration.
+  */
+
+  const sorted = [...frameEnergy].sort((a,b) => a-b);
+
+  const threshold = sorted[
+    Math.floor(sorted.length * 0.25)
+  ];
+
+  const noiseSum = new Float64Array(bins);
+
+  let noiseCount = 0;
+
+  frames.forEach((frame,index) => {
+
+    if (frameEnergy[index] <= threshold * 1.7) {
+
+      for (let k = 0; k < bins; k++) {
+
+        noiseSum[k] += frame.magnitudes[k];
+
+      }
+
+      noiseCount++;
+
+    }
+
+  });
+
+  const noiseProfile = new Float32Array(bins);
+
+  for (let k = 0; k < bins; k++) {
+
+    noiseProfile[k] =
+      noiseSum[k] / Math.max(noiseCount,1);
+
+  }
+
+  /*
+   Smooth noise profile across frequency.
+  */
+
+  const smoothNoise = new Float32Array(bins);
+
+  for (let k = 0; k < bins; k++) {
+
+    const a = noiseProfile[Math.max(0,k-1)];
+
+    const b = noiseProfile[k];
+
+    const c = noiseProfile[Math.min(bins-1,k+1)];
+
+    smoothNoise[k] = (a + 2*b + c) / 4;
+
+  }
+
+  /*
+   Spectral gain and overlap-add reconstruction.
+  */
+
+  const floor = 1 - reduction * (1 - presetFloor);
+
+  const timeSmoothing = 0.65;
+
+  let previousGain = new Float32Array(bins);
+
+  previousGain.fill(1);
+
+  frames.forEach((frame,f) => {
+
+    const real = frame.real;
+
+    const imag = frame.imag;
+
+    for (let k = 0; k < bins; k++) {
+
+      const magnitude = frame.magnitudes[k];
+
+      const noise = smoothNoise[k];
+
+      const ratio = noise / (magnitude + 0.000001);
+
+      let targetGain =
+        1 - reduction * Math.min(0.95,ratio * 1.45);
+
+      targetGain = Math.max(floor,targetGain);
+
+      /*
+       Attenuate frequencies outside the main
+       voice range more aggressively for wind preset.
+      */
+
+      const frequency = k * sampleRate / N;
+
+      if (preset === "wind") {
+
+        if (frequency < 95) {
+
+          targetGain *= 1 - reduction * 0.72;
+
+        } else if (frequency > 8500) {
+
+          targetGain *= 1 - reduction * 0.25;
+
+        }
+
+      }
+
+      targetGain =
+        timeSmoothing * previousGain[k] +
+        (1-timeSmoothing) * targetGain;
+
+      previousGain[k] = targetGain;
+
+      real[k] *= targetGain;
+
+      imag[k] *= targetGain;
+
+      if (k > 0 && k < N/2) {
+
+        real[N-k] *= targetGain;
+
+        imag[N-k] *= -targetGain;
+
+      }
+
+    }
+
+    fft(real,imag,true);
+
+    const start = f * HOP;
+
+    for (let i = 0; i < N; i++) {
+
+      const index = start + i;
+
+      if (index >= paddedLength) continue;
+
+      output[index] += real[i] * window[i];
+
+      normalization[index] += window[i] * window[i];
+
+    }
+
+  });
+
+  const result = new Float32Array(length);
+
+  for (let i = 0; i < length; i++) {
+
+    result[i] = normalization[i] > 0.00001
+      ? output[i] / normalization[i]
+      : input[i];
+
+  }
+
+  return result;
+
+}
+
+/* =====================================================
+   OFFLINE AUDIO ENHANCEMENT
+===================================================== */
+
+async function enhanceAudio(buffer) {
+
+  const sampleRate = buffer.sampleRate;
+
+  const channels = buffer.numberOfChannels;
+
+  const amount = Number(strength.value);
+
+  const outputChannels = [];
+
+  for (let ch = 0; ch < channels; ch++) {
+
+    setStatus(
+      "Reducing background noise... Channel " +
+      (ch+1) + "/" + channels
+    );
+
+    await new Promise(resolve => setTimeout(resolve,20));
+
+    const input = buffer.getChannelData(ch);
+
+    const filtered = spectralGate(
+      input,
+      sampleRate,
+      amount,
+      currentPreset
+    );
+
+    outputChannels.push(filtered);
+
+  }
+
+  /*
+   Apply native Web Audio filters and compression
+   in an OfflineAudioContext.
+  */
+
+  const OfflineAC =
+    window.OfflineAudioContext ||
+    window.webkitOfflineAudioContext;
+
+  if (!OfflineAC) {
+
+    throw new Error("OfflineAudioContext is unavailable.");
+
+  }
+
+  const offline = new OfflineAC(
+    channels,
+    buffer.length,
+    sampleRate
+  );
+
+  const source = offline.createBufferSource();
+
+  const spectralBuffer = offline.createBuffer(
+    channels,
+    buffer.length,
+    sampleRate
+  );
+
+  for (let ch = 0; ch < channels; ch++) {
+
+    spectralBuffer.copyToChannel(outputChannels[ch],ch);
+
+  }
+
+  source.buffer = spectralBuffer;
+
+  const highpass = offline.createBiquadFilter();
+
+  highpass.type = "highpass";
+
+  highpass.frequency.value =
+    currentPreset === "wind" ? 115 :
+    currentPreset === "podcast" ? 85 : 65;
+
+  highpass.Q.value = 0.707;
+
+  const lowpass = offline.createBiquadFilter();
+
+  lowpass.type = "lowpass";
+
+  lowpass.frequency.value =
+    currentPreset === "podcast" ? 13500 : 11500;
+
+  lowpass.Q.value = 0.707;
+
+  const compressor = offline.createDynamicsCompressor();
+
+  if (currentPreset === "podcast") {
+
+    compressor.threshold.value = -24;
+
+    compressor.knee.value = 20;
+
+    compressor.ratio.value = 3.5;
+
+    compressor.attack.value = 0.008;
+
+    compressor.release.value = 0.18;
+
+  } else if (currentPreset === "wind") {
+
+    compressor.threshold.value = -27;
+
+    compressor.knee.value = 18;
+
+    compressor.ratio.value = 4;
+
+    compressor.attack.value = 0.012;
+
+    compressor.release.value = 0.22;
+
+  } else {
+
+    compressor.threshold.value = -20;
+
+    compressor.knee.value = 22;
+
+    compressor.ratio.value = 2.5;
+
+    compressor.attack.value = 0.015;
+
+    compressor.release.value = 0.25;
+
+  }
+
+  const clarityFilter = offline.createBiquadFilter();
+
+  clarityFilter.type = "peaking";
+
+  clarityFilter.frequency.value = 3200;
+
+  clarityFilter.Q.value = 0.9;
+
+  clarityFilter.gain.value =
+    clarity.checked ? (
+      currentPreset === "podcast" ? 3 :
+      currentPreset === "wind" ? 2 :
+      1.8
+    ) : 0;
+
+  source.connect(highpass);
+
+  highpass.connect(lowpass);
+
+  lowpass.connect(clarityFilter);
+
+  clarityFilter.connect(compressor);
+
+  compressor.connect(offline.destination);
+
+  source.start(0);
+
+  setStatus("Applying studio voice enhancement...");
+
+  const result = await offline.startRendering();
+
+  return result;
+
+}
+
+/* =====================================================
+   PROCESS BUTTON
+===================================================== */
+
+processBtn.addEventListener("click", async () => {
+
+  if (!originalBuffer || processing) return;
+
+  processing = true;
+
+  processBtn.disabled = true;
+
+  $("downloadBtn").disabled = true;
+
+  $("progressBar").style.width = "5%";
+
+  try {
+
+    setStatus("Starting audio enhancement...");
+
+    $("progressBar").style.width = "10%";
+
+    cleanedBuffer = await enhanceAudio(originalBuffer);
+
+    $("progressBar").style.width = "100%";
+
+    setStatus("✓ Audio successfully enhanced. Preview your result.");
+
+    playerCard.style.display = "block";
+
+    $("downloadBtn").disabled = false;
+
+    currentMode = "original";
+
+    drawWaveform(originalBuffer);
+
+    $("waveLabel").textContent = "Original Audio";
+
+    $("originalBtn").classList.add("active");
+
+    $("cleanedBtn").classList.remove("active");
+
+    $("downloadBtn").disabled = false;
+
+    playerCard.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    setStatus("Processing failed: " + error.message);
+
+    alert(
+      "Audio processing failed. Try a shorter file or a lower-complexity recording."
+    );
+
+  } finally {
+
+    processing = false;
+
+    processBtn.disabled = !originalBuffer;
+
+  }
+
+});
+
+/* =====================================================
+   WAVEFORM VISUALIZER
+===================================================== */
+
+function drawWaveform(buffer) {
+
+  const data = buffer.getChannelData(0);
+
+  const width = canvas.width;
+
+  const height = canvas.height;
+
+  const center = height / 2;
+
+  ctx.clearRect(0,0,width,height);
+
+  ctx.fillStyle = "#080e1a";
+
+  ctx.fillRect(0,0,width,height);
+
+  ctx.strokeStyle = "rgba(148,163,184,.12)";
+
+  ctx.lineWidth = 1;
+
+  ctx.beginPath();
+
+  ctx.moveTo(0,center);
+
+  ctx.lineTo(width,center);
+
+  ctx.stroke();
+
+  const step = Math.max(1,Math.floor(data.length / width));
+
+  const gradient = ctx.createLinearGradient(0,0,width,0);
+
+  gradient.addColorStop(0,"#8b5cf6");
+
+  gradient.addColorStop(1,"#06b6d4");
+
+  ctx.fillStyle = gradient;
+
+  for (let x = 0; x < width; x++) {
+
+    const start = x * step;
+
+    let min = 1;
+
+    let max = -1;
+
+    for (let i = 0; i < step && start+i < data.length; i++) {
+
+      const v = data[start+i];
+
+      if (v < min) min = v;
+
+      if (v > max) max = v;
+
+    }
+
+    const y1 = center + min * center * .85;
+
+    const y2 = center + max * center * .85;
+
+    ctx.fillRect(x,y2,1,Math.max(1,y1-y2));
+
+  }
+
+}
+
+/* =====================================================
+   ORIGINAL / CLEANED SWITCH
+===================================================== */
+
+function switchMode(mode) {
+
+  if (isPlaying) stopPlayback();
+
+  currentMode = mode;
+
+  const buffer = mode === "original"
+    ? originalBuffer
+    : cleanedBuffer;
+
+  if (!buffer) return;
+
+  drawWaveform(buffer);
+
+  $("originalBtn").classList.toggle(
+    "active",
+    mode === "original"
+  );
+
+  $("cleanedBtn").classList.toggle(
+    "active",
+    mode === "cleaned"
+  );
+
+  $("waveLabel").textContent =
+    mode === "original"
+    ? "Original Audio"
+    : "Cleaned Audio";
+
+  $("playStatus").textContent =
+    mode === "original"
+    ? "Listening to original audio."
+    : "Listening to cleaned audio.";
+
+}
+
+$("originalBtn").addEventListener("click", () => {
+  switchMode("original");
+});
+
+$("cleanedBtn").addEventListener("click", () => {
+  switchMode("cleaned");
+});
+
+/* =====================================================
+   AUDIO PLAYBACK
+===================================================== */
+
+async function playAudio() {
+
+  const buffer = currentMode === "original"
+    ? originalBuffer
+    : cleanedBuffer;
+
+  if (!buffer) return;
+
+  const AC = window.AudioContext || window.webkitAudioContext;
+
+  if (!audioContext || audioContext.state === "closed") {
+
+    audioContext = new AC();
+
+  }
+
+  if (audioContext.state === "suspended") {
+
+    await audioContext.resume();
+
+  }
+
+  sourceNode = audioContext.createBufferSource();
+
+  sourceNode.buffer = buffer;
+
+  sourceNode.connect(audioContext.destination);
+
+  playStartedAt = audioContext.currentTime;
+
+  sourceNode.start(0,playOffset);
+
+  isPlaying = true;
+
+  $("playBtn").textContent = "⏸ Pause Audio";
+
+  sourceNode.onended = () => {
+
+    if (isPlaying) {
+
+      playOffset = 0;
+
+      stopPlayback();
+
+    }
+
+  };
+
+  updatePlaybackProgress(buffer);
+
+}
+
+function updatePlaybackProgress(buffer) {
+
+  cancelAnimationFrame(playAnimation);
+
+  function update() {
+
+    if (!isPlaying) return;
+
+    const elapsed =
+      audioContext.currentTime - playStartedAt + playOffset;
+
+    $("playStatus").textContent =
+      formatTime(elapsed) + " / " +
+      formatTime(buffer.duration);
+
+    playAnimation = requestAnimationFrame(update);
+
+  }
+
+  update();
+
+}
+
+function stopPlayback() {
+
+  if (sourceNode) {
+
+    try {
+
+      sourceNode.onended = null;
+
+      sourceNode.stop();
+
+    } catch(e) {}
+
+    sourceNode.disconnect();
+
+    sourceNode = null;
+
+  }
+
+  isPlaying = false;
+
+  playOffset = 0;
+
+  cancelAnimationFrame(playAnimation);
+
+  $("playBtn").textContent =
+    "▶ Play Audio";
+
+}
+
+$("playBtn").addEventListener("click", async () => {
+
+  if (isPlaying) {
+
+    stopPlayback();
+
+    $("playStatus").textContent = "Playback stopped.";
+
+  } else {
+
+    try {
+
+      await playAudio();
+
+    } catch(error) {
+
+      console.error(error);
+
+      $("playStatus").textContent =
+        "Playback error: " + error.message;
+
+    }
+
+  }
+
+});
+
+/* =====================================================
+   WAV PCM 16-BIT ENCODER
+===================================================== */
+
+function encodeWAV(buffer) {
+
+  const channels = buffer.numberOfChannels;
+
+  const sampleRate = buffer.sampleRate;
+
+  const samples = buffer.length;
+
+  const bytesPerSample = 2;
+
+  const blockAlign = channels * bytesPerSample;
+
+  const dataSize = samples * blockAlign;
+
+  const arrayBuffer = new ArrayBuffer(44 + dataSize);
+
+  const view = new DataView(arrayBuffer);
+
+  function writeString(offset,string) {
+
+    for (let i = 0; i < string.length; i++) {
+
+      view.setUint8(offset+i,string.charCodeAt(i));
+
+    }
+
+  }
+
+  writeString(0,"RIFF");
+
+  view.setUint32(4,36+dataSize,true);
+
+  writeString(8,"WAVE");
+
+  writeString(12,"fmt ");
+
+  view.setUint32(16,16,true);
+
+  view.setUint16(20,1,true);
+
+  view.setUint16(22,channels,true);
+
+  view.setUint32(24,sampleRate,true);
+
+  view.setUint32(
+    28,
+    sampleRate * blockAlign,
+    true
+  );
+
+  view.setUint16(32,blockAlign,true);
+
+  view.setUint16(34,16,true);
+
+  writeString(36,"data");
+
+  view.setUint32(40,dataSize,true);
+
+  const channelData = [];
+
+  for (let ch = 0; ch < channels; ch++) {
+
+    channelData.push(buffer.getChannelData(ch));
+
+  }
+
+  let offset = 44;
+
+  for (let i = 0; i < samples; i++) {
+
+    for (let ch = 0; ch < channels; ch++) {
+
+      let sample = channelData[ch][i];
+
+      sample = Math.max(-1,Math.min(1,sample));
+
+      const pcm = sample < 0
+        ? sample * 32768
+        : sample * 32767;
+
+      view.setInt16(offset,pcm,true);
+
+      offset += 2;
+
+    }
+
+  }
+
+  return new Blob(
+    [arrayBuffer],
+    {type:"audio/wav"}
+  );
+
+}
+
+/* =====================================================
+   DOWNLOAD + MONETAG DIRECT LINK
+
+   The new tab is opened synchronously during the
+   user's click to avoid common popup-blocker issues.
+
+   The audio download is generated locally.
+===================================================== */
+
+$("downloadBtn").addEventListener("click", () => {
+
+  if (!cleanedBuffer) return;
+
+  let adWindow = null;
+
+  /*
+   Open the configurable Monetag direct link
+   in a new tab after an intentional download click.
+  */
+
+  if (
+    MONETAG_DIRECT_LINK &&
+    MONETAG_DIRECT_LINK.startsWith("https://")
+  ) {
+
+    adWindow = window.open(
+      MONETAG_DIRECT_LINK,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  }
+
+  try {
+
+    const wavBlob = encodeWAV(cleanedBuffer);
+
+    if (activeObjectURL) {
+
+      URL.revokeObjectURL(activeObjectURL);
+
+    }
+
+    activeObjectURL = URL.createObjectURL(wavBlob);
+
+    const link = document.createElement("a");
+
+    link.href = activeObjectURL;
+
+    const baseName = currentFile
+      ? currentFile.name.replace(/\.[^.]+$/,"")
+      : "audio";
+
+    link.download = baseName + "-zynex-cleaned.wav";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    $("playStatus").textContent =
+      "✓ WAV download started.";
+
+  } catch(error) {
+
+    console.error(error);
+
+    if (adWindow) adWindow.close();
+
+    alert("Unable to export WAV audio.");
+
+  }
+
+});
+
+/* =====================================================
+   CLEANUP
+===================================================== */
+
+window.addEventListener("beforeunload", () => {
+
+  stopPlayback();
+
+  if (activeObjectURL) {
+
+    URL.revokeObjectURL(activeObjectURL);
+
+  }
+
+});
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+setLanguage("en");
+
+drawEmptyWaveform();
+
+function drawEmptyWaveform() {
+
+  ctx.fillStyle = "#080e1a";
+
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.strokeStyle = "rgba(6,182,212,.45)";
+
+  ctx.beginPath();
+
+  const center = canvas.height / 2;
+
+  ctx.moveTo(0,center);
+
+  ctx.lineTo(canvas.width,center);
+
+  ctx.stroke();
+
+}
+
+</script>
+
+</body>
+</html>
