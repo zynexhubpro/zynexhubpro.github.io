@@ -1,0 +1,1851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aesthetic Wallpaper Maker – Free HD iPhone Wallpaper | Zynex Hub Pro</title>
+
+<meta name="description" content="Create beautiful custom iPhone aesthetic wallpapers with quotes, names, elegant typography and dreamy backgrounds. Free 1080x1920 HD PNG downloads. 100% private and offline.">
+<meta name="keywords" content="aesthetic wallpaper maker, iPhone wallpaper maker, custom quote wallpaper, aesthetic lockscreen, free HD wallpaper, Zynex Hub Pro">
+<meta name="author" content="Zynex Hub Pro">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#090d16">
+
+<link rel="canonical" href="https://zynexhubpro.github.io/wallpaper-maker.html">
+
+<meta property="og:title" content="Free Aesthetic Wallpaper Maker | Zynex Hub Pro">
+<meta property="og:description" content="Design your own beautiful aesthetic phone wallpaper. Free HD PNG export.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zynexhubpro.github.io/wallpaper-maker.html">
+
+<!-- ==================================================
+ MONETAG INTEGRATION PLACEHOLDERS
+
+ Add your Monetag Vignette script below if required.
+
+ Add your Monetag In-Page Push script below if required.
+
+ Keep scripts supplied by Monetag in their original form.
+=================================================== -->
+
+<style>
+:root {
+  --bg:#090d16;
+  --panel:#111827;
+  --panel2:#172033;
+  --border:#263247;
+  --violet:#8b5cf6;
+  --cyan:#06b6d4;
+  --text:#f4f6fc;
+  --muted:#94a3b8;
+  --radius:17px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.5;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+header {
+  background:#090d16;
+  border-bottom:1px solid #202b40;
+  padding:15px 5%;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.header-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:18px;
+  font-weight:800;
+}
+
+.logo {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  color:white;
+  border-radius:11px;
+  font-size:22px;
+  font-weight:900;
+}
+
+.brand span {
+  color:var(--cyan);
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+select {
+  background:#182235;
+  color:white;
+  border:1px solid #35445d;
+  border-radius:9px;
+  padding:9px 12px;
+  outline:none;
+}
+
+.back-link {
+  color:#c4b5fd;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+main {
+  width:min(1120px,94%);
+  margin:35px auto;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.hero h1 {
+  font-size:clamp(25px,4vw,39px);
+  line-height:1.2;
+  margin:0 0 12px;
+  letter-spacing:-1.2px;
+}
+
+.gradient-text {
+  background:linear-gradient(90deg,#a78bfa,#22d3ee);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+  font-size:14px;
+}
+
+.privacy-badge {
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:8px 13px;
+  background:#10251f;
+  border:1px solid #1c5942;
+  border-radius:30px;
+  color:#86efac;
+  font-size:12px;
+  font-weight:700;
+  margin-top:17px;
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:21px;
+}
+
+.panel-title {
+  font-size:17px;
+  font-weight:800;
+  margin:0 0 18px;
+}
+
+.section-label {
+  display:block;
+  font-size:12px;
+  font-weight:750;
+  color:#cbd5e1;
+  margin:18px 0 9px;
+}
+
+.background-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.bg-option {
+  background:#1a2538;
+  border:2px solid transparent;
+  padding:0;
+  border-radius:11px;
+  overflow:hidden;
+  color:white;
+  text-align:left;
+  transition:.2s;
+}
+
+.bg-option.active {
+  border-color:var(--violet);
+  box-shadow:0 0 0 2px #8b5cf633;
+}
+
+.bg-thumb {
+  height:65px;
+  width:100%;
+}
+
+.bg-option span {
+  display:block;
+  font-size:10px;
+  padding:7px 5px;
+  font-weight:650;
+  min-height:34px;
+}
+
+input[type="text"],textarea {
+  width:100%;
+  background:#0c1422;
+  color:white;
+  border:1px solid #344158;
+  border-radius:10px;
+  padding:12px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--violet);
+}
+
+textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+select.full {
+  width:100%;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.upload-box {
+  display:block;
+  text-align:center;
+  padding:15px;
+  border:1px dashed #64748b;
+  background:#0c1422;
+  border-radius:12px;
+  color:#cbd5e1;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.upload-box input {
+  display:none;
+}
+
+.toggle-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+  padding:12px;
+  border-radius:10px;
+  background:#0c1422;
+  font-size:12px;
+  color:#dbeafe;
+}
+
+.toggle {
+  width:43px;
+  height:23px;
+  appearance:none;
+  background:#475569;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  transition:.2s;
+  flex-shrink:0;
+}
+
+.toggle:checked {
+  background:var(--violet);
+}
+
+.toggle:before {
+  content:"";
+  position:absolute;
+  width:17px;
+  height:17px;
+  left:3px;
+  top:3px;
+  background:white;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.toggle:checked:before {
+  transform:translateX(20px);
+}
+
+.preview-panel {
+  position:sticky;
+  top:90px;
+}
+
+.preview-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+  font-weight:800;
+}
+
+.preview-heading small {
+  font-size:10px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.canvas-wrap {
+  width:min(100%,320px);
+  margin:auto;
+  overflow:hidden;
+  border-radius:22px;
+  background:#111;
+  border:5px solid #283348;
+  box-shadow:0 15px 50px #0008;
+}
+
+#previewCanvas {
+  width:100%;
+  display:block;
+  aspect-ratio:9/16;
+}
+
+.download-btn {
+  display:block;
+  width:100%;
+  margin-top:18px;
+  padding:15px 12px;
+  color:white;
+  font-weight:800;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(110deg,#7c3aed,#8b5cf6,#0891b2);
+  box-shadow:0 6px 24px #8b5cf633;
+  transition:.2s;
+}
+
+.download-btn:hover {
+  filter:brightness(1.13);
+  transform:translateY(-2px);
+}
+
+.download-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.download-note {
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+  margin-top:9px;
+}
+
+.ad-container {
+  margin:32px auto;
+  width:100%;
+  max-width:728px;
+  min-height:100px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#111827;
+  border:1px dashed #38465c;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+}
+
+.ad-container .ad-placeholder {
+  color:#64748b;
+  font-size:11px;
+  padding:15px;
+}
+
+/* Replace the placeholder content with your Monetag ad code.
+   Responsive ad sizes: 728x90 desktop / 320x100 mobile. */
+
+.content-section {
+  margin-top:30px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:var(--radius);
+}
+
+.content-section h2 {
+  font-size:21px;
+  margin-top:0;
+}
+
+.content-section p,.content-section li {
+  color:#aab8cb;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.content-section h3 {
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.faq-item {
+  border-bottom:1px solid #283449;
+  padding:14px 0;
+}
+
+.faq-item:last-child {
+  border:0;
+}
+
+.faq-item summary {
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.faq-item p {
+  margin-bottom:0;
+}
+
+footer {
+  border-top:1px solid #202b40;
+  text-align:center;
+  color:#718096;
+  padding:25px 10px;
+  margin-top:40px;
+  font-size:12px;
+}
+
+@media(max-width:760px) {
+  .workspace {
+    grid-template-columns:1fr;
+  }
+
+  .preview-panel {
+    position:static;
+    grid-row:1;
+  }
+
+  .canvas-wrap {
+    width:min(75%,290px);
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  .header-inner {
+    flex-wrap:wrap;
+  }
+
+  .header-right {
+    gap:10px;
+  }
+
+  .brand {
+    font-size:15px;
+  }
+
+  main {
+    margin-top:25px;
+  }
+}
+
+@media(max-width:400px) {
+  .background-grid {
+    gap:6px;
+  }
+
+  .bg-option span {
+    font-size:9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>Zynex <span>Hub Pro</span></div>
+    </div>
+
+    <div class="header-right">
+      <a href="index.html" class="back-link" data-i18n="back">← Back to Hub</a>
+
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English (EN)</option>
+        <option value="de">Deutsch (DE)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="es">Español (ES)</option>
+        <option value="it">Italiano (IT)</option>
+        <option value="nl">Nederlands (NL)</option>
+      </select>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+
+    <h1>
+      <span class="gradient-text" data-i18n="heroTitle">Aesthetic Wallpaper Maker</span>
+    </h1>
+
+    <p data-i18n="heroDesc">
+      Create your own dreamy iPhone lockscreen with beautiful backgrounds, custom quotes and elegant typography.
+    </p>
+
+    <div class="privacy-badge">
+      <span>✓</span>
+      <span data-i18n="privacy">100% Private & Offline — Photos stay on your device</span>
+    </div>
+
+  </section>
+
+  <div class="workspace">
+
+    <!-- EDITOR -->
+
+    <section class="panel">
+
+      <h2 class="panel-title" data-i18n="editorTitle">✦ Customize Your Wallpaper</h2>
+
+      <label class="section-label" data-i18n="backgroundLabel">Choose Background Style</label>
+
+      <div class="background-grid">
+
+        <button class="bg-option active" data-bg="pastel">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#e9a9ba,#f5d0b5,#bda9e8)"></div>
+          <span data-i18n="bg1">Soft Pastel Aura</span>
+        </button>
+
+        <button class="bg-option" data-bg="scandi">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#f4e9d6,#d9d0bd,#eee8db)"></div>
+          <span data-i18n="bg2">Scandinavian Minimal</span>
+        </button>
+
+        <button class="bg-option" data-bg="nordic">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#080f31,#493c87,#04a8c5)"></div>
+          <span data-i18n="bg3">Nordic Midnight</span>
+        </button>
+
+        <button class="bg-option" data-bg="sage">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#b2bd9e,#d9d5bb,#788d73)"></div>
+          <span data-i18n="bg4">Cottagecore Sage</span>
+        </button>
+
+        <button class="bg-option" data-bg="editorial">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#f3f0e9,#bcbab5,#292929)"></div>
+          <span data-i18n="bg5">Editorial Monochrome</span>
+        </button>
+
+        <button class="bg-option" data-bg="photo">
+          <div class="bg-thumb" style="background:linear-gradient(135deg,#263449,#64748b,#172033);display:grid;place-items:center;color:white">＋</div>
+          <span data-i18n="bg6">Custom Photo Upload</span>
+        </button>
+
+      </div>
+
+      <div id="photoUploadArea" hidden>
+        <label class="section-label" data-i18n="uploadLabel">Upload Your Photo</label>
+
+        <label class="upload-box">
+          <input type="file" id="photoInput" accept="image/*">
+          <span data-i18n="uploadText">＋ Choose a photo from your device</span>
+        </label>
+
+        <label class="section-label" data-i18n="overlayLabel">Photo Readability Overlay</label>
+
+        <select id="overlayMode" class="full">
+          <option value="dark">Dark Overlay</option>
+          <option value="light">Light Overlay</option>
+          <option value="none">No Overlay</option>
+        </select>
+      </div>
+
+      <label class="section-label" for="mainText" data-i18n="mainTextLabel">Main Quote or Name</label>
+
+      <textarea id="mainText" maxlength="120">Focus on the good</textarea>
+
+      <label class="section-label" for="subText" data-i18n="subTextLabel">Sub-caption / Affirmation</label>
+
+      <input type="text" id="subText" maxlength="100" value="Good things take time • 2027">
+
+      <div class="two-col">
+
+        <div>
+          <label class="section-label" for="fontStyle" data-i18n="fontLabel">Typography Style</label>
+
+          <select id="fontStyle" class="full">
+            <option value="serif">Elegant Editorial Serif</option>
+            <option value="sans">Modern Clean Sans</option>
+            <option value="script">Handwritten Script</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="section-label" for="textColor" data-i18n="colorLabel">Text Color</label>
+
+          <select id="textColor" class="full">
+            <option value="auto">Automatic</option>
+            <option value="white">White</option>
+            <option value="black">Black</option>
+            <option value="gold">Soft Gold</option>
+          </select>
+        </div>
+
+      </div>
+
+      <label class="section-label" for="textSize" data-i18n="sizeLabel">Quote Size</label>
+
+      <input type="range" id="textSize" min="42" max="100" value="66" style="width:100%;accent-color:#8b5cf6">
+
+      <div class="toggle-row">
+
+        <span data-i18n="clockLabel">Show iPhone Lockscreen Clock Preview (09:41)</span>
+
+        <input type="checkbox" id="clockToggle" class="toggle" checked>
+
+      </div>
+
+      <div class="toggle-row">
+
+        <span data-i18n="dateLabel">Show Lockscreen Date</span>
+
+        <input type="checkbox" id="dateToggle" class="toggle" checked>
+
+      </div>
+
+    </section>
+
+    <!-- LIVE PREVIEW -->
+
+    <section class="panel preview-panel">
+
+      <div class="preview-heading">
+        <span data-i18n="previewTitle">Live Wallpaper Preview</span>
+        <small>1080 × 1920 PX</small>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="1080" height="1920"></canvas>
+      </div>
+
+      <button class="download-btn" id="downloadBtn">
+        ↓ <span data-i18n="download">Download Free iPhone Wallpaper (HD PNG)</span>
+      </button>
+
+      <p class="download-note" data-i18n="downloadNote">
+        High-resolution 1080 × 1920 PNG • No watermark
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- MONETAG RESPONSIVE AD SPACE -->
+
+  <div class="ad-container" id="monetag-ad">
+
+    <!--
+      PLACE YOUR MONETAG RESPONSIVE AD CODE HERE.
+
+      Desktop: 728 × 90
+      Mobile: 320 × 100
+
+      Replace this placeholder with the ad code
+      supplied by your Monetag dashboard.
+    -->
+
+    <div class="ad-placeholder">
+      Advertisement
+      <br>
+      Responsive Monetag Ad Space
+    </div>
+
+  </div>
+
+  <!-- SEO CONTENT -->
+
+  <section class="content-section">
+
+    <h2 data-i18n="guideTitle">How to Set Your Custom Lockscreen Wallpaper on iPhone & Android</h2>
+
+    <p data-i18n="guideIntro">
+      Create a personalized wallpaper using your favourite quote, name or aesthetic background. Follow these simple steps to use your new wallpaper.
+    </p>
+
+    <h3 data-i18n="iphoneTitle">For iPhone</h3>
+
+    <ol>
+      <li data-i18n="iphone1">Download your custom wallpaper as a high-resolution PNG.</li>
+      <li data-i18n="iphone2">Open the Photos app and select your downloaded wallpaper.</li>
+      <li data-i18n="iphone3">Tap the Share button and select Use as Wallpaper.</li>
+      <li data-i18n="iphone4">Adjust the image and tap Add to set your new lockscreen.</li>
+    </ol>
+
+    <h3 data-i18n="androidTitle">For Android</h3>
+
+    <ol>
+      <li data-i18n="android1">Save your wallpaper to your phone.</li>
+      <li data-i18n="android2">Open Gallery or Photos and select the image.</li>
+      <li data-i18n="android3">Choose Set as Wallpaper from the menu.</li>
+      <li data-i18n="android4">Select Lock Screen or Both, depending on your preference.</li>
+    </ol>
+
+  </section>
+
+  <section class="content-section">
+
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <details>
+        <summary data-i18n="faq1q">Is this wallpaper maker completely free?</summary>
+        <p data-i18n="faq1a">Yes. You can create and download your custom wallpaper without paying for the wallpaper maker.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary data-i18n="faq2q">Are my uploaded photos private?</summary>
+        <p data-i18n="faq2a">Yes. Photo processing happens locally in your browser. Your uploaded photo is not sent to our server.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary data-i18n="faq3q">What is the downloaded image resolution?</summary>
+        <p data-i18n="faq3a">Every wallpaper is exported as a 1080 × 1920 pixel PNG image in a 9:16 aspect ratio.</p>
+      </details>
+    </div>
+
+    <div class="faq-item">
+      <details>
+        <summary data-i18n="faq4q">Will the iPhone clock appear in my downloaded wallpaper?</summary>
+        <p data-i18n="faq4a">No. The clock is only a live preview guide. Your downloaded wallpaper does not include the clock or date overlay.</p>
+      </details>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2027 Zynex Hub Pro. All Rights Reserved.</p>
+  <p>Free Creative Tools • Private • Offline • Made for Everyone</p>
+</footer>
+
+<script>
+"use strict";
+
+/* =====================================================
+   ZYNEX HUB PRO - AESTHETIC WALLPAPER MAKER
+   ===================================================== */
+
+/* MONETAG DIRECT LINK CONFIGURATION */
+const MONETAG_DIRECT_LINK = "https://uplcm.com/4/12251489";
+
+/* CANVAS CONFIGURATION */
+const WIDTH = 1080;
+const HEIGHT = 1920;
+
+const canvas = document.getElementById("previewCanvas");
+const ctx = canvas.getContext("2d", {alpha:false});
+
+let currentBackground = "pastel";
+let uploadedPhoto = null;
+let renderVersion = 0;
+
+const $ = id => document.getElementById(id);
+
+/* =====================================================
+   MULTI-LANGUAGE TRANSLATIONS
+   ===================================================== */
+
+const translations = {
+
+en:{
+back:"← Back to Hub",
+heroTitle:"Aesthetic Wallpaper Maker",
+heroDesc:"Create your own dreamy iPhone lockscreen with beautiful backgrounds, custom quotes and elegant typography.",
+privacy:"100% Private & Offline — Photos stay on your device",
+editorTitle:"✦ Customize Your Wallpaper",
+backgroundLabel:"Choose Background Style",
+bg1:"Soft Pastel Aura",
+bg2:"Scandinavian Minimal",
+bg3:"Nordic Midnight",
+bg4:"Cottagecore Sage",
+bg5:"Editorial Monochrome",
+bg6:"Custom Photo Upload",
+uploadLabel:"Upload Your Photo",
+uploadText:"＋ Choose a photo from your device",
+overlayLabel:"Photo Readability Overlay",
+mainTextLabel:"Main Quote or Name",
+subTextLabel:"Sub-caption / Affirmation",
+fontLabel:"Typography Style",
+colorLabel:"Text Color",
+sizeLabel:"Quote Size",
+clockLabel:"Show iPhone Lockscreen Clock Preview (09:41)",
+dateLabel:"Show Lockscreen Date",
+previewTitle:"Live Wallpaper Preview",
+download:"Download Free iPhone Wallpaper (HD PNG)",
+downloadNote:"High-resolution 1080 × 1920 PNG • No watermark",
+guideTitle:"How to Set Your Custom Lockscreen Wallpaper on iPhone & Android",
+guideIntro:"Create a personalized wallpaper using your favourite quote, name or aesthetic background. Follow these simple steps to use your new wallpaper.",
+iphoneTitle:"For iPhone",
+iphone1:"Download your custom wallpaper as a high-resolution PNG.",
+iphone2:"Open the Photos app and select your downloaded wallpaper.",
+iphone3:"Tap the Share button and select Use as Wallpaper.",
+iphone4:"Adjust the image and tap Add to set your new lockscreen.",
+androidTitle:"For Android",
+android1:"Save your wallpaper to your phone.",
+android2:"Open Gallery or Photos and select the image.",
+android3:"Choose Set as Wallpaper from the menu.",
+android4:"Select Lock Screen or Both, depending on your preference.",
+faqTitle:"Frequently Asked Questions",
+faq1q:"Is this wallpaper maker completely free?",
+faq1a:"Yes. You can create and download your custom wallpaper without paying for the wallpaper maker.",
+faq2q:"Are my uploaded photos private?",
+faq2a:"Yes. Photo processing happens locally in your browser. Your uploaded photo is not sent to our server.",
+faq3q:"What is the downloaded image resolution?",
+faq3a:"Every wallpaper is exported as a 1080 × 1920 pixel PNG image in a 9:16 aspect ratio.",
+faq4q:"Will the iPhone clock appear in my downloaded wallpaper?",
+faq4a:"No. The clock is only a live preview guide. Your downloaded wallpaper does not include the clock or date overlay."
+},
+
+de:{
+back:"← Zurück zum Hub",
+heroTitle:"Ästhetischer Wallpaper Maker",
+heroDesc:"Erstelle deinen eigenen iPhone-Sperrbildschirm mit schönen Hintergründen und individuellen Zitaten.",
+privacy:"100 % Privat & Offline — Fotos bleiben auf deinem Gerät",
+editorTitle:"✦ Hintergrund gestalten",
+backgroundLabel:"Hintergrundstil wählen",
+bg1:"Sanfte Pastell-Aura",
+bg2:"Skandinavischer Minimalismus",
+bg3:"Nordische Mitternacht",
+bg4:"Cottagecore Salbei",
+bg5:"Editorial Monochrom",
+bg6:"Eigenes Foto hochladen",
+uploadLabel:"Foto hochladen",
+uploadText:"＋ Foto vom Gerät auswählen",
+overlayLabel:"Foto-Überlagerung",
+mainTextLabel:"Hauptzitat oder Name",
+subTextLabel:"Untertitel / Affirmation",
+fontLabel:"Schriftstil",
+colorLabel:"Textfarbe",
+sizeLabel:"Schriftgröße",
+clockLabel:"iPhone-Uhr anzeigen (09:41)",
+dateLabel:"Datum anzeigen",
+previewTitle:"Live-Vorschau",
+download:"Kostenloses iPhone-Wallpaper herunterladen (HD PNG)",
+downloadNote:"1080 × 1920 PNG • Ohne Wasserzeichen",
+guideTitle:"Wallpaper auf iPhone und Android einstellen",
+guideIntro:"Erstelle dein persönliches Wallpaper mit deinem Lieblingszitat oder Namen.",
+iphoneTitle:"Für iPhone",
+iphone1:"Lade dein Wallpaper als hochauflösendes PNG herunter.",
+iphone2:"Öffne Fotos und wähle dein Wallpaper.",
+iphone3:"Tippe auf Teilen und Als Hintergrundbild verwenden.",
+iphone4:"Passe das Bild an und tippe auf Hinzufügen.",
+androidTitle:"Für Android",
+android1:"Speichere dein Wallpaper auf deinem Smartphone.",
+android2:"Öffne Galerie oder Fotos.",
+android3:"Wähle Als Hintergrundbild festlegen.",
+android4:"Wähle Sperrbildschirm oder Beide.",
+faqTitle:"Häufig gestellte Fragen",
+faq1q:"Ist der Wallpaper Maker kostenlos?",
+faq1a:"Ja. Du kannst kostenlos Wallpaper erstellen und herunterladen.",
+faq2q:"Sind meine Fotos privat?",
+faq2a:"Ja. Die Bildverarbeitung erfolgt lokal in deinem Browser.",
+faq3q:"Welche Auflösung hat das Bild?",
+faq3a:"1080 × 1920 Pixel im PNG-Format.",
+faq4q:"Wird die Uhr mit heruntergeladen?",
+faq4a:"Nein. Uhr und Datum dienen nur als Vorschau."
+},
+
+fr:{
+back:"← Retour au Hub",
+heroTitle:"Créateur de Fond d'Écran Esthétique",
+heroDesc:"Créez votre écran de verrouillage iPhone avec de beaux arrière-plans et des citations personnalisées.",
+privacy:"100 % Privé et Hors ligne — Photos conservées sur votre appareil",
+editorTitle:"✦ Personnalisez votre fond",
+backgroundLabel:"Choisir le style",
+bg1:"Aura Pastel Douce",
+bg2:"Minimaliste Scandinave",
+bg3:"Minuit Nordique",
+bg4:"Sauge Cottagecore",
+bg5:"Monochrome Éditorial",
+bg6:"Importer une photo",
+uploadLabel:"Importer votre photo",
+uploadText:"＋ Choisir une photo",
+overlayLabel:"Superposition de lisibilité",
+mainTextLabel:"Citation ou Nom",
+subTextLabel:"Sous-titre / Affirmation",
+fontLabel:"Style typographique",
+colorLabel:"Couleur du texte",
+sizeLabel:"Taille du texte",
+clockLabel:"Afficher l'horloge iPhone (09:41)",
+dateLabel:"Afficher la date",
+previewTitle:"Aperçu en direct",
+download:"Télécharger le fond d'écran iPhone gratuit (HD PNG)",
+downloadNote:"PNG 1080 × 1920 • Sans filigrane",
+guideTitle:"Configurer votre fond d'écran sur iPhone et Android",
+guideIntro:"Créez un fond d'écran personnalisé avec votre citation ou votre nom préféré.",
+iphoneTitle:"Pour iPhone",
+iphone1:"Téléchargez votre fond d'écran au format PNG.",
+iphone2:"Ouvrez Photos et sélectionnez votre image.",
+iphone3:"Appuyez sur Partager puis Utiliser comme fond d'écran.",
+iphone4:"Ajustez l'image et appuyez sur Ajouter.",
+androidTitle:"Pour Android",
+android1:"Enregistrez votre image sur votre téléphone.",
+android2:"Ouvrez Galerie ou Photos.",
+android3:"Choisissez Définir comme fond d'écran.",
+android4:"Sélectionnez Écran de verrouillage ou Les deux.",
+faqTitle:"Questions fréquentes",
+faq1q:"Ce créateur est-il gratuit ?",
+faq1a:"Oui, vous pouvez créer et télécharger gratuitement vos fonds d'écran.",
+faq2q:"Mes photos sont-elles privées ?",
+faq2a:"Oui. Le traitement se fait localement dans votre navigateur.",
+faq3q:"Quelle est la résolution de l'image ?",
+faq3a:"1080 × 1920 pixels au format PNG.",
+faq4q:"L'horloge sera-t-elle téléchargée ?",
+faq4a:"Non. L'horloge est uniquement une prévisualisation."
+},
+
+es:{
+back:"← Volver al Hub",
+heroTitle:"Creador de Fondos Estéticos",
+heroDesc:"Crea tu pantalla de bloqueo para iPhone con fondos bonitos y frases personalizadas.",
+privacy:"100 % Privado y Sin conexión — Tus fotos permanecen en tu dispositivo",
+editorTitle:"✦ Personaliza tu fondo",
+backgroundLabel:"Elegir estilo de fondo",
+bg1:"Aura Pastel Suave",
+bg2:"Minimalista Escandinavo",
+bg3:"Medianoche Nórdica",
+bg4:"Salvia Cottagecore",
+bg5:"Monocromo Editorial",
+bg6:"Subir foto personalizada",
+uploadLabel:"Subir tu foto",
+uploadText:"＋ Elegir una foto",
+overlayLabel:"Capa de legibilidad",
+mainTextLabel:"Frase principal o nombre",
+subTextLabel:"Subtítulo / Afirmación",
+fontLabel:"Estilo tipográfico",
+colorLabel:"Color del texto",
+sizeLabel:"Tamaño del texto",
+clockLabel:"Mostrar reloj iPhone (09:41)",
+dateLabel:"Mostrar fecha",
+previewTitle:"Vista previa en vivo",
+download:"Descargar fondo gratis para iPhone (HD PNG)",
+downloadNote:"PNG 1080 × 1920 • Sin marca de agua",
+guideTitle:"Cómo configurar tu fondo en iPhone y Android",
+guideIntro:"Crea un fondo personalizado con tu frase o nombre favorito.",
+iphoneTitle:"Para iPhone",
+iphone1:"Descarga tu fondo como PNG de alta resolución.",
+iphone2:"Abre Fotos y selecciona tu fondo.",
+iphone3:"Pulsa Compartir y Usar como fondo de pantalla.",
+iphone4:"Ajusta la imagen y pulsa Añadir.",
+androidTitle:"Para Android",
+android1:"Guarda la imagen en tu teléfono.",
+android2:"Abre Galería o Fotos.",
+android3:"Selecciona Establecer como fondo.",
+android4:"Elige Pantalla de bloqueo o Ambas.",
+faqTitle:"Preguntas frecuentes",
+faq1q:"¿Es gratis este creador?",
+faq1a:"Sí. Puedes crear y descargar fondos gratis.",
+faq2q:"¿Mis fotos son privadas?",
+faq2a:"Sí. El procesamiento ocurre localmente en tu navegador.",
+faq3q:"¿Cuál es la resolución?",
+faq3a:"1080 × 1920 píxeles en formato PNG.",
+faq4q:"¿Se descarga el reloj?",
+faq4a:"No. El reloj solo aparece en la vista previa."
+},
+
+it:{
+back:"← Torna all'Hub",
+heroTitle:"Creatore di Sfondi Estetici",
+heroDesc:"Crea la schermata di blocco iPhone con splendidi sfondi e citazioni personalizzate.",
+privacy:"100% Privato e Offline — Le foto restano sul dispositivo",
+editorTitle:"✦ Personalizza lo sfondo",
+backgroundLabel:"Scegli lo stile",
+bg1:"Aura Pastello",
+bg2:"Minimal Scandinavo",
+bg3:"Notte Nordica",
+bg4:"Salvia Cottagecore",
+bg5:"Monocromatico Editoriale",
+bg6:"Carica una foto",
+uploadLabel:"Carica la tua foto",
+uploadText:"＋ Scegli una foto",
+overlayLabel:"Sovrapposizione di leggibilità",
+mainTextLabel:"Citazione principale o nome",
+subTextLabel:"Sottotitolo / Affermazione",
+fontLabel:"Stile tipografico",
+colorLabel:"Colore del testo",
+sizeLabel:"Dimensione del testo",
+clockLabel:"Mostra orologio iPhone (09:41)",
+dateLabel:"Mostra data",
+previewTitle:"Anteprima dal vivo",
+download:"Scarica sfondo iPhone gratuito (HD PNG)",
+downloadNote:"PNG 1080 × 1920 • Senza filigrana",
+guideTitle:"Come impostare lo sfondo su iPhone e Android",
+guideIntro:"Crea uno sfondo personalizzato con la tua citazione o nome preferito.",
+iphoneTitle:"Per iPhone",
+iphone1:"Scarica lo sfondo in formato PNG.",
+iphone2:"Apri Foto e seleziona lo sfondo.",
+iphone3:"Tocca Condividi e Usa come sfondo.",
+iphone4:"Regola l'immagine e tocca Aggiungi.",
+androidTitle:"Per Android",
+android1:"Salva lo sfondo sul telefono.",
+android2:"Apri Galleria o Foto.",
+android3:"Seleziona Imposta come sfondo.",
+android4:"Scegli Schermata di blocco o Entrambi.",
+faqTitle:"Domande frequenti",
+faq1q:"Il creatore è gratuito?",
+faq1a:"Sì. Puoi creare e scaricare sfondi gratuitamente.",
+faq2q:"Le mie foto sono private?",
+faq2a:"Sì. L'elaborazione avviene localmente nel browser.",
+faq3q:"Qual è la risoluzione?",
+faq3a:"1080 × 1920 pixel in formato PNG.",
+faq4q:"L'orologio sarà scaricato?",
+faq4a:"No. L'orologio è solo un'anteprima."
+},
+
+nl:{
+back:"← Terug naar Hub",
+heroTitle:"Aesthetic Wallpaper Maker",
+heroDesc:"Maak je eigen iPhone-vergrendelscherm met prachtige achtergronden en persoonlijke citaten.",
+privacy:"100% Privé & Offline — Foto's blijven op je apparaat",
+editorTitle:"✦ Pas je achtergrond aan",
+backgroundLabel:"Kies achtergrondstijl",
+bg1:"Zachte Pastel Aura",
+bg2:"Scandinavisch Minimalistisch",
+bg3:"Noordelijke Nacht",
+bg4:"Cottagecore Salie",
+bg5:"Editorial Monochroom",
+bg6:"Eigen foto uploaden",
+uploadLabel:"Upload je foto",
+uploadText:"＋ Kies een foto van je apparaat",
+overlayLabel:"Leesbaarheidsoverlay",
+mainTextLabel:"Hoofdtekst of naam",
+subTextLabel:"Onderschrift / Affirmatie",
+fontLabel:"Typografiestijl",
+colorLabel:"Tekstkleur",
+sizeLabel:"Tekstgrootte",
+clockLabel:"Toon iPhone-klok (09:41)",
+dateLabel:"Toon datum",
+previewTitle:"Live voorbeeld",
+download:"Gratis iPhone-achtergrond downloaden (HD PNG)",
+downloadNote:"1080 × 1920 PNG • Geen watermerk",
+guideTitle:"Je achtergrond instellen op iPhone en Android",
+guideIntro:"Maak een persoonlijke achtergrond met je favoriete citaat of naam.",
+iphoneTitle:"Voor iPhone",
+iphone1:"Download je achtergrond als PNG.",
+iphone2:"Open Foto's en selecteer de afbeelding.",
+iphone3:"Tik op Delen en Gebruik als achtergrond.",
+iphone4:"Pas de afbeelding aan en tik op Voeg toe.",
+androidTitle:"Voor Android",
+android1:"Sla je achtergrond op je telefoon op.",
+android2:"Open Galerij of Foto's.",
+android3:"Kies Instellen als achtergrond.",
+android4:"Selecteer Vergrendelscherm of Beide.",
+faqTitle:"Veelgestelde vragen",
+faq1q:"Is deze wallpaper maker gratis?",
+faq1a:"Ja. Je kunt gratis achtergronden maken en downloaden.",
+faq2q:"Zijn mijn foto's privé?",
+faq2a:"Ja. De verwerking gebeurt lokaal in je browser.",
+faq3q:"Wat is de afbeeldingsresolutie?",
+faq3a:"1080 × 1920 pixels in PNG-formaat.",
+faq4q:"Wordt de klok gedownload?",
+faq4a:"Nee. De klok is alleen een voorbeeld."
+}
+
+};
+
+/* =====================================================
+   LANGUAGE SWITCHER
+   ===================================================== */
+
+function setLanguage(lang){
+
+  const dictionary = translations[lang] || translations.en;
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+
+    if(dictionary[key]){
+      el.textContent = dictionary[key];
+    }
+  });
+
+  $("languageSelect").value = lang;
+}
+
+$("languageSelect").addEventListener("change",e=>{
+  setLanguage(e.target.value);
+});
+
+/* =====================================================
+   PROCEDURAL BACKGROUND HELPERS
+   ===================================================== */
+
+function randomSeed(index){
+  return Math.abs(Math.sin(index * 127.1 + 311.7) * 43758.5453) % 1;
+}
+
+function gradientCircle(x,y,r,color){
+  const g = ctx.createRadialGradient(x,y,0,x,y,r);
+
+  g.addColorStop(0,color);
+  g.addColorStop(1,"transparent");
+
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+}
+
+function drawGrain(alpha=0.035){
+
+  const grain = document.createElement("canvas");
+
+  grain.width=180;
+  grain.height=180;
+
+  const gctx=grain.getContext("2d");
+
+  const image=gctx.createImageData(180,180);
+
+  for(let i=0;i<image.data.length;i+=4){
+
+    const value=Math.random()*255;
+
+    image.data[i]=value;
+    image.data[i+1]=value;
+    image.data[i+2]=value;
+    image.data[i+3]=255;
+  }
+
+  gctx.putImageData(image,0,0);
+
+  ctx.save();
+  ctx.globalAlpha=alpha;
+
+  ctx.fillStyle=ctx.createPattern(grain,"repeat");
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  ctx.restore();
+}
+
+/* =====================================================
+   SIX BACKGROUND DESIGNS
+   ===================================================== */
+
+function drawPastel(){
+
+  const base=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);
+
+  base.addColorStop(0,"#eeb9c6");
+  base.addColorStop(.5,"#f2d1bd");
+  base.addColorStop(1,"#c7b6e7");
+
+  ctx.fillStyle=base;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  gradientCircle(180,350,750,"rgba(255,220,226,.95)");
+  gradientCircle(850,600,650,"rgba(190,164,236,.9)");
+  gradientCircle(400,1400,850,"rgba(255,193,172,.7)");
+  gradientCircle(950,1650,600,"rgba(216,203,246,.7)");
+
+  drawGrain(.045);
+}
+
+function drawScandi(){
+
+  ctx.fillStyle="#e9e1d2";
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  gradientCircle(850,350,650,"rgba(255,255,255,.7)");
+
+  gradientCircle(100,1600,800,"rgba(194,187,164,.35)");
+
+  ctx.save();
+
+  ctx.strokeStyle="rgba(90,105,76,.55)";
+  ctx.lineWidth=4;
+  ctx.lineCap="round";
+
+  for(let branch=0;branch<5;branch++){
+
+    const x=100+branch*220;
+
+    ctx.beginPath();
+    ctx.moveTo(x,HEIGHT);
+    ctx.bezierCurveTo(
+      x-100,1300,
+      x+100,950,
+      x-30,600
+    );
+
+    ctx.stroke();
+
+    for(let j=0;j<5;j++){
+
+      const yy=900+j*180;
+      const xx=x+(j%2?55:-45);
+
+      ctx.beginPath();
+      ctx.ellipse(xx,yy,35,95,j%2?-.7:.7,0,Math.PI*2);
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+
+  drawGrain(.055);
+}
+
+function drawNordic(){
+
+  const base=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);
+
+  base.addColorStop(0,"#080f2e");
+  base.addColorStop(.5,"#252253");
+  base.addColorStop(1,"#061d36");
+
+  ctx.fillStyle=base;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  gradientCircle(800,600,700,"rgba(111,73,201,.55)");
+  gradientCircle(250,1400,700,"rgba(0,177,215,.35)");
+
+  for(let i=0;i<150;i++){
+
+    const x=randomSeed(i)*WIDTH;
+    const y=randomSeed(i+500)*HEIGHT;
+    const size=1+randomSeed(i+100)*4;
+
+    ctx.fillStyle=`rgba(255,255,255,${.25+randomSeed(i+50)*.7})`;
+
+    ctx.beginPath();
+    ctx.arc(x,y,size,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  drawGrain(.025);
+}
+
+function drawSage(){
+
+  const base=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);
+
+  base.addColorStop(0,"#c7cfb2");
+  base.addColorStop(.55,"#9baa8a");
+  base.addColorStop(1,"#d8d3bc");
+
+  ctx.fillStyle=base;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  gradientCircle(850,350,650,"rgba(255,248,224,.55)");
+
+  gradientCircle(200,1500,750,"rgba(65,94,66,.25)");
+
+  ctx.save();
+
+  ctx.strokeStyle="rgba(55,80,57,.32)";
+  ctx.lineWidth=3;
+
+  for(let i=0;i<7;i++){
+
+    const x=i*180-150;
+
+    ctx.beginPath();
+    ctx.moveTo(x,HEIGHT);
+    ctx.quadraticCurveTo(x+100,1000,x+20,500);
+    ctx.stroke();
+
+    for(let j=0;j<4;j++){
+
+      ctx.beginPath();
+
+      ctx.ellipse(
+        x+30+j*15,
+        900+j*160,
+        25,
+        70,
+        -.7,
+        0,
+        Math.PI*2
+      );
+
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+
+  drawGrain(.06);
+}
+
+function drawEditorial(){
+
+  const g=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);
+
+  g.addColorStop(0,"#f0eee8");
+  g.addColorStop(.5,"#d9d7d1");
+  g.addColorStop(1,"#f6f3ed");
+
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  ctx.strokeStyle="rgba(25,25,25,.13)";
+  ctx.lineWidth=2;
+
+  ctx.strokeRect(65,65,WIDTH-130,HEIGHT-130);
+
+  ctx.fillStyle="rgba(35,35,35,.04)";
+  ctx.fillRect(100,380,880,5);
+
+  drawGrain(.035);
+}
+
+function drawPhoto(){
+
+  if(!uploadedPhoto){
+
+    ctx.fillStyle="#283449";
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+    ctx.fillStyle="#fff";
+
+    ctx.font="42px sans-serif";
+    ctx.textAlign="center";
+
+    ctx.fillText("Upload Your Photo",WIDTH/2,HEIGHT/2);
+
+    return;
+  }
+
+  const image=uploadedPhoto;
+
+  const scale=Math.max(
+    WIDTH/image.width,
+    HEIGHT/image.height
+  );
+
+  const w=image.width*scale;
+  const h=image.height*scale;
+
+  ctx.drawImage(
+    image,
+    (WIDTH-w)/2,
+    (HEIGHT-h)/2,
+    w,h
+  );
+
+  const mode=$("overlayMode").value;
+
+  if(mode==="dark"){
+
+    const overlay=ctx.createLinearGradient(0,0,0,HEIGHT);
+
+    overlay.addColorStop(0,"rgba(0,0,0,.32)");
+    overlay.addColorStop(.45,"rgba(0,0,0,.12)");
+    overlay.addColorStop(1,"rgba(0,0,0,.55)");
+
+    ctx.fillStyle=overlay;
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+  }else if(mode==="light"){
+
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+  }
+}
+
+/* =====================================================
+   TYPOGRAPHY AND TEXT RENDERING
+   ===================================================== */
+
+function getFont(){
+
+  const style=$("fontStyle").value;
+
+  if(style==="serif"){
+    return '"Georgia", "Times New Roman", serif';
+  }
+
+  if(style==="sans"){
+    return 'Arial, Helvetica, sans-serif';
+  }
+
+  return '"Brush Script MT", "Segoe Script", cursive';
+}
+
+function getTextColor(){
+
+  const color=$("textColor").value;
+
+  if(color==="white")return "#ffffff";
+  if(color==="black")return "#151515";
+  if(color==="gold")return "#e9d4a0";
+
+  if(currentBackground==="scandi" ||
+     currentBackground==="sage" ||
+     currentBackground==="editorial"){
+    return "#28302a";
+  }
+
+  return "#ffffff";
+}
+
+function drawWrappedText(text,x,y,maxWidth,lineHeight,fontSize,font,color){
+
+  if(!text)return;
+
+  ctx.save();
+
+  ctx.font=`${fontSize}px ${font}`;
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillStyle=color;
+
+  ctx.shadowColor="rgba(0,0,0,.12)";
+  ctx.shadowBlur=8;
+  ctx.shadowOffsetY=3;
+
+  const words=text.split(/\s+/);
+  const lines=[];
+
+  let line="";
+
+  for(const word of words){
+
+    const test=line ? line+" "+word : word;
+
+    if(ctx.measureText(test).width>maxWidth && line){
+
+      lines.push(line);
+      line=word;
+
+    }else{
+      line=test;
+    }
+  }
+
+  if(line)lines.push(line);
+
+  const totalHeight=lines.length*lineHeight;
+
+  let startY=y-totalHeight/2+lineHeight/2;
+
+  lines.forEach((item,index)=>{
+
+    ctx.fillText(item,x,startY+index*lineHeight);
+
+  });
+
+  ctx.restore();
+
+  return {
+    lines:lines.length,
+    height:totalHeight
+  };
+}
+
+/* =====================================================
+   MAIN CANVAS RENDERER
+   ===================================================== */
+
+function renderWallpaper(showClock=true){
+
+  ctx.clearRect(0,0,WIDTH,HEIGHT);
+
+  switch(currentBackground){
+
+    case "pastel":
+      drawPastel();
+      break;
+
+    case "scandi":
+      drawScandi();
+      break;
+
+    case "nordic":
+      drawNordic();
+      break;
+
+    case "sage":
+      drawSage();
+      break;
+
+    case "editorial":
+      drawEditorial();
+      break;
+
+    case "photo":
+      drawPhoto();
+      break;
+
+    default:
+      drawPastel();
+  }
+
+  const color=getTextColor();
+  const font=getFont();
+
+  const mainText=$("mainText").value.trim();
+  const subText=$("subText").value.trim();
+
+  const fontSize=Number($("textSize").value);
+
+  /*
+    CLOCK SAFE ZONE:
+    Text is placed below the clock.
+    Approximate iPhone clock area ends at Y=670.
+  */
+
+  const textStartY=1040;
+
+  drawWrappedText(
+    mainText,
+    WIDTH/2,
+    textStartY,
+    850,
+    fontSize*1.22,
+    fontSize,
+    font,
+    color
+  );
+
+  if(subText){
+
+    ctx.save();
+
+    ctx.font=`25px Arial, sans-serif`;
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillStyle=color;
+    ctx.globalAlpha=.9;
+
+    ctx.fillText(
+      subText,
+      WIDTH/2,
+      1250,
+      900
+    );
+
+    ctx.restore();
+  }
+
+  /* DECORATIVE DIVIDER */
+
+  ctx.save();
+
+  ctx.strokeStyle=color;
+  ctx.globalAlpha=.5;
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.moveTo(430,1190);
+  ctx.lineTo(650,1190);
+  ctx.stroke();
+
+  ctx.restore();
+
+  /* CLOCK IS PREVIEW ONLY */
+
+  if(showClock && $("clockToggle").checked){
+
+    const clockColor=color;
+
+    ctx.save();
+
+    ctx.textAlign="center";
+    ctx.fillStyle=clockColor;
+    ctx.shadowColor="rgba(0,0,0,.15)";
+    ctx.shadowBlur=12;
+
+    ctx.font="105px Arial, sans-serif";
+
+    ctx.fillText("09:41",WIDTH/2,430);
+
+    if($("dateToggle").checked){
+
+      ctx.font="29px Arial, sans-serif";
+
+      ctx.fillText(
+        "Friday, January 1",
+        WIDTH/2,
+        495
+      );
+    }
+
+    ctx.restore();
+  }
+}
+
+/* =====================================================
+   LIVE INPUT UPDATES
+   ===================================================== */
+
+function updatePreview(){
+
+  renderVersion++;
+
+  renderWallpaper(true);
+}
+
+[
+  "mainText",
+  "subText",
+  "fontStyle",
+  "textColor",
+  "textSize",
+  "clockToggle",
+  "dateToggle",
+  "overlayMode"
+].forEach(id=>{
+
+  $(id).addEventListener("input",updatePreview);
+  $(id).addEventListener("change",updatePreview);
+
+});
+
+/* =====================================================
+   BACKGROUND SELECTOR
+   ===================================================== */
+
+document.querySelectorAll(".bg-option").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    document.querySelectorAll(".bg-option").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    currentBackground=button.dataset.bg;
+
+    $("photoUploadArea").hidden=currentBackground!=="photo";
+
+    updatePreview();
+  });
+
+});
+
+/* =====================================================
+   CUSTOM PHOTO UPLOAD
+   ===================================================== */
+
+$("photoInput").addEventListener("change",event=>{
+
+  const file=event.target.files[0];
+
+  if(!file)return;
+
+  if(!file.type.startsWith("image/")){
+
+    alert("Please select a valid image file.");
+    event.target.value="";
+    return;
+  }
+
+  const objectURL=URL.createObjectURL(file);
+
+  const image=new Image();
+
+  image.onload=()=>{
+
+    uploadedPhoto=image;
+
+    URL.revokeObjectURL(objectURL);
+
+    currentBackground="photo";
+
+    document.querySelectorAll(".bg-option").forEach(item=>{
+      item.classList.toggle("active",item.dataset.bg==="photo");
+    });
+
+    updatePreview();
+  };
+
+  image.onerror=()=>{
+
+    URL.revokeObjectURL(objectURL);
+
+    alert("Unable to load this image. Please try another photo.");
+  };
+
+  image.src=objectURL;
+
+});
+
+/* =====================================================
+   HD PNG DOWNLOAD + MONETAG DIRECT LINK
+   ===================================================== */
+
+$("downloadBtn").addEventListener("click",async()=>{
+
+  const button=$("downloadBtn");
+
+  if(button.disabled)return;
+
+  button.disabled=true;
+
+  const originalText=button.innerHTML;
+
+  button.textContent="Preparing HD Wallpaper...";
+
+  /*
+    Open the Monetag link directly from the user click
+    so popup blockers are less likely to block it.
+
+    The user receives their PNG independently of the ad.
+  */
+
+  let adWindow=null;
+
+  if(MONETAG_DIRECT_LINK){
+
+    try{
+
+      adWindow=window.open(
+        MONETAG_DIRECT_LINK,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    }catch(error){
+
+      console.warn("Direct link could not be opened:",error);
+
+    }
+  }
+
+  try{
+
+    /*
+      Render without the lockscreen clock.
+      This ensures the clock is NEVER exported.
+    */
+
+    renderWallpaper(false);
+
+    const blob=await new Promise(resolve=>{
+
+      canvas.toBlob(resolve,"image/png");
+
+    });
+
+    if(!blob){
+
+      throw new Error("PNG export failed.");
+    }
+
+    const url=URL.createObjectURL(blob);
+
+    const link=document.createElement("a");
+
+    link.href=url;
+    link.download="Zynex-Hub-Pro-Aesthetic-Wallpaper.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(()=>{
+      URL.revokeObjectURL(url);
+    },3000);
+
+  }catch(error){
+
+    console.error(error);
+
+    alert("Sorry, wallpaper export failed. Please try again.");
+
+  }finally{
+
+    /* Restore preview including clock */
+
+    renderWallpaper(true);
+
+    button.disabled=false;
+    button.innerHTML=originalText;
+
+  }
+
+});
+
+/* =====================================================
+   INITIALIZATION
+   ===================================================== */
+
+setLanguage("en");
+
+renderWallpaper(true);
+
+</script>
+
+</body>
+</html>
