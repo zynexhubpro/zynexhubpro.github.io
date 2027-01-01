@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free AI Image to Text OCR Online | Zynex Hub Pro</title>
+
+<meta name="description" content="Extract text from images and screenshots instantly using free browser-based AI OCR. Supports English, German, French, Spanish, Italian and Dutch.">
+<meta name="keywords" content="image to text, OCR online, screenshot text extractor, AI OCR, image text converter, free OCR">
+<meta name="author" content="Zynex Hub Pro">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#090d16">
+
+<link rel="canonical" href="https://zynexhubpro.github.io/image-ocr.html">
+
+<meta property="og:title" content="AI Image to Text OCR | Zynex Hub Pro">
+<meta property="og:description" content="Extract text from images privately using browser-based OCR technology.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zynexhubpro.github.io/image-ocr.html">
+
+<!-- TESSERACT.JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- MONETAG AD PLACEHOLDER
+     Add your approved Monetag Vignette script here.
+     Add your approved In-Page Push script here.
+     Only use scripts supplied by your Monetag dashboard.
+-->
+
+<style>
+:root {
+  --bg: #090d16;
+  --card: #111827;
+  --card2: #151e30;
+  --purple: #8b5cf6;
+  --cyan: #06b6d4;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(148,163,184,.15);
+  --green: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  background: #090d16;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.logo {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: linear-gradient(135deg,var(--purple),var(--cyan));
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: white;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+select {
+  background: #151e30;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  border-radius: 9px;
+  outline: none;
+  cursor: pointer;
+}
+
+main {
+  width: min(950px,92%);
+  margin: 48px auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 6px 13px;
+  border: 1px solid rgba(139,92,246,.4);
+  background: rgba(139,92,246,.1);
+  color: #c4b5fd;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: clamp(28px,5vw,43px);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  margin-bottom: 14px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#a78bfa,#06b6d4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+  font-size: 14px;
+}
+
+.trust {
+  display: inline-flex;
+  margin-top: 19px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: rgba(34,197,94,.08);
+  border: 1px solid rgba(34,197,94,.22);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.workspace {
+  background: linear-gradient(145deg,#151e30,#101827);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 27px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 16px;
+}
+
+.upload-box {
+  min-height: 205px;
+  border: 2px dashed rgba(139,92,246,.55);
+  background: rgba(139,92,246,.045);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+  background: rgba(139,92,246,.12);
+  border-color: var(--cyan);
+}
+
+.upload-icon {
+  font-size: 39px;
+  margin-bottom: 8px;
+}
+
+.upload-box h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.upload-box p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.browse-btn {
+  margin-top: 15px;
+  padding: 10px 21px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#fileInput {
+  display: none;
+}
+
+.preview-area {
+  display: none;
+  margin-top: 20px;
+}
+
+.preview-area img {
+  max-width: 100%;
+  max-height: 300px;
+  display: block;
+  margin: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+}
+
+.file-name {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.control label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.control select {
+  width: 100%;
+  padding: 12px;
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(100deg,var(--purple),#6366f1);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.progress-area {
+  display: none;
+  margin-top: 23px;
+  background: #0c1422;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+
+#progressStatus {
+  color: #c4b5fd;
+}
+
+#progressPercent {
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.progress-track {
+  height: 9px;
+  background: #263248;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius: 20px;
+  transition: width .2s;
+}
+
+.output-area {
+  display: none;
+  margin-top: 27px;
+}
+
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+
+.output-header h2 {
+  font-size: 17px;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stats strong {
+  color: var(--cyan);
+}
+
+textarea {
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  background: #0b1321;
+  color: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  outline: none;
+  font: 14px/1.7 inherit;
+}
+
+textarea:focus {
+  border-color: var(--purple);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.action-btn {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: white;
+  background: #202c40;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.action-btn.download {
+  background: linear-gradient(100deg,#0891b2,#06b6d4);
+  border: none;
+  color: #06131c;
+}
+
+.action-btn:hover {
+  filter: brightness(1.12);
+}
+
+.message {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #86efac;
+  text-align: center;
+}
+
+.error {
+  color: #fca5a5;
+}
+
+/* RESPONSIVE AD PLACEHOLDER */
+.ad-container {
+  margin: 28px auto;
+  min-height: 110px;
+  width: 100%;
+  background: rgba(255,255,255,.025);
+  border: 1px dashed rgba(148,163,184,.25);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.ad-inner {
+  width: 100%;
+  max-width: 728px;
+  min-height: 90px;
+  display: grid;
+  place-items: center;
+}
+
+/* CONTENT */
+.content-card {
+  margin-top: 28px;
+  padding: 24px;
+  background: #111827;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.content-card h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+
+.step {
+  background: #172235;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: rgba(139,92,246,.2);
+  color: #c4b5fd;
+  border-radius: 9px;
+  font-weight: 800;
+  margin-bottom: 11px;
+}
+
+.step h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.step p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer {
+  background: #090d16;
+  border-top: 1px solid var(--border);
+  padding: 25px 6%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 50px;
+}
+
+footer strong {
+  color: var(--cyan);
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 13px 4%;
+  }
+
+  main {
+    margin: 30px auto;
+  }
+
+  .workspace {
+    padding: 17px;
+  }
+
+  .controls,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <div class="logo">Z</div>
+    <div>Zynex <span>Hub Pro</span></div>
+  </a>
+
+  <div class="header-right">
+    <a href="index.html" class="back-link" data-i18n="back">← Back to Hub</a>
+
+    <select id="uiLanguage" aria-label="Interface language">
+      <option value="en">English (EN)</option>
+      <option value="de">Deutsch (DE)</option>
+      <option value="fr">Français (FR)</option>
+      <option value="es">Español (ES)</option>
+      <option value="it">Italiano (IT)</option>
+      <option value="nl">Nederlands (NL)</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">✦ SMART BROWSER OCR TECHNOLOGY</div>
+
+  <h1>
+    <span data-i18n="title1">Image to Text</span><br>
+    <span class="gradient">AI OCR Extractor</span>
+  </h1>
+
+  <p data-i18n="subtitle">
+    Instantly extract editable text from images, screenshots,
+    documents and scanned pages with browser-based AI.
+  </p>
+
+  <div class="trust" data-i18n="trust">
+    🔒 Browser Processing & GDPR Privacy — Images never leave your device
+  </div>
+</section>
+
+<section class="workspace">
+
+  <h2 class="section-title" data-i18n="uploadTitle">
+    ① Upload Your Image
+  </h2>
+
+  <div class="upload-box" id="dropZone" tabindex="0" role="button" aria-label="Upload image">
+    <div class="upload-icon">🖼️</div>
+
+    <h3 data-i18n="dropTitle">Drag & Drop Your Image Here</h3>
+
+    <p data-i18n="dropText">
+      Or paste a screenshot using Ctrl + V
+    </p>
+
+    <button class="browse-btn" type="button" id="browseBtn" data-i18n="browse">
+      Browse Image
+    </button>
+
+    <p style="margin-top:12px">
+      JPG • PNG • WEBP
+    </p>
+  </div>
+
+  <input
+    type="file"
+    id="fileInput"
+    accept="image/jpeg,image/png,image/webp"
+  >
+
+  <div class="preview-area" id="previewArea">
+    <img id="previewImage" alt="Uploaded image preview">
+    <div class="file-name" id="fileName"></div>
+  </div>
+
+  <div class="controls">
+
+    <div class="control">
+      <label for="ocrLanguage" data-i18n="ocrLang">
+        DOCUMENT LANGUAGE
+      </label>
+
+      <select id="ocrLanguage">
+        <option value="eng">English</option>
+        <option value="deu">German</option>
+        <option value="fra">French</option>
+        <option value="spa">Spanish</option>
+        <option value="ita">Italian</option>
+        <option value="nld">Dutch</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label data-i18n="engineLabel">OCR ENGINE</label>
+      <select disabled>
+        <option>Tesseract.js v5 Browser AI</option>
+      </select>
+    </div>
+
+  </div>
+
+  <button class="primary-btn" id="extractBtn" disabled data-i18n="extract">
+    ✨ Extract Text with AI
+  </button>
+
+  <div class="progress-area" id="progressArea">
+
+    <div class="progress-top">
+      <span id="progressStatus">Initializing OCR Engine...</span>
+      <span id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+  </div>
+
+  <section class="output-area" id="outputArea">
+
+    <div class="output-header">
+      <h2 data-i18n="outputTitle">② Extracted Text</h2>
+
+      <div class="stats">
+        <span><strong id="wordCount">0</strong> <span data-i18n="words">Words</span></span>
+        <span><strong id="charCount">0</strong> <span data-i18n="chars">Characters</span></span>
+      </div>
+    </div>
+
+    <textarea
+      id="outputText"
+      spellcheck="false"
+      placeholder="Your extracted text will appear here..."
+    ></textarea>
+
+    <div class="actions">
+
+      <button class="action-btn" id="copyBtn" data-i18n="copy">
+        📋 1-Click Copy Text
+      </button>
+
+      <button class="action-btn download" id="downloadBtn" data-i18n="download">
+        ↓ Download Extracted Text (.TXT)
+      </button>
+
+    </div>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+  </section>
+
+</section>
+
+<!-- MONETAG RESPONSIVE AD SPACE
+     Recommended display sizes:
+     Desktop: 728x90
+     Mobile: 320x100
+     Insert your approved Monetag banner code below.
+-->
+
+<div class="ad-container">
+  <div class="ad-inner">
+    <!-- MONETAG BANNER CODE PLACEHOLDER -->
+    <span>Advertisement · 728 × 90 / 320 × 100</span>
+  </div>
+</div>
+
+<section class="content-card">
+
+  <h2 data-i18n="guideTitle">
+    How to Extract Text from Any Image or Screenshot in 3 Steps
+  </h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3 data-i18n="step1Title">Upload Your Image</h3>
+      <p data-i18n="step1Text">
+        Select an image, drag and drop a file, or paste a screenshot.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3 data-i18n="step2Title">Choose Language</h3>
+      <p data-i18n="step2Text">
+        Select the language used in your document for better recognition.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3 data-i18n="step3Title">Extract & Download</h3>
+      <p data-i18n="step3Text">
+        Let the OCR engine recognize your text, then copy or download it.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="content-card">
+
+  <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3 data-i18n="q1">1. Is this Image OCR tool free?</h3>
+    <p data-i18n="a1">
+      Yes. The OCR interface is free to use and does not require an account or API key.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="q2">2. Are my uploaded images private?</h3>
+    <p data-i18n="a2">
+      OCR processing happens in your browser. Your selected image is not uploaded to an OCR backend.
+      External CDN resources may be downloaded to run the engine.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="q3">3. Which languages are supported?</h3>
+    <p data-i18n="a3">
+      English, German, French, Spanish, Italian and Dutch are supported.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="q4">4. Can I edit and download extracted text?</h3>
+    <p data-i18n="a4">
+      Yes. You can edit the recognized text, copy it, or download it as a TXT file.
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p>
+    © 2027 <strong>Zynex Hub Pro</strong>. All Rights Reserved.
+  </p>
+  <p style="margin-top:6px">
+    Smart Tools · Privacy-Friendly · Browser-Based Technology
+  </p>
+</footer>
+
+<script>
+"use strict";
+
+/* ==================================================
+   ZYNEX HUB PRO - IMAGE OCR APPLICATION
+   Tesseract.js v5
+================================================== */
+
+// Monetag direct-link automation intentionally disabled.
+// Keep advertising separate from the OCR utility actions.
+
+const translations = {
+
+en: {
+back:"← Back to Hub",
+title1:"Image to Text",
+subtitle:"Instantly extract editable text from images, screenshots, documents and scanned pages with browser-based AI.",
+trust:"🔒 Browser Processing & Privacy — Images never leave your device",
+uploadTitle:"① Upload Your Image",
+dropTitle:"Drag & Drop Your Image Here",
+dropText:"Or paste a screenshot using Ctrl + V",
+browse:"Browse Image",
+ocrLang:"DOCUMENT LANGUAGE",
+engineLabel:"OCR ENGINE",
+extract:"✨ Extract Text with AI",
+outputTitle:"② Extracted Text",
+words:"Words",
+chars:"Characters",
+copy:"📋 1-Click Copy Text",
+download:"↓ Download Extracted Text (.TXT)",
+guideTitle:"How to Extract Text from Any Image or Screenshot in 3 Steps",
+step1Title:"Upload Your Image",
+step1Text:"Select an image, drag and drop a file, or paste a screenshot.",
+step2Title:"Choose Language",
+step2Text:"Select the language used in your document for better recognition.",
+step3Title:"Extract & Download",
+step3Text:"Let the OCR engine recognize your text, then copy or download it.",
+faqTitle:"Frequently Asked Questions",
+q1:"1. Is this Image OCR tool free?",
+a1:"Yes. The OCR interface is free to use and does not require an account or API key.",
+q2:"2. Are my uploaded images private?",
+a2:"OCR processing happens in your browser. Your image is not uploaded to an OCR backend. External CDN resources may be downloaded.",
+q3:"3. Which languages are supported?",
+a3:"English, German, French, Spanish, Italian and Dutch are supported.",
+q4:"4. Can I edit and download extracted text?",
+a4:"Yes. Edit, copy or download your recognized text as a TXT file.",
+loading:"Loading AI OCR Engine...",
+recognizing:"Extracting Text...",
+complete:"Text extraction completed!",
+copySuccess:"✓ Text copied successfully!",
+copyError:"Unable to copy. Please select and copy the text manually.",
+downloadSuccess:"✓ Your TXT file has been downloaded.",
+noImage:"Please upload an image first.",
+failed:"OCR processing failed. Please try another image.",
+processing:"Processing...",
+pasteSuccess:"Screenshot pasted successfully.",
+invalid:"Please select a valid JPG, PNG or WEBP image.",
+tooLarge:"Image is too large. Please choose an image under 15 MB.",
+noText:"No readable text found. Try a clearer image."
+},
+
+de:{
+back:"← Zurück zum Hub",
+title1:"Bild zu Text",
+subtitle:"Extrahieren Sie Text aus Bildern und Screenshots direkt im Browser.",
+trust:"🔒 Browserverarbeitung & Datenschutz — Bilder bleiben auf Ihrem Gerät",
+uploadTitle:"① Bild hochladen",
+dropTitle:"Bild hier ablegen",
+dropText:"Oder Screenshot mit Strg + V einfügen",
+browse:"Bild auswählen",
+ocrLang:"DOKUMENTSPRACHE",
+engineLabel:"OCR-ENGINE",
+extract:"✨ Text mit KI extrahieren",
+outputTitle:"② Extrahierter Text",
+words:"Wörter",
+chars:"Zeichen",
+copy:"📋 Text kopieren",
+download:"↓ Text herunterladen (.TXT)",
+guideTitle:"Textextraktion in 3 Schritten",
+step1Title:"Bild hochladen",
+step1Text:"Bild auswählen, ziehen oder Screenshot einfügen.",
+step2Title:"Sprache auswählen",
+step2Text:"Wählen Sie die Sprache Ihres Dokuments.",
+step3Title:"Extrahieren und herunterladen",
+step3Text:"Text erkennen lassen und kopieren oder herunterladen.",
+faqTitle:"Häufig gestellte Fragen",
+q1:"1. Ist das OCR-Tool kostenlos?",
+a1:"Ja. Kein Konto und kein API-Schlüssel erforderlich.",
+q2:"2. Sind meine Bilder privat?",
+a2:"Die OCR-Verarbeitung erfolgt lokal im Browser.",
+q3:"3. Welche Sprachen werden unterstützt?",
+a3:"Englisch, Deutsch, Französisch, Spanisch, Italienisch und Niederländisch.",
+q4:"4. Kann ich den Text bearbeiten?",
+a4:"Ja. Sie können den Text bearbeiten, kopieren und herunterladen.",
+loading:"OCR-Engine wird geladen...",
+recognizing:"Text wird extrahiert...",
+complete:"Textextraktion abgeschlossen!",
+copySuccess:"✓ Text erfolgreich kopiert!",
+copyError:"Kopieren nicht möglich.",
+downloadSuccess:"✓ TXT-Datei heruntergeladen.",
+noImage:"Bitte laden Sie zuerst ein Bild hoch.",
+failed:"OCR fehlgeschlagen. Bitte erneut versuchen.",
+processing:"Verarbeitung...",
+pasteSuccess:"Screenshot eingefügt.",
+invalid:"Bitte wählen Sie JPG, PNG oder WEBP.",
+tooLarge:"Das Bild darf maximal 15 MB groß sein.",
+noText:"Kein lesbarer Text gefunden."
+},
+
+fr:{
+back:"← Retour au Hub",
+title1:"Image en texte",
+subtitle:"Extrayez instantanément le texte de vos images et captures d'écran.",
+trust:"🔒 Traitement dans le navigateur — Vos images restent sur votre appareil",
+uploadTitle:"① Importer une image",
+dropTitle:"Déposez votre image ici",
+dropText:"Ou collez une capture avec Ctrl + V",
+browse:"Choisir une image",
+ocrLang:"LANGUE DU DOCUMENT",
+engineLabel:"MOTEUR OCR",
+extract:"✨ Extraire le texte avec l'IA",
+outputTitle:"② Texte extrait",
+words:"Mots",
+chars:"Caractères",
+copy:"📋 Copier le texte",
+download:"↓ Télécharger le texte (.TXT)",
+guideTitle:"Extraire du texte en 3 étapes",
+step1Title:"Importer une image",
+step1Text:"Sélectionnez une image ou collez une capture.",
+step2Title:"Choisir la langue",
+step2Text:"Sélectionnez la langue du document.",
+step3Title:"Extraire et télécharger",
+step3Text:"Copiez ou téléchargez le texte reconnu.",
+faqTitle:"Questions fréquentes",
+q1:"1. Cet outil OCR est-il gratuit ?",
+a1:"Oui. Aucun compte ni clé API nécessaire.",
+q2:"2. Mes images sont-elles privées ?",
+a2:"Le traitement OCR se déroule dans votre navigateur.",
+q3:"3. Quelles langues sont prises en charge ?",
+a3:"Anglais, allemand, français, espagnol, italien et néerlandais.",
+q4:"4. Puis-je modifier le texte ?",
+a4:"Oui. Vous pouvez modifier, copier et télécharger le texte.",
+loading:"Chargement du moteur OCR...",
+recognizing:"Extraction du texte...",
+complete:"Extraction terminée !",
+copySuccess:"✓ Texte copié !",
+copyError:"Impossible de copier le texte.",
+downloadSuccess:"✓ Fichier TXT téléchargé.",
+noImage:"Veuillez d'abord importer une image.",
+failed:"Échec OCR. Veuillez réessayer.",
+processing:"Traitement...",
+pasteSuccess:"Capture collée.",
+invalid:"Veuillez sélectionner JPG, PNG ou WEBP.",
+tooLarge:"Image trop volumineuse. Maximum 15 Mo.",
+noText:"Aucun texte lisible trouvé."
+},
+
+es:{
+back:"← Volver al Hub",
+title1:"Imagen a texto",
+subtitle:"Extrae texto editable de imágenes y capturas de pantalla.",
+trust:"🔒 Procesamiento local — Las imágenes permanecen en tu dispositivo",
+uploadTitle:"① Subir imagen",
+dropTitle:"Arrastra tu imagen aquí",
+dropText:"O pega una captura con Ctrl + V",
+browse:"Seleccionar imagen",
+ocrLang:"IDIOMA DEL DOCUMENTO",
+engineLabel:"MOTOR OCR",
+extract:"✨ Extraer texto con IA",
+outputTitle:"② Texto extraído",
+words:"Palabras",
+chars:"Caracteres",
+copy:"📋 Copiar texto",
+download:"↓ Descargar texto (.TXT)",
+guideTitle:"Extraer texto en 3 pasos",
+step1Title:"Subir imagen",
+step1Text:"Selecciona una imagen o pega una captura.",
+step2Title:"Elegir idioma",
+step2Text:"Selecciona el idioma del documento.",
+step3Title:"Extraer y descargar",
+step3Text:"Copia o descarga el texto reconocido.",
+faqTitle:"Preguntas frecuentes",
+q1:"1. ¿Es gratuita esta herramienta OCR?",
+a1:"Sí. No requiere cuenta ni clave API.",
+q2:"2. ¿Son privadas mis imágenes?",
+a2:"El procesamiento OCR se realiza en tu navegador.",
+q3:"3. ¿Qué idiomas admite?",
+a3:"Inglés, alemán, francés, español, italiano y neerlandés.",
+q4:"4. ¿Puedo editar el texto?",
+a4:"Sí. Puedes editar, copiar y descargar el texto.",
+loading:"Cargando motor OCR...",
+recognizing:"Extrayendo texto...",
+complete:"¡Extracción completada!",
+copySuccess:"✓ ¡Texto copiado!",
+copyError:"No se pudo copiar el texto.",
+downloadSuccess:"✓ Archivo TXT descargado.",
+noImage:"Primero sube una imagen.",
+failed:"Error de OCR. Inténtalo de nuevo.",
+processing:"Procesando...",
+pasteSuccess:"Captura pegada.",
+invalid:"Selecciona JPG, PNG o WEBP.",
+tooLarge:"La imagen debe pesar menos de 15 MB.",
+noText:"No se encontró texto legible."
+},
+
+it:{
+back:"← Torna all'Hub",
+title1:"Immagine in testo",
+subtitle:"Estrai testo modificabile da immagini e screenshot.",
+trust:"🔒 Elaborazione nel browser — Le immagini restano sul dispositivo",
+uploadTitle:"① Carica immagine",
+dropTitle:"Trascina qui la tua immagine",
+dropText:"Oppure incolla uno screenshot con Ctrl + V",
+browse:"Scegli immagine",
+ocrLang:"LINGUA DEL DOCUMENTO",
+engineLabel:"MOTORE OCR",
+extract:"✨ Estrai testo con IA",
+outputTitle:"② Testo estratto",
+words:"Parole",
+chars:"Caratteri",
+copy:"📋 Copia testo",
+download:"↓ Scarica testo (.TXT)",
+guideTitle:"Estrai testo in 3 passaggi",
+step1Title:"Carica immagine",
+step1Text:"Seleziona un'immagine o incolla uno screenshot.",
+step2Title:"Scegli lingua",
+step2Text:"Seleziona la lingua del documento.",
+step3Title:"Estrai e scarica",
+step3Text:"Copia o scarica il testo riconosciuto.",
+faqTitle:"Domande frequenti",
+q1:"1. Lo strumento OCR è gratuito?",
+a1:"Sì. Non serve un account o una chiave API.",
+q2:"2. Le immagini sono private?",
+a2:"L'elaborazione OCR avviene nel browser.",
+q3:"3. Quali lingue sono supportate?",
+a3:"Inglese, tedesco, francese, spagnolo, italiano e olandese.",
+q4:"4. Posso modificare il testo?",
+a4:"Sì. Puoi modificare, copiare e scaricare il testo.",
+loading:"Caricamento motore OCR...",
+recognizing:"Estrazione testo...",
+complete:"Estrazione completata!",
+copySuccess:"✓ Testo copiato!",
+copyError:"Impossibile copiare il testo.",
+downloadSuccess:"✓ File TXT scaricato.",
+noImage:"Carica prima un'immagine.",
+failed:"Errore OCR. Riprova.",
+processing:"Elaborazione...",
+pasteSuccess:"Screenshot incollato.",
+invalid:"Seleziona JPG, PNG o WEBP.",
+tooLarge:"Immagine troppo grande. Massimo 15 MB.",
+noText:"Nessun testo leggibile trovato."
+},
+
+nl:{
+back:"← Terug naar Hub",
+title1:"Afbeelding naar tekst",
+subtitle:"Extraheer direct bewerkbare tekst uit afbeeldingen en screenshots.",
+trust:"🔒 Verwerking in browser — Afbeeldingen blijven op je apparaat",
+uploadTitle:"① Afbeelding uploaden",
+dropTitle:"Sleep je afbeelding hierheen",
+dropText:"Of plak een screenshot met Ctrl + V",
+browse:"Afbeelding kiezen",
+ocrLang:"DOCUMENTTAAL",
+engineLabel:"OCR-ENGINE",
+extract:"✨ Tekst extraheren met AI",
+outputTitle:"② Geëxtraheerde tekst",
+words:"Woorden",
+chars:"Tekens",
+copy:"📋 Tekst kopiëren",
+download:"↓ Tekst downloaden (.TXT)",
+guideTitle:"Tekst extraheren in 3 stappen",
+step1Title:"Afbeelding uploaden",
+step1Text:"Selecteer een afbeelding of plak een screenshot.",
+step2Title:"Taal kiezen",
+step2Text:"Selecteer de taal van je document.",
+step3Title:"Extraheren en downloaden",
+step3Text:"Kopieer of download de herkende tekst.",
+faqTitle:"Veelgestelde vragen",
+q1:"1. Is deze OCR-tool gratis?",
+a1:"Ja. Geen account of API-sleutel nodig.",
+q2:"2. Zijn mijn afbeeldingen privé?",
+a2:"OCR-verwerking vindt plaats in je browser.",
+q3:"3. Welke talen worden ondersteund?",
+a3:"Engels, Duits, Frans, Spaans, Italiaans en Nederlands.",
+q4:"4. Kan ik de tekst bewerken?",
+a4:"Ja. Je kunt de tekst bewerken, kopiëren en downloaden.",
+loading:"OCR-engine laden...",
+recognizing:"Tekst extraheren...",
+complete:"Tekstextractie voltooid!",
+copySuccess:"✓ Tekst gekopieerd!",
+copyError:"Tekst kopiëren mislukt.",
+downloadSuccess:"✓ TXT-bestand gedownload.",
+noImage:"Upload eerst een afbeelding.",
+failed:"OCR mislukt. Probeer opnieuw.",
+processing:"Verwerken...",
+pasteSuccess:"Screenshot geplakt.",
+invalid:"Selecteer JPG, PNG of WEBP.",
+tooLarge:"Afbeelding maximaal 15 MB.",
+noText:"Geen leesbare tekst gevonden."
+}
+
+};
+
+const $ = id => document.getElementById(id);
+
+let selectedFile = null;
+let worker = null;
+let processing = false;
+let objectURL = null;
+
+let ui = "en";
+
+function t(key) {
+  return translations[ui][key] || translations.en[key] || key;
+}
+
+/* LANGUAGE SWITCHER */
+
+function changeLanguage(lang) {
+  ui = translations[lang] ? lang : "en";
+
+  document.documentElement.lang = ui;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (t(key)) el.textContent = t(key);
+  });
+
+  updateStats();
+}
+
+$("uiLanguage").addEventListener("change", e => {
+  changeLanguage(e.target.value);
+});
+
+/* FILE SELECTION */
+
+function validateImage(file) {
+  if (!file) return false;
+
+  const validTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!validTypes.includes(file.type)) {
+    showMessage(t("invalid"), true);
+    return false;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+    showMessage(t("tooLarge"), true);
+    return false;
+  }
+
+  return true;
+}
+
+function setImage(file) {
+  if (!validateImage(file)) return;
+
+  if (objectURL) URL.revokeObjectURL(objectURL);
+
+  selectedFile = file;
+  objectURL = URL.createObjectURL(file);
+
+  $("previewImage").src = objectURL;
+  $("fileName").textContent = file.name || "Pasted Screenshot";
+
+  $("previewArea").style.display = "block";
+  $("outputArea").style.display = "none";
+  $("progressArea").style.display = "none";
+
+  $("extractBtn").disabled = false;
+
+  showMessage("");
+}
+
+$("browseBtn").addEventListener("click", () => {
+  $("fileInput").click();
+});
+
+$("dropZone").addEventListener("click", e => {
+  if (e.target !== $("browseBtn")) {
+    $("fileInput").click();
+  }
+});
+
+$("dropZone").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    $("fileInput").click();
+  }
+});
+
+$("fileInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+
+  if (file) setImage(file);
+
+  // Allow selecting the same image again.
+  e.target.value = "";
+});
+
+/* DRAG & DROP */
+
+const dropZone = $("dropZone");
+
+["dragenter","dragover"].forEach(event => {
+  dropZone.addEventListener(event, e => {
+    e.preventDefault();
+    dropZone.classList.add("dragover");
+  });
+});
+
+["dragleave","drop"].forEach(event => {
+  dropZone.addEventListener(event, e => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+  });
+});
+
+dropZone.addEventListener("drop", e => {
+  const file = e.dataTransfer.files[0];
+
+  if (file) setImage(file);
+});
+
+/* CLIPBOARD SCREENSHOT PASTE */
+
+document.addEventListener("paste", e => {
+  if (processing) return;
+
+  const items = e.clipboardData?.items;
+
+  if (!items) return;
+
+  for (const item of items) {
+    if (item.type.startsWith("image/")) {
+      const file = item.getAsFile();
+
+      if (file) {
+        const normalized = new File(
+          [file],
+          "pasted-screenshot.png",
+          {type:file.type}
+        );
+
+        setImage(normalized);
+        showMessage(t("pasteSuccess"));
+        break;
+      }
+    }
+  }
+});
+
+/* PROGRESS */
+
+function updateProgress(progress, status) {
+  const percent = Math.max(
+    0,
+    Math.min(100, Math.round(progress * 100))
+  );
+
+  $("progressFill").style.width = percent + "%";
+  $("progressPercent").textContent = percent + "%";
+  $("progressStatus").textContent = status;
+}
+
+/* OCR ENGINE */
+
+async function createOCRWorker(language) {
+
+  if (worker) {
+    try {
+      await worker.terminate();
+    } catch (e) {
+      console.warn("Previous worker cleanup:", e);
+    }
+
+    worker = null;
+  }
+
+  worker = await Tesseract.createWorker(
+    language,
+    1,
+    {
+      logger: message => {
+        if (!processing) return;
+
+        if (message.status === "loading tesseract core") {
+          updateProgress(
+            0.15,
+            t("loading")
+          );
+        }
+
+        if (message.status === "loading language traineddata") {
+          updateProgress(
+            0.35,
+            t("loading")
+          );
+        }
+
+        if (message.status === "initializing api") {
+          updateProgress(
+            0.55,
+            t("loading")
+          );
+        }
+
+        if (message.status === "recognizing text") {
+          updateProgress(
+            0.55 + (message.progress * 0.43),
+            t("recognizing")
+          );
+        }
+      }
+    }
+  );
+
+  return worker;
+}
+
+/* EXTRACT TEXT */
+
+$("extractBtn").addEventListener("click", async () => {
+
+  if (!selectedFile) {
+    showMessage(t("noImage"), true);
+    return;
+  }
+
+  if (processing) return;
+
+  if (typeof Tesseract === "undefined") {
+    showMessage(
+      "OCR engine unavailable. Check your internet connection.",
+      true
+    );
+    return;
+  }
+
+  processing = true;
+
+  $("extractBtn").disabled = true;
+  $("progressArea").style.display = "block";
+  $("outputArea").style.display = "none";
+
+  updateProgress(0,t("loading"));
+
+  try {
+
+    const language = $("ocrLanguage").value;
+
+    const activeWorker = await createOCRWorker(language);
+
+    const result = await activeWorker.recognize(selectedFile);
+
+    const extractedText = result.data.text || "";
+
+    $("outputText").value = extractedText.trim();
+
+    updateStats();
+
+    $("outputArea").style.display = "block";
+
+    updateProgress(1,t("complete"));
+
+    if (!extractedText.trim()) {
+      showMessage(t("noText"),true);
+    } else {
+      showMessage(t("complete"));
+    }
+
+  } catch (error) {
+
+    console.error("OCR Error:",error);
+
+    showMessage(t("failed"),true);
+
+    updateProgress(0,t("failed"));
+
+  } finally {
+
+    processing = false;
+    $("extractBtn").disabled = !selectedFile;
+
+  }
+
+});
+
+/* WORD AND CHARACTER COUNTER */
+
+function updateStats() {
+
+  const text = $("outputText").value;
+
+  const words = text.trim()
+    ? text.trim().split(/\s+/u).length
+    : 0;
+
+  $("wordCount").textContent = words;
+
+  $("charCount").textContent = text.length;
+}
+
+$("outputText").addEventListener("input",updateStats);
+
+/* MESSAGE */
+
+function showMessage(message,error=false) {
+
+  const el = $("message");
+
+  el.textContent = message;
+  el.classList.toggle("error",error);
+
+}
+
+/* COPY TEXT */
+
+$("copyBtn").addEventListener("click",async () => {
+
+  const text = $("outputText").value;
+
+  if (!text.trim()) {
+    showMessage(t("noText"),true);
+    return;
+  }
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+      await navigator.clipboard.writeText(text);
+
+    } else {
+
+      $("outputText").focus();
+      $("outputText").select();
+
+      const copied = document.execCommand("copy");
+
+      if (!copied) throw new Error("Copy unavailable");
+
+    }
+
+    showMessage(t("copySuccess"));
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(t("copyError"),true);
+
+  }
+
+});
+
+/* DOWNLOAD TXT */
+
+$("downloadBtn").addEventListener("click",() => {
+
+  const text = $("outputText").value;
+
+  if (!text.trim()) {
+    showMessage(t("noText"),true);
+    return;
+  }
+
+  const blob = new Blob(
+    ["\uFEFF" + text],
+    {type:"text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "zynex-ocr-extracted-text.txt";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+
+  showMessage(t("downloadSuccess"));
+
+});
+
+/* CLEANUP */
+
+window.addEventListener("pagehide",() => {
+
+  if (objectURL) {
+    URL.revokeObjectURL(objectURL);
+    objectURL = null;
+  }
+
+  if (worker) {
+    worker.terminate().catch(() => {});
+    worker = null;
+  }
+
+});
+
+/* INITIALIZE */
+
+changeLanguage("en");
+
+</script>
+
+</body>
+</html>
