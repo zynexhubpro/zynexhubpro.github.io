@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+
+<title>Free Sewing & Craft Calculator | Zynex Hub Pro</title>
+<meta name="description" content="Free online sewing calculator for circle skirts, ruffles, quilt backing, binding and knitting yarn. Instant metric and imperial calculations. Works offline.">
+<meta name="keywords" content="sewing calculator, circle skirt calculator, ruffle calculator, quilt backing calculator, binding calculator, yarn estimator, free sewing pattern">
+<meta name="author" content="Zynex Hub Pro">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zynexhubpro.github.io/sewing-calculator.html">
+
+<!-- Monetag Vignette / In-Page Push Integration
+     Paste your official Monetag scripts here when available.
+     Keep the scripts compliant with Monetag's placement policies.
+-->
+
+<style>
+:root{
+  --navy:#090d16;
+  --panel:#111827;
+  --violet:#8b5cf6;
+  --cyan:#06b6d4;
+  --bg:#f5f3ef;
+  --card:#ffffff;
+  --ink:#172033;
+  --muted:#667085;
+  --border:#e5e7eb;
+  --green:#059669;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.55;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  border-bottom:1px solid #252b3a;
+}
+.header-inner{
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  font-size:25px;font-weight:900;
+  color:white;
+}
+.brand-name{font-size:19px;font-weight:850}
+.brand-name span{color:#a78bfa}
+.brand small{display:block;color:#9ca3af;font-size:11px}
+.header-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+select,button,input{
+  font:inherit;
+}
+select{
+  border:1px solid #343c50;
+  background:#171e2c;
+  color:white;
+  padding:9px 12px;
+  border-radius:9px;
+  cursor:pointer;
+}
+.back{
+  text-decoration:none;
+  color:#d1d5db;
+  font-size:13px;
+  padding:9px 12px;
+  border:1px solid #343c50;
+  border-radius:9px;
+}
+main{max-width:1050px;margin:35px auto;padding:0 16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:clamp(27px,5vw,39px);margin:0 0 9px;letter-spacing:-1.2px}
+.gradient{
+  background:linear-gradient(90deg,var(--violet),var(--cyan));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{color:var(--muted);margin:0 auto;max-width:650px}
+.free-badge{
+  display:inline-block;
+  margin-top:15px;
+  padding:7px 14px;
+  border-radius:30px;
+  background:#e9e2ff;
+  color:#6d28d9;
+  font-size:12px;font-weight:750;
+}
+.workspace{
+  background:white;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 10px 35px #1720330b;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.topbar h2{font-size:18px;margin:0}
+.unit-switch{
+  display:flex;
+  background:#f1f2f6;
+  padding:4px;border-radius:10px;
+}
+.unit-switch button{
+  border:0;background:transparent;
+  padding:7px 12px;border-radius:7px;
+  color:#64748b;cursor:pointer;font-size:12px;
+}
+.unit-switch button.active{
+  background:var(--navy);color:white;
+}
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;margin-bottom:22px;
+}
+.tab{
+  border:1px solid var(--border);
+  background:#fafafa;
+  padding:13px 7px;
+  border-radius:11px;
+  cursor:pointer;
+  font-size:13px;font-weight:750;
+  color:#475569;
+  transition:.2s;
+}
+.tab.active{
+  color:#fff;
+  background:linear-gradient(135deg,#7651e8,#5940bc);
+  border-color:transparent;
+  box-shadow:0 5px 13px #8b5cf633;
+}
+.tab-icon{display:block;font-size:21px;margin-bottom:4px}
+.panel{display:none}
+.panel.active{display:block}
+.panel h3{margin:0 0 5px;font-size:21px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.field label{
+  display:block;font-size:12px;font-weight:750;
+  margin-bottom:7px;color:#374151;
+}
+.field input,.field select{
+  width:100%;
+  background:#fff;color:#172033;
+  border:1px solid #d9dee8;
+  border-radius:9px;padding:12px;
+  outline:none;
+}
+.field input:focus,.field select:focus{
+  border-color:var(--violet);
+  box-shadow:0 0 0 3px #8b5cf620;
+}
+.hint{font-size:11px;color:#94a3b8;margin-top:5px}
+.results{
+  background:#f7f5ff;
+  border:1px solid #e8e1ff;
+  border-radius:13px;
+  padding:17px;margin-top:20px;
+}
+.results h4{margin:0 0 12px;color:#5b36bb}
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.result-box{
+  background:white;border:1px solid #ece9f7;
+  padding:12px;border-radius:10px;
+}
+.result-box small{display:block;color:#7c8495;font-size:11px}
+.result-box strong{display:block;font-size:20px;color:#31205f;margin-top:3px;overflow-wrap:anywhere}
+.result-box em{font-size:11px;color:#64748b;font-style:normal}
+.diagram{
+  margin-top:20px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#fff;
+}
+.diagram h4{margin:0 0 10px;font-size:14px}
+canvas{
+  display:block;width:100%;height:auto;
+  background:#fafbff;
+  border-radius:9px;
+}
+.download{
+  width:100%;
+  margin-top:17px;
+  padding:15px;
+  background:linear-gradient(100deg,#7651e8,#089ac3);
+  border:0;border-radius:11px;
+  color:white;font-weight:800;
+  cursor:pointer;font-size:14px;
+  box-shadow:0 5px 15px #7651e833;
+}
+.download:hover{filter:brightness(1.08)}
+.note{
+  color:#64748b;font-size:12px;
+  margin-top:10px;
+}
+.ad-space{
+  margin:25px auto;
+  min-height:100px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+  background:#ffffff80;
+  color:#94a3b8;
+  font-size:11px;
+}
+.ad-inner{width:100%;max-width:728px;min-height:90px;display:grid;place-items:center}
+.guide,.faq{
+  margin-top:28px;background:white;
+  border:1px solid var(--border);
+  border-radius:15px;padding:22px;
+}
+.guide h2,.faq h2{font-size:20px;margin:0 0 13px}
+.guide h3{font-size:15px;margin:17px 0 5px}
+.guide p,.guide li{font-size:13px;color:#596579}
+.faq details{border-top:1px solid var(--border);padding:13px 0}
+.faq summary{font-size:13px;font-weight:750;cursor:pointer}
+.faq details p{font-size:13px;color:#64748b;margin-bottom:0}
+footer{
+  margin-top:35px;background:var(--navy);
+  color:#9ca3af;padding:25px 15px;text-align:center;
+  font-size:12px;
+}
+footer strong{color:white}
+@media(max-width:600px){
+  main{margin-top:23px}
+  .workspace{padding:14px}
+  .tabs{gap:5px}
+  .tab{font-size:10px;padding:10px 3px}
+  .grid{grid-template-columns:1fr}
+  .result-box strong{font-size:17px}
+  .topbar{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="header-inner">
+  <div class="brand">
+   <div class="logo">Z</div>
+   <div>
+    <div class="brand-name">Zynex <span>Hub Pro</span></div>
+    <small>FREE CREATIVE TOOLS</small>
+   </div>
+  </div>
+  <div class="header-controls">
+   <select id="language" aria-label="Language">
+    <option value="en">English (EN)</option>
+    <option value="de">Deutsch (DE)</option>
+    <option value="fr">Français (FR)</option>
+    <option value="es">Español (ES)</option>
+    <option value="it">Italiano (IT)</option>
+    <option value="nl">Nederlands (NL)</option>
+   </select>
+   <a href="index.html" class="back" data-i="back">← Back to Hub</a>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1><span class="gradient" data-i="title">Sewing & Craft Calculator</span></h1>
+  <p data-i="hero">Your all-in-one DIY sewing, quilting, knitting and crochet measurement assistant.</p>
+  <span class="free-badge" data-i="badge">✓ 100% Free & Offline — Instant Metric & Imperial Math</span>
+ </section>
+
+ <section class="workspace">
+  <div class="topbar">
+   <h2 data-i="tools">✂ Craft Calculators</h2>
+   <div class="unit-switch">
+    <button id="metric" class="active" onclick="setUnit('metric')">Metric</button>
+    <button id="imperial" onclick="setUnit('imperial')">Imperial</button>
+   </div>
+  </div>
+
+  <div class="tabs">
+   <button class="tab active" onclick="showTab(0,this)">
+    <span class="tab-icon">👗</span><span data-i="tab1">Skirt & Ruffle</span>
+   </button>
+   <button class="tab" onclick="showTab(1,this)">
+    <span class="tab-icon">🧵</span><span data-i="tab2">Quilt & Binding</span>
+   </button>
+   <button class="tab" onclick="showTab(2,this)">
+    <span class="tab-icon">🧶</span><span data-i="tab3">Yarn Estimator</span>
+   </button>
+  </div>
+
+  <!-- CALCULATOR 1 -->
+  <section class="panel active" id="panel0">
+   <h3 data-i="skirtTitle">Circle Skirt & Ruffle Pattern</h3>
+   <p class="sub" data-i="skirtSub">Calculate cutting radius, fabric requirements and pattern measurements.</p>
+
+   <div class="grid">
+    <div class="field">
+     <label data-i="waist" for="waist">Waist / Edge Measurement</label>
+     <input id="waist" type="number" min="1" step="0.1" value="70">
+    </div>
+    <div class="field">
+     <label data-i="length" for="skirtLength">Desired Skirt / Ruffle Length</label>
+     <input id="skirtLength" type="number" min="1" step="0.1" value="60">
+    </div>
+    <div class="field">
+     <label data-i="style" for="skirtStyle">Skirt Style</label>
+     <select id="skirtStyle">
+      <option value="1">Full Circle 360°</option>
+      <option value="2">Half Circle 180°</option>
+      <option value="4">Quarter Circle 90°</option>
+      <option value="ruffle2">Gathered Ruffle 2x</option>
+      <option value="ruffle3">Gathered Ruffle 3x</option>
+     </select>
+    </div>
+    <div class="field">
+     <label data-i="seam" for="seam">Seam Allowance</label>
+     <input id="seam" type="number" min="0" step="0.1" value="1.5">
+    </div>
+   </div>
+
+   <div class="results">
+    <h4 data-i="results">📐 Your Measurements</h4>
+    <div class="result-grid">
+     <div class="result-box">
+      <small data-i="inner">Inner Waist Radius</small>
+      <strong id="innerR">—</strong>
+      <em data-i="radiusNote">Pattern radius</em>
+     </div>
+     <div class="result-box">
+      <small data-i="outer">Outer Cutting Radius</small>
+      <strong id="outerR">—</strong>
+      <em data-i="radiusNote">Pattern radius</em>
+     </div>
+     <div class="result-box">
+      <small data-i="fabric">Estimated Fabric Required</small>
+      <strong id="fabricNeed">—</strong>
+      <em data-i="fabricNote">Based on selected fabric width</em>
+     </div>
+     <div class="result-box">
+      <small data-i="cutWidth">Flat Cutting Width</small>
+      <strong id="flatWidth">—</strong>
+      <em data-i="cutNote">Approximate pattern diameter</em>
+     </div>
+    </div>
+   </div>
+   <p class="note" data-i="skirtNote">Fabric estimate assumes a 150 cm / 60 in fabric bolt and a practical layout allowance. Check your fabric width before cutting.</p>
+  </section>
+
+  <!-- CALCULATOR 2 -->
+  <section class="panel" id="panel1">
+   <h3 data-i="quiltTitle">Quilt Backing & Binding Calculator</h3>
+   <p class="sub" data-i="quiltSub">Estimate backing fabric and binding strips for your quilt.</p>
+
+   <div class="grid">
+    <div class="field">
+     <label data-i="qWidth" for="qWidth">Quilt Width</label>
+     <input id="qWidth" type="number" min="1" value="150">
+    </div>
+    <div class="field">
+     <label data-i="qLength" for="qLength">Quilt Length</label>
+     <input id="qLength" type="number" min="1" value="200">
+    </div>
+    <div class="field">
+     <label data-i="bolt" for="bolt">Fabric Bolt Width</label>
+     <input id="bolt" type="number" min="1" value="110">
+    </div>
+    <div class="field">
+     <label data-i="binding" for="binding">Binding Strip Width</label>
+     <input id="binding" type="number" min="0.1" step="0.1" value="6">
+    </div>
+   </div>
+
+   <div class="results">
+    <h4 data-i="results">📐 Your Measurements</h4>
+    <div class="result-grid">
+     <div class="result-box">
+      <small data-i="backing">Backing Fabric Length</small>
+      <strong id="backingNeed">—</strong>
+      <em data-i="lengthUnit">Linear length</em>
+     </div>
+     <div class="result-box">
+      <small data-i="strips">Binding Strips Needed</small>
+      <strong id="stripCount">—</strong>
+      <em data-i="stripsNote">Full-width strips</em>
+     </div>
+     <div class="result-box">
+      <small data-i="bindingFabric">Binding Fabric Required</small>
+      <strong id="bindingNeed">—</strong>
+      <em data-i="lengthUnit">Linear length</em>
+     </div>
+     <div class="result-box">
+      <small data-i="perimeter">Quilt Perimeter</small>
+      <strong id="perimeter">—</strong>
+      <em data-i="distanceUnit">Total edge measurement</em>
+     </div>
+    </div>
+   </div>
+   <p class="note" data-i="quiltNote">Backing includes a 10 cm / 4 in allowance on every side. Binding includes a 25 cm / 10 in joining allowance.</p>
+  </section>
+
+  <!-- CALCULATOR 3 -->
+  <section class="panel" id="panel2">
+   <h3 data-i="yarnTitle">Knitting & Crochet Yarn Estimator</h3>
+   <p class="sub" data-i="yarnSub">Estimate yarn quantity based on your project and yarn weight.</p>
+
+   <div class="grid">
+    <div class="field">
+     <label data-i="project" for="project">Project Type</label>
+     <select id="project">
+      <option value="scarf">Scarf</option>
+      <option value="beanie">Beanie Hat</option>
+      <option value="blanket">Baby Blanket</option>
+      <option value="sweater">Sweater</option>
+     </select>
+    </div>
+    <div class="field">
+     <label data-i="yarnWeight" for="yarnWeight">Yarn Weight</label>
+     <select id="yarnWeight">
+      <option value="fingering">Fingering</option>
+      <option value="dk">DK</option>
+      <option value="worsted">Worsted</option>
+      <option value="chunky">Chunky</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="results">
+    <h4 data-i="results">📐 Your Measurements</h4>
+    <div class="result-grid">
+     <div class="result-box">
+      <small data-i="meters">Estimated Yarn Length</small>
+      <strong id="yarnMeters">—</strong>
+      <em data-i="meterLabel">Meters</em>
+     </div>
+     <div class="result-box">
+      <small data-i="yards">Estimated Yarn Length</small>
+      <strong id="yarnYards">—</strong>
+      <em data-i="yardLabel">Yards</em>
+     </div>
+     <div class="result-box">
+      <small data-i="skeins">100g Skeins Required</small>
+      <strong id="skeins">—</strong>
+      <em data-i="skeinNote">Approximate skein count</em>
+     </div>
+     <div class="result-box">
+      <small data-i="weight">Estimated Total Weight</small>
+      <strong id="yarnWeightTotal">—</strong>
+      <em>100g per skein</em>
+     </div>
+    </div>
+   </div>
+   <p class="note" data-i="yarnNote">Yarn estimates are approximate. Actual requirements depend on gauge, stitch pattern, hook or needle size and project dimensions.</p>
+  </section>
+
+  <div class="diagram">
+   <h4 data-i="diagram">✏️ Live Pattern Cutting Diagram</h4>
+   <canvas id="patternCanvas" width="1000" height="580" aria-label="Sewing pattern diagram"></canvas>
+   <p class="note" data-i="diagramNote">Your pattern updates automatically as you change the measurements.</p>
+  </div>
+
+  <button class="download" id="downloadBtn" onclick="downloadPattern()">
+   ↓ Download My Sewing Pattern & Measurement Card (Free HD PNG)
+  </button>
+  <p class="note" style="text-align:center" data-i="downloadNote">Save a high-resolution printable measurement card directly to your device.</p>
+ </section>
+
+ <!-- RESPONSIVE ADVERTISEMENT SPACE -->
+ <div class="ad-space">
+  <div class="ad-inner">
+   <!-- Monetag responsive ad placement:
+        Desktop: 728x90
+        Mobile: 320x100
+        Paste your official Monetag banner code here.
+   -->
+   <span>Advertisement Space · 728 × 90 / 320 × 100</span>
+  </div>
+ </div>
+
+ <section class="guide">
+  <h2 data-i="guideTitle">How to Measure & Cut Fabric Accurately</h2>
+  <h3 data-i="guide1">1. Measure Carefully</h3>
+  <p data-i="guide1p">Use a flexible measuring tape. Keep it flat and avoid pulling too tightly. Double-check your waist, quilt or project measurements.</p>
+  <h3 data-i="guide2">2. Calculate Seam Allowance</h3>
+  <p data-i="guide2p">Add enough extra fabric for seams, hems and joining. Always distinguish finished measurements from cutting measurements.</p>
+  <h3 data-i="guide3">3. Prepare Your Fabric</h3>
+  <p data-i="guide3p">Wash and press washable fabric before measuring. Lay it flat on a clean cutting surface and check the grain direction.</p>
+  <h3 data-i="guide4">4. Mark and Cut</h3>
+  <p data-i="guide4p">Use tailor's chalk or washable fabric markers. Measure twice and cut once. Keep your pattern aligned and use sharp fabric scissors.</p>
+ </section>
+
+ <section class="faq">
+  <h2 data-i="faqTitle">Frequently Asked Questions</h2>
+  <details>
+   <summary data-i="faq1">Is this sewing calculator completely free?</summary>
+   <p data-i="faq1p">Yes. All calculations run locally in your browser. No account, server or subscription is required.</p>
+  </details>
+  <details>
+   <summary data-i="faq2">Can I switch between centimeters and inches?</summary>
+   <p data-i="faq2p">Yes. Use the Metric and Imperial buttons. Your entered measurements are converted automatically.</p>
+  </details>
+  <details>
+   <summary data-i="faq3">Are the fabric and yarn estimates exact?</summary>
+   <p data-i="faq3p">They are mathematical estimates based on the supplied measurements and assumptions. Always allow extra material for shrinkage, pattern matching, gauge and cutting layout.</p>
+  </details>
+  <details>
+   <summary data-i="faq4">Can I save my sewing pattern?</summary>
+   <p data-i="faq4p">Yes. Click the download button to export a high-resolution PNG measurement card to your device.</p>
+  </details>
+ </section>
+</main>
+
+<footer>
+ <strong>Zynex Hub Pro</strong><br>
+ <span data-i="footer">Free creative tools for makers, crafters and DIY enthusiasts.</span><br><br>
+ © 2027 Zynex Hub Pro. All rights reserved.
+</footer>
+
+<script>
+"use strict";
+
+/* =====================================================
+   ZYNEX HUB PRO - SEWING CALCULATOR
+   MONETAG DIRECT LINK CONFIGURATION
+===================================================== */
+
+const MONETAG_DIRECT_LINK = "https://uplcm.com/4/12251489";
+
+let unit = "metric";
+let currentTab = 0;
+
+const $ = id => document.getElementById(id);
+const val = id => {
+ const n = Number($(id).value);
+ return Number.isFinite(n) ? n : 0;
+};
+const fmt = n => Number(n).toLocaleString(undefined,{
+ maximumFractionDigits:2
+});
+const clampPositive = n => Math.max(0,n);
+
+const translations = {
+en:{
+ back:"← Back to Hub",title:"Sewing & Craft Calculator",
+ hero:"Your all-in-one DIY sewing, quilting, knitting and crochet measurement assistant.",
+ badge:"✓ 100% Free & Offline — Instant Metric & Imperial Math",
+ tools:"✂ Craft Calculators",tab1:"Skirt & Ruffle",tab2:"Quilt & Binding",tab3:"Yarn Estimator",
+ skirtTitle:"Circle Skirt & Ruffle Pattern",skirtSub:"Calculate cutting radius, fabric requirements and pattern measurements.",
+ waist:"Waist / Edge Measurement",length:"Desired Skirt / Ruffle Length",style:"Skirt Style",seam:"Seam Allowance",
+ results:"📐 Your Measurements",inner:"Inner Waist Radius",outer:"Outer Cutting Radius",radiusNote:"Pattern radius",
+ fabric:"Estimated Fabric Required",fabricNote:"Based on selected fabric width",cutWidth:"Flat Cutting Width",cutNote:"Approximate pattern diameter",
+ skirtNote:"Fabric estimate assumes a 150 cm / 60 in fabric bolt and a practical layout allowance. Check your fabric width before cutting.",
+ quiltTitle:"Quilt Backing & Binding Calculator",quiltSub:"Estimate backing fabric and binding strips for your quilt.",
+ qWidth:"Quilt Width",qLength:"Quilt Length",bolt:"Fabric Bolt Width",binding:"Binding Strip Width",
+ backing:"Backing Fabric Length",lengthUnit:"Linear length",strips:"Binding Strips Needed",stripsNote:"Full-width strips",
+ bindingFabric:"Binding Fabric Required",perimeter:"Quilt Perimeter",distanceUnit:"Total edge measurement",
+ quiltNote:"Backing includes a 10 cm / 4 in allowance on every side. Binding includes a 25 cm / 10 in joining allowance.",
+ yarnTitle:"Knitting & Crochet Yarn Estimator",yarnSub:"Estimate yarn quantity based on your project and yarn weight.",
+ project:"Project Type",yarnWeight:"Yarn Weight",meters:"Estimated Yarn Length",meterLabel:"Meters",
+ yards:"Estimated Yarn Length",yardLabel:"Yards",skeins:"100g Skeins Required",skeinNote:"Approximate skein count",
+ weight:"Estimated Total Weight",yarnNote:"Yarn estimates are approximate. Actual requirements depend on gauge, stitch pattern, hook or needle size and project dimensions.",
+ diagram:"✏️ Live Pattern Cutting Diagram",diagramNote:"Your pattern updates automatically as you change the measurements.",
+ downloadNote:"Save a high-resolution printable measurement card directly to your device.",
+ guideTitle:"How to Measure & Cut Fabric Accurately",guide1:"1. Measure Carefully",
+ guide1p:"Use a flexible measuring tape. Keep it flat and avoid pulling too tightly. Double-check your waist, quilt or project measurements.",
+ guide2:"2. Calculate Seam Allowance",guide2p:"Add enough extra fabric for seams, hems and joining. Always distinguish finished measurements from cutting measurements.",
+ guide3:"3. Prepare Your Fabric",guide3p:"Wash and press washable fabric before measuring. Lay it flat on a clean cutting surface and check the grain direction.",
+ guide4:"4. Mark and Cut",guide4p:"Use tailor's chalk or washable fabric markers. Measure twice and cut once. Keep your pattern aligned and use sharp fabric scissors.",
+ faqTitle:"Frequently Asked Questions",faq1:"Is this sewing calculator completely free?",
+ faq1p:"Yes. All calculations run locally in your browser. No account, server or subscription is required.",
+ faq2:"Can I switch between centimeters and inches?",faq2p:"Yes. Use the Metric and Imperial buttons. Your entered measurements are converted automatically.",
+ faq3:"Are the fabric and yarn estimates exact?",faq3p:"They are mathematical estimates based on the supplied measurements and assumptions. Always allow extra material for shrinkage, pattern matching, gauge and cutting layout.",
+ faq4:"Can I save my sewing pattern?",faq4p:"Yes. Click the download button to export a high-resolution PNG measurement card to your device.",
+ footer:"Free creative tools for makers, crafters and DIY enthusiasts."
+},
+de:{
+ back:"← Zurück zum Hub",title:"Näh- & Bastelrechner",hero:"Dein Rechner für Nähen, Quilten, Stricken und Häkeln.",
+ badge:"✓ 100 % kostenlos & offline — Metrisch und Imperial",
+ tools:"✂ Handarbeitsrechner",tab1:"Rock & Rüschen",tab2:"Quilt & Einfassung",tab3:"Garnrechner",
+ skirtTitle:"Kreisrock- & Rüschenmuster",skirtSub:"Berechne Schnitt­radius und Stoffbedarf.",
+ waist:"Taillen- / Kantenmaß",length:"Gewünschte Rock- / Rüschenlänge",style:"Rockform",seam:"Nahtzugabe",
+ results:"📐 Deine Maße",inner:"Innerer Taillenradius",outer:"Äußerer Schnittradius",radiusNote:"Schnittradius",
+ fabric:"Geschätzter Stoffbedarf",fabricNote:"Basierend auf Stoffbreite",cutWidth:"Schnittbreite",cutNote:"Ungefährer Schnittdurchmesser",
+ skirtNote:"Schätzung mit 150 cm / 60 Zoll Stoffbreite. Prüfe deine tatsächliche Stoffbreite.",
+ quiltTitle:"Quilt-Rückseite & Einfassung",quiltSub:"Berechne Rückseitenstoff und Einfassungsstreifen.",
+ qWidth:"Quiltbreite",qLength:"Quiltlänge",bolt:"Stoffbreite",binding:"Streifenbreite",
+ backing:"Rückseitenstofflänge",lengthUnit:"Lauflänge",strips:"Benötigte Einfassungsstreifen",stripsNote:"Streifen in voller Stoffbreite",
+ bindingFabric:"Einfassungsstoffbedarf",perimeter:"Quiltumfang",distanceUnit:"Gesamte Kantenlänge",
+ quiltNote:"Die Rückseite enthält 10 cm Zugabe je Seite. Die Einfassung enthält 25 cm Verbindungszugabe.",
+ yarnTitle:"Strick- & Häkelgarnrechner",yarnSub:"Schätze den Garnbedarf anhand deines Projekts.",
+ project:"Projektart",yarnWeight:"Garnstärke",meters:"Geschätzte Garnlänge",meterLabel:"Meter",yards:"Geschätzte Garnlänge",yardLabel:"Yard",skeins:"100-g-Knäuel",skeinNote:"Ungefähre Knäuelzahl",weight:"Gesamtgewicht",yarnNote:"Schätzwerte. Maschenprobe und Muster beeinflussen den tatsächlichen Bedarf.",
+ diagram:"✏️ Live-Schnittzeichnung",diagramNote:"Die Zeichnung wird automatisch aktualisiert.",
+ downloadNote:"Speichere deine druckbare Messkarte als PNG.",
+ guideTitle:"Stoff richtig messen und zuschneiden",guide1:"1. Sorgfältig messen",guide1p:"Verwende ein flexibles Maßband und prüfe deine Maße.",guide2:"2. Nahtzugabe berechnen",guide2p:"Plane zusätzlichen Stoff für Nähte und Säume ein.",guide3:"3. Stoff vorbereiten",guide3p:"Wasche und bügle geeignete Stoffe vor dem Zuschneiden.",guide4:"4. Markieren und schneiden",guide4p:"Markiere den Schnitt und verwende eine scharfe Stoffschere.",
+ faqTitle:"Häufige Fragen",faq1:"Ist der Rechner kostenlos?",faq1p:"Ja. Alle Berechnungen erfolgen lokal im Browser.",faq2:"Kann ich Zentimeter und Zoll wechseln?",faq2p:"Ja. Verwende die Einheiten-Schaltflächen.",faq3:"Sind die Schätzungen exakt?",faq3p:"Es handelt sich um Näherungswerte. Plane zusätzliche Materialreserven ein.",faq4:"Kann ich das Schnittmuster speichern?",faq4p:"Ja. Lade deine Messkarte als PNG herunter.",footer:"Kostenlose Kreativwerkzeuge für DIY und Handarbeit."
+},
+fr:{
+ back:"← Retour à l'accueil",title:"Calculateur Couture & Loisirs Créatifs",hero:"Votre assistant pour la couture, le quilting, le tricot et le crochet.",
+ badge:"✓ 100 % gratuit et hors ligne — Calcul métrique et impérial",
+ tools:"✂ Calculateurs",tab1:"Jupe & Volants",tab2:"Quilt & Bordure",tab3:"Calculateur de fil",
+ skirtTitle:"Patron de jupe circulaire et volants",skirtSub:"Calculez le rayon de coupe et le tissu nécessaire.",
+ waist:"Tour de taille / bord",length:"Longueur souhaitée",style:"Style de jupe",seam:"Marge de couture",
+ results:"📐 Vos mesures",inner:"Rayon intérieur",outer:"Rayon extérieur de coupe",radiusNote:"Rayon du patron",fabric:"Tissu estimé",fabricNote:"Selon la largeur du tissu",cutWidth:"Largeur de coupe",cutNote:"Diamètre approximatif",
+ skirtNote:"Estimation basée sur un tissu de 150 cm / 60 po. Vérifiez la largeur réelle.",
+ quiltTitle:"Calculateur de dos de quilt et bordure",quiltSub:"Estimez le tissu de dos et les bandes de bordure.",
+ qWidth:"Largeur du quilt",qLength:"Longueur du quilt",bolt:"Largeur du tissu",binding:"Largeur de bande",
+ backing:"Longueur du tissu de dos",lengthUnit:"Longueur linéaire",strips:"Bandes nécessaires",stripsNote:"Bandes pleine largeur",bindingFabric:"Tissu de bordure nécessaire",perimeter:"Périmètre du quilt",distanceUnit:"Longueur totale du bord",
+ quiltNote:"Le dos inclut 10 cm de marge sur chaque côté. La bordure inclut 25 cm pour les raccords.",
+ yarnTitle:"Calculateur de fil à tricoter et crocheter",yarnSub:"Estimez la quantité de fil selon votre projet.",
+ project:"Type de projet",yarnWeight:"Épaisseur du fil",meters:"Longueur estimée",meterLabel:"Mètres",yards:"Longueur estimée",yardLabel:"Yards",skeins:"Pelotes de 100 g",skeinNote:"Nombre approximatif",weight:"Poids total estimé",yarnNote:"Estimation indicative selon le point, la tension et les dimensions.",
+ diagram:"✏️ Schéma de coupe en direct",diagramNote:"Le schéma se met à jour automatiquement.",downloadNote:"Enregistrez votre fiche de mesures imprimable en PNG.",
+ guideTitle:"Comment mesurer et couper le tissu",guide1:"1. Mesurez soigneusement",guide1p:"Utilisez un mètre souple et vérifiez vos mesures.",guide2:"2. Calculez les marges",guide2p:"Prévoyez du tissu supplémentaire pour les coutures.",guide3:"3. Préparez le tissu",guide3p:"Lavez et repassez le tissu avant la coupe.",guide4:"4. Marquez et coupez",guide4p:"Marquez votre patron et utilisez des ciseaux adaptés.",
+ faqTitle:"Questions fréquentes",faq1:"Ce calculateur est-il gratuit ?",faq1p:"Oui. Les calculs se font directement dans votre navigateur.",faq2:"Puis-je changer de centimètres en pouces ?",faq2p:"Oui. Utilisez les boutons de conversion.",faq3:"Les estimations sont-elles exactes ?",faq3p:"Ce sont des estimations. Prévoyez toujours une marge supplémentaire.",faq4:"Puis-je enregistrer mon patron ?",faq4p:"Oui. Téléchargez votre fiche au format PNG.",footer:"Outils créatifs gratuits pour les passionnés de DIY."
+},
+es:{
+ back:"← Volver al inicio",title:"Calculadora de Costura y Manualidades",hero:"Tu asistente de costura, quilting, tejido y crochet.",
+ badge:"✓ 100 % Gratis y sin conexión — Sistema métrico e imperial",tools:"✂ Calculadoras",tab1:"Falda y Volantes",tab2:"Quilt y Ribete",tab3:"Calculadora de Lana",
+ skirtTitle:"Patrón de Falda Circular y Volantes",skirtSub:"Calcula el radio de corte y la tela necesaria.",waist:"Medida de cintura / borde",length:"Largo deseado",style:"Estilo de falda",seam:"Margen de costura",results:"📐 Tus medidas",inner:"Radio interior",outer:"Radio exterior de corte",radiusNote:"Radio del patrón",fabric:"Tela estimada",fabricNote:"Según el ancho de tela",cutWidth:"Ancho de corte",cutNote:"Diámetro aproximado",
+ skirtNote:"Estimación basada en tela de 150 cm / 60 pulgadas. Comprueba el ancho real.",
+ quiltTitle:"Calculadora de Base y Ribete de Quilt",quiltSub:"Calcula la tela trasera y las tiras de ribete.",qWidth:"Ancho del quilt",qLength:"Largo del quilt",bolt:"Ancho de tela",binding:"Ancho de tira",backing:"Largo de tela trasera",lengthUnit:"Longitud lineal",strips:"Tiras necesarias",stripsNote:"Tiras de ancho completo",bindingFabric:"Tela para ribete",perimeter:"Perímetro del quilt",distanceUnit:"Longitud total del borde",quiltNote:"El respaldo incluye 10 cm extra por lado. El ribete incluye 25 cm para uniones.",
+ yarnTitle:"Calculadora de Lana para Tejer y Crochet",yarnSub:"Estima la cantidad de lana según tu proyecto.",project:"Tipo de proyecto",yarnWeight:"Grosor de lana",meters:"Longitud estimada",meterLabel:"Metros",yards:"Longitud estimada",yardLabel:"Yardas",skeins:"Ovillos de 100 g",skeinNote:"Cantidad aproximada",weight:"Peso total estimado",yarnNote:"Estimaciones aproximadas. El punto y la tensión pueden cambiar el consumo.",
+ diagram:"✏️ Diagrama de corte en directo",diagramNote:"El diagrama se actualiza automáticamente.",downloadNote:"Guarda tu tarjeta de medidas imprimible en PNG.",
+ guideTitle:"Cómo medir y cortar tela correctamente",guide1:"1. Mide cuidadosamente",guide1p:"Utiliza una cinta flexible y verifica las medidas.",guide2:"2. Calcula el margen",guide2p:"Añade tela extra para costuras y dobladillos.",guide3:"3. Prepara la tela",guide3p:"Lava y plancha la tela antes de cortarla.",guide4:"4. Marca y corta",guide4p:"Marca el patrón y utiliza tijeras de tela afiladas.",
+ faqTitle:"Preguntas frecuentes",faq1:"¿La calculadora es gratuita?",faq1p:"Sí. Todos los cálculos se realizan en tu navegador.",faq2:"¿Puedo cambiar centímetros por pulgadas?",faq2p:"Sí. Utiliza los botones de unidades.",faq3:"¿Las estimaciones son exactas?",faq3p:"Son estimaciones matemáticas. Reserva material adicional.",faq4:"¿Puedo guardar mi patrón?",faq4p:"Sí. Descarga tu tarjeta de medidas en PNG.",footer:"Herramientas creativas gratuitas para amantes del DIY."
+},
+it:{
+ back:"← Torna all'hub",title:"Calcolatore Cucito e Artigianato",hero:"Il tuo assistente per cucito, quilting, maglia e uncinetto.",
+ badge:"✓ 100% gratuito e offline — Sistema metrico e imperiale",tools:"✂ Calcolatori",tab1:"Gonna e Volant",tab2:"Quilt e Bordatura",tab3:"Calcolo Filato",
+ skirtTitle:"Modello Gonna a Ruota e Volant",skirtSub:"Calcola il raggio di taglio e il tessuto necessario.",waist:"Misura vita / bordo",length:"Lunghezza desiderata",style:"Stile gonna",seam:"Margine di cucitura",results:"📐 Le tue misure",inner:"Raggio interno",outer:"Raggio esterno di taglio",radiusNote:"Raggio del modello",fabric:"Tessuto stimato",fabricNote:"In base alla larghezza",cutWidth:"Larghezza di taglio",cutNote:"Diametro approssimativo",
+ skirtNote:"Stima basata su tessuto largo 150 cm / 60 pollici. Controlla la larghezza reale.",
+ quiltTitle:"Calcolatore Retro Quilt e Bordatura",quiltSub:"Stima tessuto posteriore e strisce di bordatura.",qWidth:"Larghezza quilt",qLength:"Lunghezza quilt",bolt:"Larghezza tessuto",binding:"Larghezza striscia",backing:"Lunghezza tessuto posteriore",lengthUnit:"Lunghezza lineare",strips:"Strisce necessarie",stripsNote:"Strisce a larghezza intera",bindingFabric:"Tessuto per bordatura",perimeter:"Perimetro quilt",distanceUnit:"Lunghezza totale bordo",quiltNote:"Il retro include 10 cm di margine per lato. La bordatura include 25 cm per le giunzioni.",
+ yarnTitle:"Calcolatore Filato per Maglia e Uncinetto",yarnSub:"Stima il filato in base al progetto.",project:"Tipo di progetto",yarnWeight:"Peso del filato",meters:"Lunghezza stimata",meterLabel:"Metri",yards:"Lunghezza stimata",yardLabel:"Iarde",skeins:"Gomitoli da 100 g",skeinNote:"Quantità approssimativa",weight:"Peso totale stimato",yarnNote:"Stime indicative. Tensione e motivo possono cambiare il consumo.",
+ diagram:"✏️ Schema di taglio in tempo reale",diagramNote:"Lo schema si aggiorna automaticamente.",downloadNote:"Salva la scheda stampabile delle misure in PNG.",
+ guideTitle:"Come misurare e tagliare il tessuto",guide1:"1. Misura con attenzione",guide1p:"Usa un metro flessibile e verifica le misure.",guide2:"2. Calcola il margine",guide2p:"Aggiungi tessuto per cuciture e orli.",guide3:"3. Prepara il tessuto",guide3p:"Lava e stira il tessuto prima del taglio.",guide4:"4. Segna e taglia",guide4p:"Segna il modello e usa forbici affilate.",
+ faqTitle:"Domande frequenti",faq1:"Il calcolatore è gratuito?",faq1p:"Sì. I calcoli avvengono nel browser.",faq2:"Posso passare da centimetri a pollici?",faq2p:"Sì. Usa i pulsanti delle unità.",faq3:"Le stime sono precise?",faq3p:"Sono stime matematiche. Prevedi materiale aggiuntivo.",faq4:"Posso salvare il modello?",faq4p:"Sì. Scarica la scheda in PNG.",footer:"Strumenti creativi gratuiti per gli appassionati di fai-da-te."
+},
+nl:{
+ back:"← Terug naar Hub",title:"Naaien & Hobby Calculator",hero:"Jouw hulpmiddel voor naaien, quilten, breien en haken.",
+ badge:"✓ 100% gratis & offline — Metrisch en imperiaal",tools:"✂ Hobbycalculators",tab1:"Rok & Ruches",tab2:"Quilt & Bies",tab3:"Garenberekening",
+ skirtTitle:"Cirkelrok- en Ruchespatroon",skirtSub:"Bereken de snijradius en benodigde stof.",waist:"Taille- / randmeting",length:"Gewenste lengte",style:"Rokstijl",seam:"Naadtoeslag",results:"📐 Jouw afmetingen",inner:"Binnenste taille-radius",outer:"Buitenste snijradius",radiusNote:"Patroonradius",fabric:"Geschatte stofbehoefte",fabricNote:"Op basis van stofbreedte",cutWidth:"Snijbreedte",cutNote:"Geschatte patroondiameter",
+ skirtNote:"Schatting op basis van 150 cm / 60 inch stofbreedte. Controleer de werkelijke breedte.",
+ quiltTitle:"Quilt Achterkant- en Biescalculator",quiltSub:"Bereken achterstof en biesstroken.",qWidth:"Quiltbreedte",qLength:"Quiltlengte",bolt:"Stofbreedte",binding:"Biesstrookbreedte",backing:"Lengte achterstof",lengthUnit:"Lineaire lengte",strips:"Benodigde biesstroken",stripsNote:"Stroken over volle breedte",bindingFabric:"Benodigde biesstof",perimeter:"Quiltomtrek",distanceUnit:"Totale randlengte",quiltNote:"Achterstof bevat 10 cm extra per zijde. Bies bevat 25 cm extra voor naden.",
+ yarnTitle:"Breien & Haken Garencalculator",yarnSub:"Schat de garenbehoefte voor jouw project.",project:"Projecttype",yarnWeight:"Garengewicht",meters:"Geschatte garenlengte",meterLabel:"Meter",yards:"Geschatte garenlengte",yardLabel:"Yards",skeins:"Bollen van 100 g",skeinNote:"Geschat aantal",weight:"Geschat totaalgewicht",yarnNote:"Schattingen. Steekpatroon en stekenverhouding beïnvloeden het verbruik.",
+ diagram:"✏️ Live snijpatroontekening",diagramNote:"De tekening wordt automatisch bijgewerkt.",downloadNote:"Sla jouw afdrukbare meetkaart op als PNG.",
+ guideTitle:"Stof nauwkeurig meten en knippen",guide1:"1. Meet zorgvuldig",guide1p:"Gebruik een flexibel meetlint en controleer de maten.",guide2:"2. Bereken naadtoeslag",guide2p:"Voeg extra stof toe voor naden en zomen.",guide3:"3. Bereid de stof voor",guide3p:"Was en strijk de stof voor het knippen.",guide4:"4. Markeer en knip",guide4p:"Markeer het patroon en gebruik een scherpe stofschaar.",
+ faqTitle:"Veelgestelde vragen",faq1:"Is deze calculator gratis?",faq1p:"Ja. Alle berekeningen gebeuren lokaal in je browser.",faq2:"Kan ik wisselen tussen centimeters en inches?",faq2p:"Ja. Gebruik de eenheidsknoppen.",faq3:"Zijn de schattingen exact?",faq3p:"Het zijn schattingen. Houd rekening met extra materiaal.",faq4:"Kan ik mijn patroon opslaan?",faq4p:"Ja. Download jouw meetkaart als PNG.",footer:"Gratis creatieve hulpmiddelen voor makers en doe-het-zelvers."
+}
+};
+
+function translate(){
+ const lang=translations[$("language").value] || translations.en;
+ document.documentElement.lang=$("language").value;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(lang[key])el.textContent=lang[key];
+ });
+}
+
+$("language").addEventListener("change",translate);
+
+function setUnit(next){
+ if(next===unit)return;
+ const factor=unit==="metric"?1/2.54:2.54;
+ const ids=["waist","skirtLength","seam","qWidth","qLength","bolt","binding"];
+ ids.forEach(id=>{
+  const el=$(id);
+  el.value=Number(el.value)*factor;
+ });
+ unit=next;
+ $("metric").classList.toggle("active",unit==="metric");
+ $("imperial").classList.toggle("active",unit==="imperial");
+ $("waist").placeholder=unit==="metric"?"cm":"in";
+ $("skirtLength").placeholder=unit==="metric"?"cm":"in";
+ updateAll();
+}
+
+function showTab(index,button){
+ currentTab=index;
+ document.querySelectorAll(".panel").forEach((p,i)=>{
+  p.classList.toggle("active",i===index);
+ });
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ button.classList.add("active");
+ updateAll();
+}
+
+function unitLabel(){
+ return unit==="metric"?"cm":"in";
+}
+function longLabel(){
+ return unit==="metric"?"m":"yd";
+}
+function toLong(cm){
+ return unit==="metric"?cm/100:cm/91.44;
+}
+function displayLength(cm){
+ return fmt(toLong(cm))+" "+longLabel();
+}
+function validInput(id){
+ const x=val(id);
+ return Number.isFinite(x)&&x>0;
+}
+
+/* CIRCLE SKIRT / RUFFLE CALCULATION */
+function calculateSkirt(){
+ const waist=val("waist");
+ const length=val("skirtLength");
+ const seam=val("seam");
+ const style=$("skirtStyle").value;
+ const isRuffle=style.startsWith("ruffle");
+ const factor=isRuffle?Math.PI:Math.PI*Number(style);
+ const radius=waist/factor;
+ const outer=radius+length+seam*2;
+ const innerCut=Math.max(0,radius-seam);
+
+ // For circular panels, the estimate uses area / bolt width,
+ // plus a 15% cutting/layout allowance.
+ // This is a planning estimate, not a guaranteed layout.
+ let fabricCm;
+ let diameter=outer*2;
+ if(isRuffle){
+  const ratio=style==="ruffle2"?2:3;
+  const totalStrip=waist*ratio+seam*4;
+  fabricCm=(totalStrip/150)* (length+seam*2)*1.15;
+  // Rectangular strip area / 150cm bolt width
+  fabricCm=totalStrip*(length+seam*2)/150*1.15;
+  diameter=totalStrip;
+  $("innerR").textContent="N/A";
+  $("outerR").textContent=fmt(length+seam*2)+" "+unitLabel();
+ }else{
+  const area=Math.PI*(outer*outer-innerCut*innerCut)/Number(style);
+  fabricCm=area/150*1.15;
+  $("innerR").textContent=fmt(radius)+" "+unitLabel();
+  $("outerR").textContent=fmt(outer)+" "+unitLabel();
+ }
+
+ $("fabricNeed").textContent=displayLength(fabricCm);
+ $("flatWidth").textContent=fmt(diameter)+" "+unitLabel();
+ drawPattern({
+  type:isRuffle?"ruffle":"circle",
+  radius:radius,outer:outer,waist:waist,length:length,
+  style:style,inner:innerCut,ratio:style==="ruffle3"?3:2
+ });
+}
+
+/* QUILT CALCULATION */
+function calculateQuilt(){
+ const w=val("qWidth");
+ const l=val("qLength");
+ const bolt=val("bolt");
+ const strip=val("binding");
+ if(w<=0||l<=0||bolt<=0||strip<=0)return;
+
+ // Backing: 10 cm allowance per edge.
+ const backW=w+20;
+ const backL=l+20;
+ const panels=Math.ceil(backW/bolt);
+ const backingLength=panels*backL;
+
+ // Binding: perimeter + joining allowance.
+ const perimeter=2*(w+l)+25;
+ const strips=Math.ceil(perimeter/Math.max(1,bolt));
+ const bindingLength=strips*strip;
+
+ $("backingNeed").textContent=displayLength(backingLength);
+ $("stripCount").textContent=fmt(strips);
+ $("bindingNeed").textContent=displayLength(bindingLength);
+ $("perimeter").textContent=fmt(unit==="metric"?perimeter:perimeter/2.54)+" "+unitLabel();
+
+ drawPattern({type:"quilt",w:w,l:l,bolt:bolt,strip:strip,panels:panels});
+}
+
+/* YARN ESTIMATION */
+function calculateYarn(){
+ const project=$("project").value;
+ const weight=$("yarnWeight").value;
+
+ const base={
+  scarf:350,
+  beanie:120,
+  blanket:1000,
+  sweater:1200
+ };
+ const weightFactor={
+  fingering:1.65,
+  dk:1.15,
+  worsted:1,
+  chunky:.75
+ };
+ // Approximate meters per 100g skein.
+ const metersPerSkein={
+  fingering:400,
+  dk:250,
+  worsted:180,
+  chunky:100
+ };
+ const meters=base[project]*weightFactor[weight];
+ const skeins=Math.ceil(meters/metersPerSkein[weight]);
+ const yards=meters*1.0936133;
+
+ $("yarnMeters").textContent=fmt(meters)+" m";
+ $("yarnYards").textContent=fmt(yards)+" yd";
+ $("skeins").textContent=fmt(skeins);
+ $("yarnWeightTotal").textContent=fmt(skeins*100)+" g";
+
+ drawPattern({type:"yarn",project:project,weight:weight,meters:meters,skeins:skeins});
+}
+
+/* CANVAS DRAWING */
+function drawPattern(data){
+ const canvas=$("patternCanvas");
+ const ctx=canvas.getContext("2d");
+ const W=canvas.width,H=canvas.height;
+
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#fafbff";
+ ctx.fillRect(0,0,W,H);
+
+ ctx.fillStyle="#182033";
+ ctx.font="bold 29px Arial";
+ ctx.fillText("ZYNEX HUB PRO",45,55);
+ ctx.font="17px Arial";
+ ctx.fillStyle="#68738a";
+ ctx.fillText("DIY SEWING & CRAFT PATTERN",45,85);
+
+ ctx.strokeStyle="#e2e8f0";
+ ctx.lineWidth=2;
+ ctx.beginPath();
+ ctx.moveTo(45,105);
+ ctx.lineTo(W-45,105);
+ ctx.stroke();
+
+ const cx=W/2,cy=330;
+ ctx.lineWidth=3;
+
+ if(data.type==="circle"){
+  const scale=Math.min(200/Math.max(data.outer,1),1.7);
+  const r=data.outer*scale;
+  const ri=data.inner*scale;
+  const style=Number(data.style);
+  const angle=2*Math.PI/style;
+  const start=-Math.PI/2;
+
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,start,start+angle);
+  ctx.closePath();
+  ctx.fillStyle="#c4b5fd";
+  ctx.fill();
+  ctx.strokeStyle="#7651e8";
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,ri,start,start+angle);
+  ctx.closePath();
+  ctx.fillStyle="#fafbff";
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle="#31205f";
+  ctx.font="bold 20px Arial";
+  ctx.fillText("CIRCLE SKIRT PATTERN",cx-130,145);
+
+  ctx.strokeStyle="#089ac3";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.lineTo(cx,cy-r);
+  ctx.stroke();
+
+  ctx.fillStyle="#089ac3";
+  ctx.font="bold 16px Arial";
+  ctx.fillText("Outer: "+fmt(data.outer)+" "+unitLabel(),cx+30,cy-r/2);
+  ctx.fillText("Inner: "+fmt(data.radius)+" "+unitLabel(),cx+30,cy-ri/2);
+  ctx.fillStyle="#7651e8";
+  ctx.font="14px Arial";
+  ctx.fillText("Cutting angle: "+(360/style)+"°",cx-100,cy+r+35);
+ }else if(data.type==="ruffle"){
+  const x=160,y=210,w=680,h=180;
+  ctx.fillStyle="#c4b5fd";
+  ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle="#7651e8";
+  ctx.strokeRect(x,y,w,h);
+
+  ctx.strokeStyle="#8b5cf6";
+  ctx.lineWidth=2;
+  for(let i=0;i<12;i++){
+   const xx=x+i*w/12;
+   ctx.beginPath();
+   ctx.moveTo(xx,y);
+   ctx.lineTo(xx,y+h);
+   ctx.stroke();
+  }
+  ctx.fillStyle="#31205f";
+  ctx.font="bold 21px Arial";
+  ctx.fillText("GATHERED RUFFLE STRIP",cx-160,165);
+  ctx.fillStyle="#31205f";
+  ctx.font="bold 16px Arial";
+  ctx.fillText("Ratio: "+data.ratio+"x",cx-50,425);
+  ctx.fillText("Strip length: "+fmt(data.waist*data.ratio)+" "+unitLabel(),cx-120,455);
+  ctx.fillText("Finished length: "+fmt(data.length)+" "+unitLabel(),cx-120,485);
+ }else if(data.type==="quilt"){
+  const scale=Math.min(600/data.w,330/data.l);
+  const rw=data.w*scale,rh=data.l*scale;
+  const x=cx-rw/2,y=cy-rh/2;
+
+  ctx.fillStyle="#dbeafe";
+  ctx.fillRect(x,y,rw,rh);
+  ctx.strokeStyle="#089ac3";
+  ctx.strokeRect(x,y,rw,rh);
+
+  ctx.strokeStyle="#7651e8";
+  ctx.setLineDash([9,6]);
+  ctx.strokeRect(x-20,y-20,rw+40,rh+40);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle="#172033";
+  ctx.font="bold 21px Arial";
+  ctx.fillText("QUILT BACKING LAYOUT",cx-145,150);
+  ctx.font="bold 17px Arial";
+  ctx.fillText("Width: "+fmt(data.w)+" "+unitLabel(),cx-85,cy);
+  ctx.save();
+  ctx.translate(x-35,cy);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText("Length: "+fmt(data.l)+" "+unitLabel(),-75,0);
+  ctx.restore();
+ }else{
+  ctx.fillStyle="#ede9fe";
+  ctx.beginPath();
+  ctx.arc(cx,cy-20,120,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#8b5cf6";
+  ctx.lineWidth=4;
+  ctx.stroke();
+
+  ctx.font="bold 30px Arial";
+  ctx.fillStyle="#5b36bb";
+  ctx.fillText("YARN",cx-50,cy-20);
+  ctx.font="bold 19px Arial";
+  ctx.fillText(fmt(data.meters)+" m",cx-55,cy+20);
+  ctx.font="15px Arial";
+  ctx.fillText("100g skeins: "+data.skeins,cx-85,cy+55);
+ }
+
+ ctx.fillStyle="#64748b";
+ ctx.font="15px Arial";
+ ctx.fillText("Zynex Hub Pro • "+new Date().toLocaleDateString(),45,H-30);
+ ctx.textAlign="right";
+ ctx.fillText("DIY MEASUREMENT CARD",W-45,H-30);
+ ctx.textAlign="left";
+}
+
+/* UPDATE */
+function updateAll(){
+ if(currentTab===0)calculateSkirt();
+ if(currentTab===1)calculateQuilt();
+ if(currentTab===2)calculateYarn();
+}
+
+document.querySelectorAll("input, .panel select").forEach(el=>{
+ el.addEventListener("input",updateAll);
+ el.addEventListener("change",updateAll);
+});
+
+/* PNG EXPORT + USER-CLICKED MONETAG LINK */
+function downloadPattern(){
+ const source=$("patternCanvas");
+ const output=document.createElement("canvas");
+ output.width=2000;
+ output.height=1160;
+
+ const ctx=output.getContext("2d");
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(0,0,output.width,output.height);
+ ctx.drawImage(source,0,0,output.width,output.height);
+
+ const link=document.createElement("a");
+ link.download="Zynex-Hub-Pro-Sewing-Pattern.png";
+ link.href=output.toDataURL("image/png");
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ // Open the configured advertising destination only after
+ // the visitor explicitly clicks the download button.
+ // The destination is configurable at the top of this script.
+ if(MONETAG_DIRECT_LINK &&
+    /^https:\/\/uplcm\.com\//i.test(MONETAG_DIRECT_LINK)){
+  const adWindow=window.open(MONETAG_DIRECT_LINK,"_blank","noopener");
+  // Popup blocking is controlled by the visitor's browser.
+  // PNG download remains independent of popup availability.
+ }
+}
+
+/* INITIALIZE */
+translate();
+updateAll();
+</script>
+</body>
+</html>
