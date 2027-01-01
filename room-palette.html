@@ -1,0 +1,1840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+
+<title>Room Paint & Color Palette Visualizer | Zynex Hub Pro</title>
+<meta name="description" content="Visualize beautiful European interior paint palettes before buying paint. Explore Scandinavian, luxury hotel, modern European room colors and download your free HD room color card.">
+<meta name="keywords" content="room paint visualizer, interior color palette, European interior design, bedroom paint colors, living room color ideas, kitchen color palette, free paint color tool">
+<meta name="author" content="Zynex Hub Pro">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zynexhubpro.github.io/room-palette.html">
+
+<meta property="og:title" content="European Room Paint Visualizer - Zynex Hub Pro">
+<meta property="og:description" content="Explore beautiful interior color combinations and download your free HD paint swatch card.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zynexhubpro.github.io/room-palette.html">
+
+<!-- ==================================================
+     MONETAG AD INTEGRATION PLACEHOLDERS
+     Add your approved Monetag Vignette script here.
+     Add your approved Monetag In-Page Push script here.
+     Keep scripts disabled until you have the actual
+     scripts supplied by your Monetag dashboard.
+=================================================== -->
+
+<style>
+:root {
+  --dark:#090d16;
+  --dark2:#111827;
+  --violet:#8b5cf6;
+  --cyan:#06b6d4;
+  --bg:#f5f6fa;
+  --white:#ffffff;
+  --text:#202637;
+  --muted:#737b8c;
+  --border:#e7e9ef;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(20,25,40,.07);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+button,select,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+header {
+  background:var(--dark);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  border-bottom:1px solid #20283a;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo {
+  width:43px;
+  height:43px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  font-weight:900;
+  color:white;
+}
+
+.brand-name {
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.brand-name span {
+  color:var(--cyan);
+}
+
+.brand small {
+  display:block;
+  font-size:10px;
+  color:#a5afc0;
+  letter-spacing:1.5px;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.back-link {
+  color:#c7d0df;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+.back-link:hover {
+  color:white;
+}
+
+.lang-select {
+  background:#182235;
+  border:1px solid #334155;
+  color:white;
+  padding:9px 12px;
+  border-radius:9px;
+  outline:none;
+  cursor:pointer;
+}
+
+.hero {
+  text-align:center;
+  padding:38px 15px 25px;
+  background:linear-gradient(180deg,#fff,#f5f6fa);
+}
+
+.trust {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#e8fbf5;
+  color:#087b5b;
+  border:1px solid #bcebdc;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:750;
+  margin-bottom:16px;
+}
+
+.hero h1 {
+  font-size:clamp(25px,4vw,39px);
+  font-weight:850;
+  letter-spacing:-1.3px;
+  color:#171d2d;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.hero h1 span {
+  background:linear-gradient(90deg,var(--violet),var(--cyan));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.container {
+  max-width:1150px;
+  width:92%;
+  margin:25px auto 50px;
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.panel h2 {
+  font-size:17px;
+  margin-bottom:18px;
+  color:#202637;
+}
+
+.field {
+  margin-bottom:20px;
+}
+
+.field label {
+  display:block;
+  font-size:12px;
+  font-weight:750;
+  color:#555f72;
+  margin-bottom:9px;
+}
+
+select {
+  width:100%;
+  padding:12px;
+  border:1px solid #dfe3eb;
+  border-radius:10px;
+  background:#fafbfe;
+  color:#252c3b;
+  outline:none;
+}
+
+select:focus {
+  border-color:var(--violet);
+}
+
+.palette-list {
+  display:grid;
+  gap:9px;
+}
+
+.palette-option {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  padding:11px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  text-align:left;
+  transition:.2s;
+  color:#303849;
+}
+
+.palette-option:hover {
+  border-color:var(--violet);
+  transform:translateY(-1px);
+}
+
+.palette-option.active {
+  border:2px solid var(--violet);
+  background:#faf8ff;
+  padding:10px;
+}
+
+.palette-name {
+  font-size:11px;
+  font-weight:750;
+}
+
+.palette-dots {
+  display:flex;
+  gap:4px;
+  flex-shrink:0;
+}
+
+.dot {
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  border:1px solid #0002;
+}
+
+.custom-box {
+  border-top:1px solid var(--border);
+  margin-top:17px;
+  padding-top:16px;
+}
+
+.color-input-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:10px 0;
+  font-size:12px;
+  font-weight:650;
+}
+
+.color-input-row input[type=color] {
+  width:47px;
+  height:34px;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+
+.custom-note {
+  font-size:10px;
+  color:#8a92a1;
+  margin-top:8px;
+}
+
+.preview-panel {
+  min-width:0;
+}
+
+.preview-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+  flex-wrap:wrap;
+}
+
+.preview-heading h2 {
+  font-size:17px;
+}
+
+.live-tag {
+  font-size:10px;
+  color:#087b5b;
+  background:#e8fbf5;
+  padding:5px 10px;
+  border-radius:20px;
+  font-weight:800;
+}
+
+.room-frame {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:10px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+#roomSvg {
+  width:100%;
+  display:block;
+  border-radius:9px;
+  background:#e9e8e5;
+}
+
+.preview-caption {
+  padding:13px 4px 5px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.color-results {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  margin-top:17px;
+  box-shadow:var(--shadow);
+}
+
+.color-results h3 {
+  font-size:15px;
+  margin-bottom:14px;
+}
+
+.swatches {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.swatch-item {
+  min-width:0;
+  text-align:center;
+}
+
+.swatch-circle {
+  width:51px;
+  height:51px;
+  border-radius:50%;
+  margin:0 auto 8px;
+  border:3px solid white;
+  box-shadow:0 0 0 1px #d9dce4,0 3px 8px #0001;
+}
+
+.swatch-label {
+  font-size:10px;
+  font-weight:750;
+  color:#515b6d;
+  margin-bottom:4px;
+}
+
+.hex-line {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+
+.hex-code {
+  font-family:monospace;
+  font-size:10px;
+  font-weight:750;
+  color:#343c4c;
+}
+
+.copy-btn {
+  border:0;
+  background:#f0edff;
+  color:#7145df;
+  padding:5px 7px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.copy-btn:hover {
+  background:#e5dcff;
+}
+
+.ral-note {
+  font-size:10px;
+  color:#9299a7;
+  margin-top:13px;
+}
+
+.download-btn {
+  width:100%;
+  margin-top:17px;
+  padding:15px 12px;
+  border:0;
+  border-radius:11px;
+  color:white;
+  background:linear-gradient(110deg,#7848e8,#8b5cf6,#06b6d4);
+  font-size:14px;
+  font-weight:850;
+  box-shadow:0 6px 18px #8b5cf635;
+  transition:.2s;
+}
+
+.download-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 9px 22px #8b5cf655;
+}
+
+.download-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.ad-container {
+  margin:25px auto;
+  width:100%;
+  max-width:728px;
+  min-height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border:1px dashed #cbd1df;
+  border-radius:10px;
+  color:#a1a8b6;
+  text-align:center;
+  font-size:11px;
+  overflow:hidden;
+}
+
+.ad-container ins,
+.ad-container iframe {
+  max-width:100%;
+}
+
+.content-section {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:25px;
+  margin-top:23px;
+}
+
+.content-section h2 {
+  font-size:21px;
+  margin-bottom:14px;
+}
+
+.content-section p {
+  font-size:13px;
+  color:#667085;
+  margin-bottom:12px;
+}
+
+.rules-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:17px;
+}
+
+.rule {
+  padding:17px;
+  border:1px solid #e8eaf0;
+  border-radius:12px;
+  background:#fafbff;
+}
+
+.rule-number {
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  background:#eee8ff;
+  color:#7947e8;
+  display:grid;
+  place-items:center;
+  font-weight:850;
+  margin-bottom:10px;
+}
+
+.rule h3 {
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.rule p {
+  font-size:11px;
+  margin:0;
+}
+
+.faq-item {
+  padding:15px 0;
+  border-bottom:1px solid #edf0f4;
+}
+
+.faq-item:last-child {
+  border:0;
+}
+
+.faq-item h3 {
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.faq-item p {
+  margin:0;
+  font-size:12px;
+}
+
+footer {
+  background:var(--dark);
+  color:#aab3c3;
+  padding:27px 5%;
+  text-align:center;
+  font-size:11px;
+}
+
+footer strong {
+  color:white;
+}
+
+footer .footer-brand {
+  font-size:17px;
+  margin-bottom:6px;
+}
+
+footer .footer-brand span {
+  color:var(--cyan);
+}
+
+@media(max-width:850px) {
+  .workspace {
+    grid-template-columns:1fr;
+  }
+
+  .rules-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:500px) {
+  header {
+    padding:13px 4%;
+  }
+
+  .brand-name {
+    font-size:15px;
+  }
+
+  .header-right {
+    gap:8px;
+  }
+
+  .back-link {
+    font-size:11px;
+  }
+
+  .lang-select {
+    padding:8px;
+    font-size:11px;
+  }
+
+  .container {
+    width:94%;
+  }
+
+  .panel {
+    padding:15px;
+  }
+
+  .swatches {
+    gap:5px;
+  }
+
+  .swatch-circle {
+    width:43px;
+    height:43px;
+  }
+
+  .hex-code {
+    font-size:9px;
+  }
+
+  .copy-btn {
+    padding:4px;
+  }
+
+  .content-section {
+    padding:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">Z</div>
+    <div>
+      <div class="brand-name">Zynex <span>Hub Pro</span></div>
+      <small>CREATIVE DIGITAL TOOLS</small>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <a href="index.html" class="back-link" data-i18n="back">← Back to Hub</a>
+
+    <select class="lang-select" id="languageSelect" aria-label="Select language">
+      <option value="en">🇬🇧 English</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="nl">🇳🇱 Nederlands</option>
+    </select>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="trust" data-i18n="trust">
+    ✓ 100% Free & Offline — Instant Room Color Visualizer
+  </div>
+
+  <h1 data-i18n="heroTitle">
+    Design Your Dream Room with
+    <span>Beautiful Color Palettes</span>
+  </h1>
+
+  <p data-i18n="heroDesc">
+    Explore European interior color trends, experiment with paint combinations and create your own professional room color card.
+  </p>
+</section>
+
+<main class="container">
+
+<div class="workspace">
+
+  <!-- LEFT CONTROLS -->
+  <section class="panel">
+
+    <h2 data-i18n="settings">🎨 Design Your Room</h2>
+
+    <div class="field">
+      <label data-i18n="roomLabel">Choose Room Scene</label>
+      <select id="roomSelect">
+        <option value="bedroom" data-i18n="bedroom">Luxury Hotel-Style Bedroom</option>
+        <option value="living" data-i18n="living">Scandinavian Minimalist Living Room</option>
+        <option value="kitchen" data-i18n="kitchen">Modern European Kitchen & Dining Nook</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label data-i18n="paletteLabel">Choose Designer Palette</label>
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+
+    <div class="custom-box">
+      <label data-i18n="customTitle">🖌️ Customize Your Colors</label>
+
+      <div class="color-input-row">
+        <span data-i18n="wall">Wall Color</span>
+        <input type="color" id="customWall" value="#8A9A86">
+      </div>
+
+      <div class="color-input-row">
+        <span data-i18n="furniture">Furniture / Trim</span>
+        <input type="color" id="customFurniture" value="#F4EFE6">
+      </div>
+
+      <div class="color-input-row">
+        <span data-i18n="accent">Accent Color</span>
+        <input type="color" id="customAccent" value="#2F3630">
+      </div>
+
+      <p class="custom-note" data-i18n="customNote">
+        Select a custom palette to activate your personal colors.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- RIGHT PREVIEW -->
+  <section class="preview-panel">
+
+    <div class="preview-heading">
+      <h2 data-i18n="preview">Live Room Preview</h2>
+      <span class="live-tag" data-i18n="live">● LIVE PREVIEW</span>
+    </div>
+
+    <div class="room-frame">
+      <svg id="roomSvg" viewBox="0 0 900 590"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="Colored architectural room preview">
+      </svg>
+
+      <div class="preview-caption" id="roomCaption">
+        Luxury Hotel-Style Bedroom
+      </div>
+    </div>
+
+    <div class="color-results">
+
+      <h3 data-i18n="swatchTitle">Your Exact Paint Color Codes</h3>
+
+      <div class="swatches" id="swatchContainer"></div>
+
+      <p class="ral-note" data-i18n="ralNote">
+        HEX values are exact digital colors. RAL-style references are approximate visual suggestions, not certified paint matches.
+      </p>
+
+      <button class="download-btn" id="downloadBtn">
+        ↓ Download My Room Paint & Color Swatch Card (Free HD PNG)
+      </button>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- RESPONSIVE MONETAG AD SLOT -->
+<div class="ad-container" id="adSlot">
+  <!-- MONETAG RESPONSIVE AD PLACEHOLDER
+       Insert your approved Monetag ad code here.
+       Recommended responsive formats: 728x90 desktop,
+       320x100 mobile. Do not place ad code over controls.
+  -->
+  <span>Advertisement Space · 728 × 90 / 320 × 100</span>
+</div>
+
+<!-- SEO CONTENT -->
+<section class="content-section">
+
+  <h2 data-i18n="guideTitle">
+    3 Rules for Choosing the Perfect Room Paint Palette
+  </h2>
+
+  <p data-i18n="guideIntro">
+    Choosing the right interior colors can transform an ordinary room into a comfortable, elegant space. Follow these three simple design principles.
+  </p>
+
+  <div class="rules-grid">
+
+    <div class="rule">
+      <div class="rule-number">01</div>
+      <h3 data-i18n="rule1Title">Follow the 60-30-10 Rule</h3>
+      <p data-i18n="rule1Text">
+        Use approximately 60% of your main wall color, 30% of a secondary furniture color and 10% of an accent color for visual balance.
+      </p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">02</div>
+      <h3 data-i18n="rule2Title">Consider Natural Lighting</h3>
+      <p data-i18n="rule2Text">
+        Test your colors in morning and evening light. Warm and cool lighting can make the same paint color appear different.
+      </p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">03</div>
+      <h3 data-i18n="rule3Title">Balance Warm and Cool Tones</h3>
+      <p data-i18n="rule3Text">
+        Combine complementary tones such as warm beige with muted sage or soft cream with deep charcoal.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="content-section">
+
+  <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ1">1. Is this room color visualizer free?</h3>
+    <p data-i18n="faqA1">Yes. The room visualizer is completely free to use and runs locally in your browser.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ2">2. Do I need to install an application?</h3>
+    <p data-i18n="faqA2">No installation is needed. Open this page in a modern browser and start designing.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ3">3. Can I download my room design?</h3>
+    <p data-i18n="faqA3">Yes. Click the download button to generate a high-resolution PNG color card containing your room preview and paint swatches.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 data-i18n="faqQ4">4. Are the displayed colors exact real paint samples?</h3>
+    <p data-i18n="faqA4">The HEX codes represent exact digital colors. Actual paint may look different depending on lighting, surface and manufacturer. Always test a physical sample before painting.</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    Zynex <span>Hub Pro</span>
+  </div>
+  <p>© 2027 Zynex Hub Pro. All Rights Reserved.</p>
+  <p>Free Creative Tools for Everyone.</p>
+</footer>
+
+<script>
+"use strict";
+
+/* =====================================================
+   MONETAG CONFIGURATION
+   Change this URL whenever you need.
+===================================================== */
+
+const MONETAG_DIRECT_LINK = "https://uplcm.com/4/12251489";
+
+
+/* =====================================================
+   1. DESIGN PALETTES
+===================================================== */
+
+const palettes = [
+  {
+    id:"nordic",
+    name:{
+      en:"Nordic Sage & Warm Oat",
+      de:"Nordisches Salbei & Hafer",
+      fr:"Sauge Nordique & Avoine",
+      es:"Salvia Nórdica y Avena",
+      it:"Salvia Nordica e Avena",
+      nl:"Noordse Salie & Haver"
+    },
+    colors:["#8A9A86","#F4EFE6","#2F3630","#C8B69E"]
+  },
+  {
+    id:"hotel",
+    name:{
+      en:"Hotel Suite Espresso & Cream",
+      de:"Hotel Espresso & Creme",
+      fr:"Espresso & Crème d'Hôtel",
+      es:"Espresso y Crema de Hotel",
+      it:"Espresso e Crema Hotel",
+      nl:"Hotel Espresso & Crème"
+    },
+    colors:["#FAF6F0","#4A3728","#B89778","#1E1E1E"]
+  },
+  {
+    id:"terracotta",
+    name:{
+      en:"Ancient Abodes Terracotta & Stone",
+      de:"Terrakotta & Stein",
+      fr:"Terracotta & Pierre",
+      es:"Terracota y Piedra",
+      it:"Terracotta e Pietra",
+      nl:"Terracotta & Steen"
+    },
+    colors:["#C67D63","#E8E2D9","#5C554E","#2C2825"]
+  },
+  {
+    id:"rose",
+    name:{
+      en:"Parisian Dusty Rose & Charcoal",
+      de:"Pariser Altrosa & Anthrazit",
+      fr:"Rose Poudré & Charbon Parisien",
+      es:"Rosa Empolvado y Carbón Parisino",
+      it:"Rosa Antico e Carbone Parigino",
+      nl:"Parijs Oudroze & Antraciet"
+    },
+    colors:["#D8A7A7","#F9F5F4","#333740","#C5A880"]
+  },
+  {
+    id:"coastal",
+    name:{
+      en:"Coastal Delft Blue & Linen",
+      de:"Küstenblau & Leinen",
+      fr:"Bleu Delft & Lin Côtier",
+      es:"Azul Delft y Lino Costero",
+      it:"Blu Delft e Lino Costiero",
+      nl:"Kust Delftsblauw & Linnen"
+    },
+    colors:["#4A6B82","#F3F6F8","#9EB3C2","#D9CBB8"]
+  },
+  {
+    id:"custom",
+    name:{
+      en:"Custom Color Studio",
+      de:"Eigene Farbgestaltung",
+      fr:"Studio de Couleurs Personnalisées",
+      es:"Estudio de Colores Personalizados",
+      it:"Studio Colori Personalizzati",
+      nl:"Aangepaste Kleurstudio"
+    },
+    colors:["#8A9A86","#F4EFE6","#2F3630","#C8B69E"]
+  }
+];
+
+
+/* =====================================================
+   2. TRANSLATIONS
+===================================================== */
+
+const translations = {
+en:{
+ back:"← Back to Hub",
+ trust:"✓ 100% Free & Offline — Instant Room Color Visualizer",
+ heroTitle:"Design Your Dream Room with Beautiful Color Palettes",
+ heroDesc:"Explore European interior color trends, experiment with paint combinations and create your own professional room color card.",
+ settings:"🎨 Design Your Room",
+ roomLabel:"Choose Room Scene",
+ bedroom:"Luxury Hotel-Style Bedroom",
+ living:"Scandinavian Minimalist Living Room",
+ kitchen:"Modern European Kitchen & Dining Nook",
+ paletteLabel:"Choose Designer Palette",
+ customTitle:"🖌️ Customize Your Colors",
+ wall:"Wall Color",
+ furniture:"Furniture / Trim",
+ accent:"Accent Color",
+ customNote:"Select a custom palette to activate your personal colors.",
+ preview:"Live Room Preview",
+ live:"● LIVE PREVIEW",
+ swatchTitle:"Your Exact Paint Color Codes",
+ ralNote:"HEX values are exact digital colors. RAL-style references are approximate visual suggestions, not certified paint matches.",
+ download:"↓ Download My Room Paint & Color Swatch Card (Free HD PNG)",
+ guideTitle:"3 Rules for Choosing the Perfect Room Paint Palette",
+ guideIntro:"Choosing the right interior colors can transform an ordinary room into a comfortable, elegant space. Follow these three simple design principles.",
+ rule1Title:"Follow the 60-30-10 Rule",
+ rule1Text:"Use approximately 60% of your main wall color, 30% of a secondary furniture color and 10% of an accent color for visual balance.",
+ rule2Title:"Consider Natural Lighting",
+ rule2Text:"Test your colors in morning and evening light. Warm and cool lighting can make the same paint color appear different.",
+ rule3Title:"Balance Warm and Cool Tones",
+ rule3Text:"Combine complementary tones such as warm beige with muted sage or soft cream with deep charcoal.",
+ faqTitle:"Frequently Asked Questions",
+ faqQ1:"1. Is this room color visualizer free?",
+ faqA1:"Yes. The room visualizer is completely free to use and runs locally in your browser.",
+ faqQ2:"2. Do I need to install an application?",
+ faqA2:"No installation is needed. Open this page in a modern browser and start designing.",
+ faqQ3:"3. Can I download my room design?",
+ faqA3:"Yes. Click the download button to generate a high-resolution PNG color card containing your room preview and paint swatches.",
+ faqQ4:"4. Are the displayed colors exact real paint samples?",
+ faqA4:"The HEX codes represent exact digital colors. Actual paint may look different depending on lighting, surface and manufacturer. Always test a physical sample before painting.",
+ wallLabel:"Wall",trimLabel:"Furniture / Trim",accentLabel:"Accent",floorLabel:"Floor / Detail",
+ copied:"Copied!",downloaded:"Your color card is ready!"
+},
+de:{
+ back:"← Zurück zum Hub",
+ trust:"✓ 100 % kostenlos & offline – Sofortiger Raumfarb-Visualizer",
+ heroTitle:"Gestalte deinen Traumraum mit wunderschönen Farbpaletten",
+ heroDesc:"Entdecke europäische Farbtrends und erstelle deine persönliche Raumfarbkarte.",
+ settings:"🎨 Raum gestalten",
+ roomLabel:"Raum auswählen",
+ bedroom:"Luxuriöses Hotel-Schlafzimmer",
+ living:"Skandinavisches minimalistisches Wohnzimmer",
+ kitchen:"Moderne europäische Küche mit Essecke",
+ paletteLabel:"Designer-Farbpalette auswählen",
+ customTitle:"🖌️ Eigene Farben",
+ wall:"Wandfarbe",furniture:"Möbel / Zierleisten",accent:"Akzentfarbe",
+ customNote:"Wähle die individuelle Palette für deine eigenen Farben.",
+ preview:"Live-Raumvorschau",live:"● LIVE-VORSCHAU",
+ swatchTitle:"Deine exakten Farb-Codes",
+ ralNote:"HEX-Werte sind exakte digitale Farben. RAL-ähnliche Referenzen sind unverbindliche Annäherungen.",
+ download:"↓ Meine Raum-Farbkarte herunterladen (HD PNG)",
+ guideTitle:"3 Regeln für die perfekte Raumfarbpalette",
+ guideIntro:"Die richtige Farbwahl verwandelt einen gewöhnlichen Raum in einen eleganten und gemütlichen Ort.",
+ rule1Title:"Die 60-30-10-Regel",
+ rule1Text:"Nutze etwa 60 % Wandfarbe, 30 % Möbelfarbe und 10 % Akzentfarbe.",
+ rule2Title:"Natürliches Licht beachten",
+ rule2Text:"Prüfe Farben bei Morgen- und Abendlicht. Licht verändert die Farbwahrnehmung.",
+ rule3Title:"Warme und kühle Töne kombinieren",
+ rule3Text:"Kombiniere beispielsweise warmes Beige mit Salbei oder Creme mit Anthrazit.",
+ faqTitle:"Häufig gestellte Fragen",
+ faqQ1:"1. Ist der Raum-Visualizer kostenlos?",
+ faqA1:"Ja. Das Tool ist kostenlos und läuft direkt in deinem Browser.",
+ faqQ2:"2. Muss ich eine App installieren?",
+ faqA2:"Nein. Öffne diese Seite in einem modernen Browser.",
+ faqQ3:"3. Kann ich mein Design herunterladen?",
+ faqA3:"Ja. Du kannst eine hochauflösende PNG-Farbkarte herunterladen.",
+ faqQ4:"4. Sind die Farben echte Farbmuster?",
+ faqA4:"HEX-Codes sind digitale Farbwerte. Echtes Wandmaterial kann je nach Licht und Hersteller anders aussehen.",
+ wallLabel:"Wand",trimLabel:"Möbel / Zierleisten",accentLabel:"Akzent",floorLabel:"Boden / Detail",
+ copied:"Kopiert!",downloaded:"Deine Farbkarte ist fertig!"
+},
+fr:{
+ back:"← Retour au Hub",
+ trust:"✓ 100 % gratuit et hors ligne — Visualiseur de couleurs",
+ heroTitle:"Créez la pièce de vos rêves avec de belles palettes",
+ heroDesc:"Explorez les tendances européennes et créez votre propre carte de couleurs.",
+ settings:"🎨 Concevez votre pièce",
+ roomLabel:"Choisir une pièce",
+ bedroom:"Chambre de luxe style hôtel",
+ living:"Salon minimaliste scandinave",
+ kitchen:"Cuisine européenne moderne avec coin repas",
+ paletteLabel:"Choisir une palette design",
+ customTitle:"🖌️ Personnalisez vos couleurs",
+ wall:"Couleur du mur",furniture:"Mobilier / Finition",accent:"Couleur d'accent",
+ customNote:"Sélectionnez la palette personnalisée pour utiliser vos couleurs.",
+ preview:"Aperçu en direct",live:"● APERÇU EN DIRECT",
+ swatchTitle:"Codes couleurs exacts",
+ ralNote:"Les codes HEX sont des couleurs numériques exactes. Les références de style RAL sont approximatives.",
+ download:"↓ Télécharger ma carte couleurs (PNG HD gratuit)",
+ guideTitle:"3 règles pour choisir la palette parfaite",
+ guideIntro:"Les bonnes couleurs peuvent transformer une pièce ordinaire en un espace élégant et confortable.",
+ rule1Title:"La règle 60-30-10",
+ rule1Text:"Utilisez environ 60 % de couleur murale, 30 % de couleur mobilier et 10 % de couleur d'accent.",
+ rule2Title:"Pensez à la lumière naturelle",
+ rule2Text:"Testez vos couleurs le matin et le soir. La lumière modifie leur apparence.",
+ rule3Title:"Équilibrez les tons chauds et froids",
+ rule3Text:"Associez le beige chaud au sauge ou la crème douce au charbon profond.",
+ faqTitle:"Questions fréquentes",
+ faqQ1:"1. Le visualiseur est-il gratuit ?",
+ faqA1:"Oui. L'outil est gratuit et fonctionne dans votre navigateur.",
+ faqQ2:"2. Dois-je installer une application ?",
+ faqA2:"Non. Ouvrez simplement cette page dans un navigateur moderne.",
+ faqQ3:"3. Puis-je télécharger mon design ?",
+ faqA3:"Oui. Téléchargez une carte de couleurs PNG haute résolution.",
+ faqQ4:"4. Les couleurs sont-elles identiques à la peinture réelle ?",
+ faqA4:"Les codes HEX sont numériques. La peinture réelle varie selon la lumière et le fabricant.",
+ wallLabel:"Mur",trimLabel:"Mobilier / Finition",accentLabel:"Accent",floorLabel:"Sol / Détail",
+ copied:"Copié !",downloaded:"Votre carte est prête !"
+},
+es:{
+ back:"← Volver al Hub",
+ trust:"✓ 100 % gratis y sin conexión — Visualizador de colores",
+ heroTitle:"Diseña la habitación de tus sueños con hermosas paletas",
+ heroDesc:"Descubre las tendencias europeas y crea tu propia tarjeta de colores.",
+ settings:"🎨 Diseña tu habitación",
+ roomLabel:"Elegir habitación",
+ bedroom:"Dormitorio de lujo estilo hotel",
+ living:"Salón minimalista escandinavo",
+ kitchen:"Cocina europea moderna con comedor",
+ paletteLabel:"Elegir paleta de diseño",
+ customTitle:"🖌️ Personaliza tus colores",
+ wall:"Color de pared",furniture:"Muebles / Molduras",accent:"Color de acento",
+ customNote:"Selecciona la paleta personalizada para activar tus colores.",
+ preview:"Vista previa en vivo",live:"● VISTA EN VIVO",
+ swatchTitle:"Códigos exactos de pintura",
+ ralNote:"Los valores HEX son colores digitales exactos. Las referencias similares a RAL son aproximadas.",
+ download:"↓ Descargar mi tarjeta de colores (PNG HD gratis)",
+ guideTitle:"3 reglas para elegir la paleta perfecta",
+ guideIntro:"Los colores adecuados pueden transformar una habitación en un espacio elegante y acogedor.",
+ rule1Title:"Sigue la regla 60-30-10",
+ rule1Text:"Utiliza aproximadamente un 60 % de color principal, 30 % de muebles y 10 % de acento.",
+ rule2Title:"Considera la luz natural",
+ rule2Text:"Prueba los colores por la mañana y por la tarde. La iluminación cambia su apariencia.",
+ rule3Title:"Equilibra tonos cálidos y fríos",
+ rule3Text:"Combina beige cálido con salvia o crema suave con carbón oscuro.",
+ faqTitle:"Preguntas frecuentes",
+ faqQ1:"1. ¿Es gratis este visualizador?",
+ faqA1:"Sí. Es completamente gratuito y funciona en tu navegador.",
+ faqQ2:"2. ¿Necesito instalar una aplicación?",
+ faqA2:"No. Solo abre esta página en un navegador moderno.",
+ faqQ3:"3. ¿Puedo descargar mi diseño?",
+ faqA3:"Sí. Puedes descargar una tarjeta PNG de alta resolución.",
+ faqQ4:"4. ¿Los colores son iguales a la pintura real?",
+ faqA4:"Los códigos HEX son digitales. La pintura real puede variar según la luz y el fabricante.",
+ wallLabel:"Pared",trimLabel:"Muebles / Molduras",accentLabel:"Acento",floorLabel:"Suelo / Detalle",
+ copied:"¡Copiado!",downloaded:"¡Tu tarjeta está lista!"
+},
+it:{
+ back:"← Torna all'Hub",
+ trust:"✓ 100% gratuito e offline — Visualizzatore colori",
+ heroTitle:"Progetta la stanza dei tuoi sogni con splendide palette",
+ heroDesc:"Scopri le tendenze europee e crea la tua scheda colori.",
+ settings:"🎨 Progetta la tua stanza",
+ roomLabel:"Scegli la stanza",
+ bedroom:"Camera di lusso stile hotel",
+ living:"Soggiorno minimalista scandinavo",
+ kitchen:"Cucina europea moderna con zona pranzo",
+ paletteLabel:"Scegli una palette di design",
+ customTitle:"🖌️ Personalizza i tuoi colori",
+ wall:"Colore parete",furniture:"Mobili / Finiture",accent:"Colore d'accento",
+ customNote:"Seleziona la palette personalizzata per attivare i tuoi colori.",
+ preview:"Anteprima dal vivo",live:"● ANTEPRIMA LIVE",
+ swatchTitle:"Codici colore esatti",
+ ralNote:"I valori HEX sono colori digitali esatti. I riferimenti simili a RAL sono approssimativi.",
+ download:"↓ Scarica la mia scheda colori (PNG HD gratuito)",
+ guideTitle:"3 regole per scegliere la palette perfetta",
+ guideIntro:"I colori giusti trasformano una stanza ordinaria in uno spazio elegante e accogliente.",
+ rule1Title:"Segui la regola 60-30-10",
+ rule1Text:"Usa circa il 60% di colore principale, 30% di colore secondario e 10% di accento.",
+ rule2Title:"Considera la luce naturale",
+ rule2Text:"Prova i colori al mattino e alla sera. La luce può modificarne l'aspetto.",
+ rule3Title:"Bilancia toni caldi e freddi",
+ rule3Text:"Abbina il beige caldo al salvia o la crema al carbone scuro.",
+ faqTitle:"Domande frequenti",
+ faqQ1:"1. Il visualizzatore è gratuito?",
+ faqA1:"Sì. Lo strumento è gratuito e funziona nel browser.",
+ faqQ2:"2. Devo installare un'applicazione?",
+ faqA2:"No. Apri questa pagina in un browser moderno.",
+ faqQ3:"3. Posso scaricare il mio progetto?",
+ faqA3:"Sì. Puoi scaricare una scheda colori PNG ad alta risoluzione.",
+ faqQ4:"4. I colori corrispondono alla vernice reale?",
+ faqA4:"I codici HEX sono digitali. La vernice reale può variare in base alla luce e al produttore.",
+ wallLabel:"Parete",trimLabel:"Mobili / Finiture",accentLabel:"Accento",floorLabel:"Pavimento / Dettaglio",
+ copied:"Copiato!",downloaded:"La tua scheda è pronta!"
+},
+nl:{
+ back:"← Terug naar Hub",
+ trust:"✓ 100% gratis & offline — Directe kamerkleurvisualisatie",
+ heroTitle:"Ontwerp je droomkamer met prachtige kleurenpaletten",
+ heroDesc:"Ontdek Europese interieurtrends en maak je eigen kleurenkaart.",
+ settings:"🎨 Ontwerp je kamer",
+ roomLabel:"Kies een kamer",
+ bedroom:"Luxe hotelslaapkamer",
+ living:"Scandinavische minimalistische woonkamer",
+ kitchen:"Moderne Europese keuken met eethoek",
+ paletteLabel:"Kies een designerpalet",
+ customTitle:"🖌️ Pas je kleuren aan",
+ wall:"Muurkleur",furniture:"Meubels / Afwerking",accent:"Accentkleur",
+ customNote:"Selecteer het aangepaste palet om je eigen kleuren te gebruiken.",
+ preview:"Live kamervoorbeeld",live:"● LIVE VOORBEELD",
+ swatchTitle:"Exacte verfkleurcodes",
+ ralNote:"HEX-waarden zijn exacte digitale kleuren. RAL-achtige referenties zijn slechts benaderingen.",
+ download:"↓ Download mijn kleurenkaart (gratis HD PNG)",
+ guideTitle:"3 regels voor het kiezen van het perfecte kleurenpalet",
+ guideIntro:"De juiste kleuren kunnen een gewone kamer veranderen in een elegante, comfortabele ruimte.",
+ rule1Title:"Volg de 60-30-10-regel",
+ rule1Text:"Gebruik ongeveer 60% hoofdkleur, 30% meubelkleur en 10% accentkleur.",
+ rule2Title:"Denk aan natuurlijk licht",
+ rule2Text:"Test kleuren in ochtend- en avondlicht. Verlichting verandert de kleurindruk.",
+ rule3Title:"Combineer warme en koele tinten",
+ rule3Text:"Combineer warm beige met saliegroen of zacht crème met diep antraciet.",
+ faqTitle:"Veelgestelde vragen",
+ faqQ1:"1. Is deze visualizer gratis?",
+ faqA1:"Ja. De tool is gratis en werkt rechtstreeks in je browser.",
+ faqQ2:"2. Moet ik een app installeren?",
+ faqA2:"Nee. Open deze pagina in een moderne browser.",
+ faqQ3:"3. Kan ik mijn ontwerp downloaden?",
+ faqA3:"Ja. Download een kleurenkaart als PNG in hoge resolutie.",
+ faqQ4:"4. Zijn de kleuren gelijk aan echte verf?",
+ faqA4:"HEX-codes zijn digitaal. Echte verf kan anders lijken door licht en fabrikant.",
+ wallLabel:"Muur",trimLabel:"Meubels / Afwerking",accentLabel:"Accent",floorLabel:"Vloer / Detail",
+ copied:"Gekopieerd!",downloaded:"Je kleurenkaart is klaar!"
+}
+};
+
+let language = "en";
+let selectedPalette = "nordic";
+let selectedRoom = "bedroom";
+
+
+/* =====================================================
+   3. DOM REFERENCES
+===================================================== */
+
+const roomSvg = document.getElementById("roomSvg");
+const paletteList = document.getElementById("paletteList");
+const swatchContainer = document.getElementById("swatchContainer");
+const roomSelect = document.getElementById("roomSelect");
+const languageSelect = document.getElementById("languageSelect");
+const downloadBtn = document.getElementById("downloadBtn");
+
+const customInputs = [
+ document.getElementById("customWall"),
+ document.getElementById("customFurniture"),
+ document.getElementById("customAccent")
+];
+
+
+/* =====================================================
+   4. COLOR HELPERS
+===================================================== */
+
+function getColors() {
+ const palette = palettes.find(p=>p.id===selectedPalette);
+
+ if(selectedPalette==="custom") {
+   return [
+     customInputs[0].value.toUpperCase(),
+     customInputs[1].value.toUpperCase(),
+     customInputs[2].value.toUpperCase(),
+     "#C8B69E"
+   ];
+ }
+
+ return palette.colors.slice();
+}
+
+function hexToRgb(hex) {
+ const value=hex.replace("#","");
+ return {
+   r:parseInt(value.substring(0,2),16),
+   g:parseInt(value.substring(2,4),16),
+   b:parseInt(value.substring(4,6),16)
+ };
+}
+
+function textColor(hex) {
+ const {r,g,b}=hexToRgb(hex);
+ return (r*299+g*587+b*114)/1000>150?"#263044":"#ffffff";
+}
+
+
+/* =====================================================
+   5. PALETTE INTERFACE
+===================================================== */
+
+function renderPalettes() {
+ paletteList.innerHTML="";
+
+ palettes.forEach(palette=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="palette-option"+
+     (selectedPalette===palette.id?" active":"");
+
+   button.setAttribute("aria-pressed",String(selectedPalette===palette.id));
+
+   const name=document.createElement("span");
+   name.className="palette-name";
+   name.textContent=palette.name[language];
+
+   const dots=document.createElement("span");
+   dots.className="palette-dots";
+
+   palette.colors.forEach(color=>{
+     const dot=document.createElement("span");
+     dot.className="dot";
+     dot.style.background=color;
+     dots.appendChild(dot);
+   });
+
+   button.append(name,dots);
+
+   button.addEventListener("click",()=>{
+     selectedPalette=palette.id;
+
+     if(selectedPalette==="custom") {
+       customInputs[0].value="#8A9A86";
+       customInputs[1].value="#F4EFE6";
+       customInputs[2].value="#2F3630";
+     } else {
+       customInputs[0].value=palette.colors[0];
+       customInputs[1].value=palette.colors[1];
+       customInputs[2].value=palette.colors[2];
+     }
+
+     renderPalettes();
+     updatePreview();
+   });
+
+   paletteList.appendChild(button);
+ });
+}
+
+
+/* =====================================================
+   6. SVG ROOM ARCHITECTURE
+===================================================== */
+
+function bedroomSVG(c) {
+ return `
+ <defs>
+  <linearGradient id="bedLight" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+   <stop offset="1" stop-color="#000000" stop-opacity=".10"/>
+  </linearGradient>
+  <linearGradient id="floorShade" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="${c[3]}"/>
+   <stop offset="1" stop-color="#8a796b"/>
+  </linearGradient>
+ </defs>
+
+ <rect width="900" height="590" fill="${c[3]}"/>
+ <rect x="0" y="0" width="900" height="410" fill="${c[0]}"/>
+
+ <!-- Architectural wall panels -->
+ <path d="M0 0 H900 V410 H0 Z" fill="${c[0]}"/>
+ <path d="M25 25 H875 V390 H25 Z" fill="none" stroke="${c[3]}" stroke-width="5" opacity=".65"/>
+ <path d="M450 25 V390 M25 200 H875" stroke="${c[3]}" stroke-width="2" opacity=".35"/>
+
+ <!-- Window -->
+ <rect x="50" y="65" width="160" height="235" rx="2" fill="#dce8ed" stroke="${c[3]}" stroke-width="9"/>
+ <path d="M130 65 V300 M50 180 H210" stroke="#ffffff" stroke-width="5"/>
+ <rect x="38" y="55" width="15" height="260" fill="${c[2]}"/>
+ <rect x="208" y="55" width="15" height="260" fill="${c[2]}"/>
+ <path d="M42 60 Q90 90 115 60 L115 290 Q75 310 42 290 Z" fill="${c[3]}" opacity=".85"/>
+
+ <!-- Headboard -->
+ <rect x="270" y="195" width="440" height="185" rx="22" fill="${c[2]}"/>
+ <rect x="280" y="205" width="420" height="160" rx="16" fill="url(#bedLight)"/>
+
+ <!-- Bed frame -->
+ <rect x="240" y="360" width="500" height="130" rx="18" fill="${c[2]}"/>
+ <rect x="255" y="340" width="470" height="125" rx="18" fill="${c[1]}"/>
+ <rect x="255" y="415" width="470" height="50" fill="${c[3]}" opacity=".5"/>
+
+ <!-- Pillows -->
+ <rect x="285" y="350" width="145" height="75" rx="20" fill="${c[3]}"/>
+ <rect x="550" y="350" width="145" height="75" rx="20" fill="${c[2]}"/>
+ <path d="M300 365 Q355 385 415 365 M565 365 Q620 385 680 365" fill="none" stroke="#ffffff" stroke-width="3" opacity=".3"/>
+
+ <!-- Bed cover -->
+ <path d="M255 430 Q470 410 725 430 V490 H255 Z" fill="${c[1]}"/>
+ <path d="M470 430 V490" stroke="${c[3]}" stroke-width="4" opacity=".4"/>
+
+ <!-- Bedside tables -->
+ <rect x="105" y="375" width="120" height="90" rx="5" fill="${c[2]}"/>
+ <rect x="755" y="375" width="110" height="90" rx="5" fill="${c[2]}"/>
+ <path d="M120 465 V510 M210 465 V510 M770 465 V510 M850 465 V510" stroke="#3b302a" stroke-width="8"/>
+
+ <!-- Lamps -->
+ <path d="M140 370 L155 325 L175 370 Z" fill="${c[3]}"/>
+ <circle cx="157" cy="326" r="20" fill="#f7d9a0" opacity=".7"/>
+ <path d="M790 375 L810 320 L835 375 Z" fill="${c[3]}"/>
+ <circle cx="812" cy="320" r="22" fill="#f7d9a0" opacity=".7"/>
+
+ <!-- Floor -->
+ <rect x="0" y="510" width="900" height="80" fill="url(#floorShade)"/>
+ <path d="M0 530 H900 M0 560 H900" stroke="#ffffff" opacity=".2" stroke-width="2"/>
+
+ <ellipse cx="480" cy="515" rx="250" ry="20" fill="#000000" opacity=".13"/>
+
+ <!-- Ceiling -->
+ <path d="M0 0 L900 0 L850 25 H50 Z" fill="#ffffff" opacity=".5"/>
+ `;
+}
+
+function livingSVG(c) {
+ return `
+ <defs>
+  <linearGradient id="livFloor" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="${c[3]}"/>
+   <stop offset="1" stop-color="#8b7864"/>
+  </linearGradient>
+ </defs>
+
+ <rect width="900" height="590" fill="${c[3]}"/>
+ <rect width="900" height="400" fill="${c[0]}"/>
+
+ <!-- Wall molding -->
+ <rect x="28" y="25" width="844" height="355" fill="none" stroke="${c[1]}" stroke-width="5"/>
+ <path d="M450 25 V380 M28 200 H872" stroke="${c[3]}" stroke-width="3" opacity=".6"/>
+
+ <!-- Window -->
+ <rect x="65" y="55" width="190" height="235" fill="#d8e6ed" stroke="${c[1]}" stroke-width="10"/>
+ <path d="M160 55 V290 M65 170 H255" stroke="#ffffff" stroke-width="5"/>
+ <path d="M50 45 Q100 70 125 45 V310 H50 Z" fill="${c[2]}" opacity=".75"/>
+ <path d="M195 45 Q230 70 270 45 V310 H195 Z" fill="${c[2]}" opacity=".75"/>
+
+ <!-- Wall art -->
+ <rect x="350" y="65" width="170" height="120" fill="${c[1]}" stroke="${c[2]}" stroke-width="8"/>
+ <path d="M370 160 L415 90 L465 145 L495 110" fill="none" stroke="${c[2]}" stroke-width="9"/>
+
+ <!-- Sofa -->
+ <rect x="280" y="320" width="490" height="150" rx="25" fill="${c[1]}"/>
+ <rect x="265" y="285" width="520" height="130" rx="25" fill="${c[2]}"/>
+ <rect x="290" y="300" width="470" height="120" rx="22" fill="${c[1]}"/>
+ <path d="M450 310 V410 M600 310 V410" stroke="${c[2]}" stroke-width="5" opacity=".5"/>
+
+ <!-- Sofa cushions -->
+ <rect x="310" y="305" width="115" height="90" rx="15" fill="${c[3]}"/>
+ <rect x="630" y="305" width="110" height="90" rx="15" fill="${c[0]}"/>
+ <rect x="465" y="310" width="100" height="75" rx="15" fill="${c[2]}"/>
+
+ <!-- Legs -->
+ <path d="M310 455 L300 510 M735 455 L750 510" stroke="#493b30" stroke-width="12"/>
+
+ <!-- Rug -->
+ <ellipse cx="500" cy="500" rx="280" ry="48" fill="${c[1]}" opacity=".95"/>
+ <ellipse cx="500" cy="500" rx="235" ry="32" fill="none" stroke="${c[3]}" stroke-width="4"/>
+
+ <!-- Table -->
+ <ellipse cx="500" cy="450" rx="90" ry="23" fill="${c[3]}"/>
+ <path d="M440 450 L425 510 M560 450 L575 510" stroke="${c[2]}" stroke-width="10"/>
+
+ <!-- Plant -->
+ <path d="M100 405 L85 315 M110 405 L135 300 M110 400 L75 350" stroke="#53775b" stroke-width="8"/>
+ <rect x="80" y="405" width="65" height="65" rx="8" fill="${c[2]}"/>
+
+ <!-- Floor -->
+ <rect y="510" width="900" height="80" fill="url(#livFloor)"/>
+ <path d="M0 535 H900 M0 565 H900" stroke="#ffffff" stroke-width="2" opacity=".2"/>
+
+ <!-- Ceiling -->
+ <path d="M0 0 H900 L850 22 H50 Z" fill="#ffffff" opacity=".6"/>
+ `;
+}
+
+function kitchenSVG(c) {
+ return `
+ <defs>
+  <linearGradient id="kitFloor" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="${c[3]}"/>
+   <stop offset="1" stop-color="#8b7762"/>
+  </linearGradient>
+ </defs>
+
+ <rect width="900" height="590" fill="${c[3]}"/>
+ <rect width="900" height="410" fill="${c[0]}"/>
+
+ <!-- Upper wall panels -->
+ <rect x="20" y="25" width="860" height="350" fill="none" stroke="${c[1]}" stroke-width="5"/>
+ <path d="M20 180 H880" stroke="${c[3]}" stroke-width="3"/>
+
+ <!-- Window -->
+ <rect x="70" y="65" width="180" height="210" fill="#d9e8ec" stroke="${c[1]}" stroke-width="9"/>
+ <path d="M160 65 V275 M70 165 H250" stroke="#ffffff" stroke-width="5"/>
+
+ <!-- Kitchen upper cabinets -->
+ <rect x="315" y="65" width="530" height="160" rx="4" fill="${c[1]}"/>
+ <path d="M490 65 V225 M665 65 V225" stroke="${c[2]}" stroke-width="5"/>
+ <path d="M470 140 H480 M645 140 H655 M820 140 H830" stroke="${c[2]}" stroke-width="6"/>
+
+ <!-- Backsplash -->
+ <rect x="315" y="225" width="530" height="75" fill="${c[3]}"/>
+ <path d="M315 250 H845 M315 275 H845 M400 225 V300 M500 225 V300 M600 225 V300 M700 225 V300 M800 225 V300"
+ stroke="${c[2]}" stroke-width="1.5" opacity=".25"/>
+
+ <!-- Countertop -->
+ <rect x="285" y="300" width="580" height="22" rx="4" fill="${c[2]}"/>
+
+ <!-- Lower cabinets -->
+ <rect x="300" y="322" width="550" height="150" fill="${c[1]}"/>
+ <path d="M480 322 V472 M665 322 V472" stroke="${c[2]}" stroke-width="5"/>
+ <path d="M450 390 H465 M630 390 H645 M820 390 H835" stroke="${c[2]}" stroke-width="7"/>
+
+ <!-- Sink -->
+ <rect x="490" y="278" width="130" height="22" rx="8" fill="#a8b8c2"/>
+ <path d="M550 278 V260 Q550 240 575 240" fill="none" stroke="${c[2]}" stroke-width="6"/>
+
+ <!-- Dining nook -->
+ <rect x="50" y="400" width="190" height="25" rx="8" fill="${c[2]}"/>
+ <path d="M75 425 V510 M220 425 V510" stroke="${c[2]}" stroke-width="12"/>
+ <rect x="85" y="340" width="90" height="60" rx="8" fill="${c[1]}"/>
+ <path d="M100 400 V440 M160 400 V440" stroke="${c[2]}" stroke-width="8"/>
+
+ <!-- Pendant lights -->
+ <path d="M420 0 V75 M700 0 V75" stroke="${c[2]}" stroke-width="3"/>
+ <path d="M385 75 H455 L440 115 H400 Z" fill="${c[3]}"/>
+ <path d="M665 75 H735 L720 115 H680 Z" fill="${c[3]}"/>
+ <circle cx="420" cy="110" r="14" fill="#f8dca0" opacity=".65"/>
+ <circle cx="700" cy="110" r="14" fill="#f8dca0" opacity=".65"/>
+
+ <!-- Floor -->
+ <rect y="510" width="900" height="80" fill="url(#kitFloor)"/>
+ <path d="M0 535 H900 M0 560 H900" stroke="#ffffff" stroke-width="2" opacity=".2"/>
+ `;
+}
+
+
+/* =====================================================
+   7. LIVE ROOM RENDER
+===================================================== */
+
+function updatePreview() {
+ const c=getColors();
+
+ let scene="";
+
+ if(selectedRoom==="bedroom") {
+   scene=bedroomSVG(c);
+ } else if(selectedRoom==="living") {
+   scene=livingSVG(c);
+ } else {
+   scene=kitchenSVG(c);
+ }
+
+ roomSvg.innerHTML=scene;
+
+ const t=translations[language];
+
+ document.getElementById("roomCaption").textContent=
+ document.getElementById("roomSelect").selectedOptions[0].textContent;
+
+ const labels=[
+   t.wallLabel,
+   t.trimLabel,
+   t.accentLabel,
+   t.floorLabel
+ ];
+
+ swatchContainer.innerHTML="";
+
+ c.forEach((color,index)=>{
+   const item=document.createElement("div");
+   item.className="swatch-item";
+
+   const circle=document.createElement("div");
+   circle.className="swatch-circle";
+   circle.style.background=color;
+
+   const label=document.createElement("div");
+   label.className="swatch-label";
+   label.textContent=labels[index];
+
+   const line=document.createElement("div");
+   line.className="hex-line";
+
+   const hex=document.createElement("span");
+   hex.className="hex-code";
+   hex.textContent=color.toUpperCase();
+
+   const copy=document.createElement("button");
+   copy.type="button";
+   copy.className="copy-btn";
+   copy.textContent="COPY";
+   copy.setAttribute("aria-label","Copy "+labels[index]+" HEX code");
+
+   copy.addEventListener("click",async()=>{
+     try {
+       await navigator.clipboard.writeText(color.toUpperCase());
+       const old=copy.textContent;
+       copy.textContent="✓";
+       setTimeout(()=>copy.textContent=old,1200);
+     } catch(error) {
+       fallbackCopy(color.toUpperCase());
+       copy.textContent="✓";
+       setTimeout(()=>copy.textContent="COPY",1200);
+     }
+   });
+
+   line.append(hex,copy);
+   item.append(circle,label,line);
+   swatchContainer.appendChild(item);
+ });
+}
+
+function fallbackCopy(value) {
+ const el=document.createElement("textarea");
+ el.value=value;
+ el.style.position="fixed";
+ el.style.opacity="0";
+ document.body.appendChild(el);
+ el.select();
+ document.execCommand("copy");
+ el.remove();
+}
+
+
+/* =====================================================
+   8. LANGUAGE SWITCHER
+===================================================== */
+
+function setLanguage(lang) {
+ language=lang;
+ document.documentElement.lang=lang;
+
+ const t=translations[lang];
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.getAttribute("data-i18n");
+   if(t[key]) {
+     el.textContent=t[key];
+   }
+ });
+
+ renderPalettes();
+ updatePreview();
+}
+
+languageSelect.addEventListener("change",e=>{
+ setLanguage(e.target.value);
+});
+
+
+/* =====================================================
+   9. ROOM SELECTOR
+===================================================== */
+
+roomSelect.addEventListener("change",e=>{
+ selectedRoom=e.target.value;
+ updatePreview();
+});
+
+
+/* =====================================================
+   10. CUSTOM COLOR PICKERS
+===================================================== */
+
+customInputs.forEach(input=>{
+ input.addEventListener("input",()=>{
+   selectedPalette="custom";
+   renderPalettes();
+   updatePreview();
+ });
+});
+
+
+/* =====================================================
+   11. GENERATE HD PNG COLOR CARD
+===================================================== */
+
+async function generateColorCard() {
+
+ const colors=getColors();
+ const scale=2;
+
+ const width=1200;
+ const height=1050;
+
+ const canvas=document.createElement("canvas");
+ canvas.width=width*scale;
+ canvas.height=height*scale;
+
+ const ctx=canvas.getContext("2d");
+
+ if(!ctx) throw new Error("Canvas is unavailable.");
+
+ ctx.scale(scale,scale);
+
+ // Background
+ ctx.fillStyle="#f5f6fa";
+ ctx.fillRect(0,0,width,height);
+
+ // Header
+ ctx.fillStyle="#090d16";
+ ctx.fillRect(0,0,width,105);
+
+ ctx.fillStyle="#8b5cf6";
+ ctx.fillRect(35,25,53,53);
+
+ ctx.fillStyle="#ffffff";
+ ctx.font="bold 35px Arial";
+ ctx.textAlign="center";
+ ctx.fillText("Z",61,64);
+
+ ctx.textAlign="left";
+ ctx.font="bold 25px Arial";
+ ctx.fillText("Zynex Hub Pro",105,50);
+
+ ctx.fillStyle="#06b6d4";
+ ctx.font="12px Arial";
+ ctx.fillText("EUROPEAN INTERIOR COLOR STUDIO",106,72);
+
+ // Title
+ ctx.fillStyle="#202637";
+ ctx.font="bold 32px Arial";
+ ctx.fillText("MY ROOM COLOR DESIGN",40,155);
+
+ const palette=palettes.find(p=>p.id===selectedPalette);
+
+ ctx.fillStyle="#737b8c";
+ ctx.font="16px Arial";
+ ctx.fillText(palette.name[language],40,185);
+
+ // SVG to image
+ const svgCopy=roomSvg.cloneNode(true);
+ svgCopy.setAttribute("xmlns","http://www.w3.org/2000/svg");
+ svgCopy.setAttribute("width","900");
+ svgCopy.setAttribute("height","590");
+
+ const svgText=new XMLSerializer().serializeToString(svgCopy);
+ const blob=new Blob([svgText],{type:"image/svg+xml;charset=utf-8"});
+ const objectURL=URL.createObjectURL(blob);
+
+ try {
+   const img=new Image();
+
+   await new Promise((resolve,reject)=>{
+     img.onload=resolve;
+     img.onerror=reject;
+     img.src=objectURL;
+   });
+
+   // Preview card
+   ctx.fillStyle="#ffffff";
+   ctx.beginPath();
+   ctx.roundRect(35,210,1130,570,18);
+   ctx.fill();
+
+   ctx.drawImage(img,55,230,1090,510);
+
+ } finally {
+   URL.revokeObjectURL(objectURL);
+ }
+
+ // Swatch section
+ ctx.fillStyle="#202637";
+ ctx.font="bold 23px Arial";
+ ctx.fillText("YOUR PAINT COLOR COLLECTION",40,830);
+
+ const labels=[
+   translations[language].wallLabel,
+   translations[language].trimLabel,
+   translations[language].accentLabel,
+   translations[language].floorLabel
+ ];
+
+ const positions=[45,335,625,915];
+
+ colors.forEach((color,i)=>{
+   const x=positions[i];
+
+   ctx.fillStyle=color;
+   ctx.beginPath();
+   ctx.arc(x+50,905,35,0,Math.PI*2);
+   ctx.fill();
+
+   ctx.strokeStyle="#dce0e8";
+   ctx.lineWidth=2;
+   ctx.stroke();
+
+   ctx.fillStyle="#515b6d";
+   ctx.font="bold 13px Arial";
+   ctx.fillText(labels[i],x,965);
+
+   ctx.fillStyle="#202637";
+   ctx.font="bold 16px monospace";
+   ctx.fillText(color.toUpperCase(),x,995);
+ });
+
+ // Footer
+ ctx.fillStyle="#090d16";
+ ctx.fillRect(0,1020,width,30);
+
+ ctx.fillStyle="#ffffff";
+ ctx.font="12px Arial";
+ ctx.fillText("Created with Zynex Hub Pro | Free Room Color Visualizer",40,1041);
+
+ return canvas;
+}
+
+
+/* =====================================================
+   12. DOWNLOAD + MONETAG DIRECT LINK
+===================================================== */
+
+downloadBtn.addEventListener("click",async()=>{
+
+ // Open the configured destination directly during the
+ // user click to avoid popup blockers.
+ // Keep this action separate from the PNG generation.
+
+ let adWindow=null;
+
+ try {
+   adWindow=window.open(
+     MONETAG_DIRECT_LINK,
+     "_blank",
+     "noopener,noreferrer"
+   );
+ } catch(error) {
+   console.warn("External link could not be opened.",error);
+ }
+
+ downloadBtn.disabled=true;
+ const oldText=downloadBtn.textContent;
+ downloadBtn.textContent="Generating HD PNG...";
+
+ try {
+
+   const canvas=await generateColorCard();
+
+   const blob=await new Promise(resolve=>{
+     canvas.toBlob(resolve,"image/png");
+   });
+
+   if(!blob) throw new Error("PNG export failed.");
+
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement("a");
+
+   link.href=url;
+   link.download="Zynex-Hub-Pro-Room-Color-Card.png";
+
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+
+   setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+ } catch(error) {
+
+   console.error(error);
+
+   alert("Sorry, the PNG could not be generated. Please try again in a modern browser.");
+
+ } finally {
+
+   downloadBtn.disabled=false;
+   downloadBtn.textContent=oldText;
+
+ }
+
+});
+
+
+/* =====================================================
+   13. INITIALIZATION
+===================================================== */
+
+function initializeApp() {
+ renderPalettes();
+ updatePreview();
+ setLanguage("en");
+}
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
